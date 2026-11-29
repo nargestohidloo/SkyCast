@@ -11,6 +11,10 @@ import AddCityModal from "./AddCityModal";
 export default function CitiesPage() {
     const [isOpen, setIsOpen] = useState(false)
 
+    function handleAddCity(data) {
+        console.log(data);
+    }
+
     return (
         <>
             <div className="relative w-full *:text-black flex min-w-0 space-y-4 max-lg:flex-col max-lg:gap-4 max-lg:space-y-0">
@@ -27,7 +31,7 @@ export default function CitiesPage() {
                             {/* فیکسد باعث میشه از اندازه اصلی خارج بشه و نسبت به انداره مرورگر جا بگیره */}
                             <div className="fixed inset-0 z-998  bg-black/40"></div>
                             <div className="w-[400px] fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-999 ">
-                                <AddCityModal onAddCity={setIsOpen} />
+                                <AddCityModal onAddCity={setIsOpen} handleAddCity={handleAddCity} />
                             </div>
                         </>
                     )}

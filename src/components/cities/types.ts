@@ -1,3 +1,4 @@
 export type CitiesBannerProps = {
-  onAddCity: (value: boolean) => void;
+    onAddCity: (value: boolean) => void;
+    handleAddCity?: (data: unknown) => void;
 };

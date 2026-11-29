@@ -6,11 +6,17 @@ import { searchCities } from "@/services/weather";
 import { City } from "@/types/types";
 import { getWeather } from "@/services/weather";
 
-export default function AddCityModal({ onAddCity }: CitiesBannerProps) {
+export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerProps) {
     const [isData, setData] = useState("")
     const [cities, setCities] = useState<City[]>([]);
+    console.log(cities);
+
     const [color, setColor] = useState<City | null>(null)
-    const [myData, setMyData] = useState([])
+    console.log("my" + color);
+    const [myData, setMyData] = useState();
+    console.log("my dataaaaaaaaaa", myData);
+
+
     console.log(cities);
 
     useEffect(() => {
@@ -18,7 +24,6 @@ export default function AddCityModal({ onAddCity }: CitiesBannerProps) {
             searchCities(isData).then((data) => {
                 setCities(data)
             })
-
         }
         //  کار نکرد 
         // چون طبق تعریف بالا تو تایپ اسکریپت انتظار داره ورودی بگیره
@@ -29,8 +34,6 @@ export default function AddCityModal({ onAddCity }: CitiesBannerProps) {
 
     useEffect(() => {
         if (!color) return;
-
-
         getWeather(color.latitude, color.longitude).then((data) => {
             setMyData(data);
         });
@@ -102,11 +105,20 @@ export default function AddCityModal({ onAddCity }: CitiesBannerProps) {
 
             <div className="flex justify-end gap-3">
                 <button className="rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
-                    onClick={() => onAddCity(false)}>
+                    onClick={(() => {
+                        onAddCity(false)
+                    })}>
                     Cancel
                 </button>
 
-                <button className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700">
+                <button
+                    className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+                    onClick={(() => {
+                        if (isData.length >= 3 && onAddCity ) {
+                            onAddCity(false)
+                            handleAddCity?.(myData);
+                        }
+                    })}>
                     Add City
                 </button>
             </div>
