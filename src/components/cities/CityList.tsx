@@ -6,7 +6,8 @@ export default function CityList({ data }: CitiesBannerProps) {
     return (
         <>
             {data && data.length > 0 ? (
-                <div className="w-full max-h-[210px] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
+                <div className="max-h-[210px] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
+                    {/* چون وید مشخص نداره کش میاد پس رپ بزن */}
                     <div className="flex flex-wrap gap-2 ">
                         {data.map((val) => (
                             <div
