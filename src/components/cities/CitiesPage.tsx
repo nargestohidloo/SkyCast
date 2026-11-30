@@ -7,14 +7,14 @@ import RecentlyCities from "./RecentlyCities";
 import SearchCities from "./SearchCities";
 import WeatherTip from "./WeatherTip";
 import AddCityModal from "./AddCityModal";
-
+import { CityWeatherData } from "@/types/types";
 export default function CitiesPage() {
     const [isOpen, setIsOpen] = useState(false)
+    const [data, setData] = useState<CityWeatherData[]>([]);
 
-    function handleAddCity(data : unknown) {
-        console.log(data);
+    function handleAddCity(data: CityWeatherData) {
+        setData(prev => [...prev, data]);
     }
-
     return (
         <>
             <div className="relative w-full *:text-black flex min-w-0 space-y-4 max-lg:flex-col max-lg:gap-4 max-lg:space-y-0">
@@ -41,7 +41,7 @@ export default function CitiesPage() {
                     </div>
 
                     <div>
-                        <CitiyList />
+                        <CitiyList data={data} />
                     </div>
 
                 </div>

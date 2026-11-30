@@ -1,6 +1,6 @@
 "use client"
 import { MapPin, Search } from "lucide-react";
-import { CitiesBannerProps } from "./types";
+import { CitiesBannerProps, WeatherApiData } from "@/types/types";
 import { useEffect, useState } from "react";
 import { searchCities } from "@/services/weather";
 import { City } from "@/types/types";
@@ -13,10 +13,8 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
 
     const [color, setColor] = useState<City | null>(null)
     console.log("my" + color);
-    const [myData, setMyData] = useState();
+    const [myData, setMyData] = useState<WeatherApiData | null>(null);
     console.log("my dataaaaaaaaaa", myData);
-
-
     console.log(cities);
 
     useEffect(() => {
@@ -82,6 +80,8 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
                         <div
                             onClick={(() => {
                                 setColor(val)
+                                // نمیتونیم یوز افکت رو اینجا بنویسیم 
+                                // یوز افکت برای اجرای یک سری عملیات در واکنش به تغییرات State یا Props استفاده می‌شه.
                             })}
                             className={`flex items-center gap-3 border-b border-gray-100 px-4 py-3 transition-colors hover:bg-blue-50 cursor-pointer last:border-b-0 ${color === val && "bg-blue-50"}`}
                             key={val.id}
@@ -106,7 +106,7 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
             <div className="flex justify-end gap-3">
                 <button className="rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
                     onClick={(() => {
-                        onAddCity(false)
+                        onAddCity?.(false)
                     })}>
                     Cancel
                 </button>
@@ -114,9 +114,13 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
                 <button
                     className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
                     onClick={(() => {
-                        if (myData !== undefined) {
-                            handleAddCity?.(myData);
-                            onAddCity(false);
+                        // اینجا کالر بخاطر اینه که تو استیت گفتیم یا مقدار داره یا ناله
+                        if (myData !== null && color ) {
+                            handleAddCity?.({
+                                ...myData,
+                                city: color
+                            });
+                            onAddCity?.(false);
                         }
                     })}>
                     Add City

@@ -55,7 +55,6 @@ export interface CurrentWeatherProps {
   selectedDay: number;
   hourly: HourlyWeather | null;
   timezone: string | null;
-
 }
 
 export type WeatherIconProps = {
@@ -143,16 +142,16 @@ export interface AirQuality {
 }
 
 export interface HourlyAQI {
-    time: string[];
-    european_aqi: (number | null)[];
+  time: string[];
+  european_aqi: (number | null)[];
 }
 
 export interface WeatherQualityProps {
-    airQuality: AirQuality | null;
-    daily: DailyWeather | null;
-    selectedDay: number;
-    Myaqi: HourlyAQI | null;
-    timezone?: string | null;
+  airQuality: AirQuality | null;
+  daily: DailyWeather | null;
+  selectedDay: number;
+  Myaqi: HourlyAQI | null;
+  timezone?: string | null;
 }
 
 export interface ForecastProps {
@@ -163,6 +162,24 @@ export interface ForecastProps {
 }
 
 export interface HourlyAQI {
-    time: string[];
-    european_aqi: (number | null)[];
+  time: string[];
+  european_aqi: (number | null)[];
+}
+export interface CityWeatherData {
+    current: CurrentWeather;
+    daily: DailyWeather;
+    hourly: HourlyWeather;
+    timezone: string;
+    city: City;
+}
+export type CitiesBannerProps = {
+  onAddCity?: (value: boolean) => void;
+  handleAddCity?: (data: CityWeatherData) => void;
+    data?: CityWeatherData[];
+};
+export interface WeatherApiData {
+    current: CurrentWeather;
+    daily: DailyWeather;
+    hourly: HourlyWeather;
+    timezone: string;
 }
