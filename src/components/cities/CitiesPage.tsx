@@ -11,7 +11,7 @@ import AddCityModal from "./AddCityModal";
 export default function CitiesPage() {
     const [isOpen, setIsOpen] = useState(false)
 
-    function handleAddCity(data) {
+    function handleAddCity(data : unknown) {
         console.log(data);
     }
 
