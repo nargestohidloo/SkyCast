@@ -172,7 +172,7 @@ export interface CityWeatherData {
     timezone: string;
     city: City;
 }
-export type CitiesBannerProps = {
+export  interface CitiesBannerProps  {
   onAddCity?: (value: boolean) => void;
   handleAddCity?: (data: CityWeatherData) => void;
     data?: CityWeatherData[];
