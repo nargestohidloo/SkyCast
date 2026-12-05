@@ -1,5 +1,5 @@
 "use client"
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CitiesBanner from "./CitiesBanner";
 import CityCard from "./CityCard";
 import CitiyList from "./CityList";
@@ -10,24 +10,37 @@ import AddCityModal from "./AddCityModal";
 import { CityWeatherData } from "@/types/types";
 export default function CitiesPage() {
     const [isOpen, setIsOpen] = useState(false)
+    const [data, setData] = useState<CityWeatherData[]>([]);
+    const [isLoaded, setIsLoaded] = useState(false);
 
-    const [data, setData] = useState<CityWeatherData[]>(() => {
-        // Lazy initialization - فقط یکبار اجرا می‌شود
-        try {
-            const savedCities = localStorage.getItem("cities");
-            return savedCities ? JSON.parse(savedCities) : [];
-        } catch (error) {
-            console.error("Error loading cities:", error);
-            return [];
-        }
-    });
-    
     function handleAddCity(data: CityWeatherData) {
         setData(prev => [...prev, data]);
     }
-    // ذخیره خودکار در localStorage
+    // خواندن شهرهای ذخیره‌شده
+    // دو تا useEffect داریم: یکی برای خواندن و یکی برای ذخیره کردن.
     useEffect(() => {
-        localStorage.setItem("cities", JSON.stringify(data));
+        const timer = setTimeout(() => {
+            try {
+                const savedCities = localStorage.getItem("cities");
+                if (savedCities) {
+                    setData(JSON.parse(savedCities));
+                }
+            } catch (error) {
+                // این برای قطعی اینترنته
+                console.error("Error loading cities:", error);
+            } finally {
+                setIsLoaded(true);
+            }
+        }, 0);
+
+        return () => clearTimeout(timer);
+    }, []);
+
+    // ذخیره شهرها
+    useEffect(() => {
+        if (isLoaded) {
+            localStorage.setItem("cities", JSON.stringify(data));
+        }
     }, [data]);
 
 
