@@ -19,7 +19,7 @@ export default function CitiesPage() {
     // خواندن شهرهای ذخیره‌شده
     // دو تا useEffect داریم: یکی برای خواندن و یکی برای ذخیره کردن.
     useEffect(() => {
-        const timer = setTimeout(() => {
+       setTimeout(() => {
             try {
                 const savedCities = localStorage.getItem("cities");
                 if (savedCities) {
@@ -33,15 +33,14 @@ export default function CitiesPage() {
             }
         }, 0);
 
-        return () => clearTimeout(timer);
     }, []);
 
-    // ذخیره شهرها
+    // ذخیره شهر ها
     useEffect(() => {
         if (isLoaded) {
             localStorage.setItem("cities", JSON.stringify(data));
         }
-    }, [data]);
+    }, [data, isLoaded]);
 
 
     return (
