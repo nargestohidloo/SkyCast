@@ -1,10 +1,15 @@
 
 import { Clock, History } from "lucide-react";
+import { CitiesBannerProps } from "@/types/types";
 
-export default function RecentlyCities() {
+export default function RecentlyCities({ data }: CitiesBannerProps) {
     return (
-        <div className="flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm max-lg:p-4">
-
+        <div
+            className={`flex w-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm max-lg:p-4 
+                ${data && data.length > 0
+                    ? "h-[350px]"
+                    : "h-65"} `}
+        >
             {/* Header */}
             <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-500 max-lg:h-10 max-lg:w-10">

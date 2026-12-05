@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import CitiesBanner from "./CitiesBanner";
 import CityCard from "./CityCard";
 import CitiyList from "./CityList";
@@ -10,11 +10,27 @@ import AddCityModal from "./AddCityModal";
 import { CityWeatherData } from "@/types/types";
 export default function CitiesPage() {
     const [isOpen, setIsOpen] = useState(false)
-    const [data, setData] = useState<CityWeatherData[]>([]);
 
+    const [data, setData] = useState<CityWeatherData[]>(() => {
+        // Lazy initialization - فقط یکبار اجرا می‌شود
+        try {
+            const savedCities = localStorage.getItem("cities");
+            return savedCities ? JSON.parse(savedCities) : [];
+        } catch (error) {
+            console.error("Error loading cities:", error);
+            return [];
+        }
+    });
+    
     function handleAddCity(data: CityWeatherData) {
         setData(prev => [...prev, data]);
     }
+    // ذخیره خودکار در localStorage
+    useEffect(() => {
+        localStorage.setItem("cities", JSON.stringify(data));
+    }, [data]);
+
+
     return (
         <>
             <div className="relative w-full *:text-black flex min-w-0 space-y-4 max-lg:flex-col max-lg:gap-4 max-lg:space-y-0">
@@ -52,8 +68,8 @@ export default function CitiesPage() {
                         <SearchCities />
                     </div>
 
-                    <div className="h-65 max-lg:h-auto">
-                        <RecentlyCities />
+                    <div className=" max-lg:h-auto">
+                        <RecentlyCities data={data} />
                     </div>
 
                 </div>
