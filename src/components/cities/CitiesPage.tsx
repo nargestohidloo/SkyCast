@@ -12,13 +12,13 @@ export default function CitiesPage() {
     const [isOpen, setIsOpen] = useState(false)
     const [data, setData] = useState<CityWeatherData[]>([]);
     const [isLoaded, setIsLoaded] = useState(false);
+    const [data2, SetData2] = useState<CityWeatherData[]>([]);
 
     function handleAddCity(data: CityWeatherData) {
         setData(prev => [...prev, data]);
     }
     function handleAddCity2(data: CityWeatherData) {
-            console.log(data);
-
+        SetData2(prev => [...prev, data]);
     }
     // خواندن شهرهای ذخیره‌شده
     // دو تا useEffect داریم: یکی برای خواندن و یکی برای ذخیره کردن.
@@ -69,7 +69,7 @@ export default function CitiesPage() {
                     )}
 
                     <div>
-                        <CityCard />
+                       <CityCard data={data2} />
                     </div>
 
                     <div>

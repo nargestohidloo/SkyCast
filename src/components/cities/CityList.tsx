@@ -47,7 +47,7 @@ export default function CityList({ data, handleAddCity2 }: CitiesBannerProps) {
                                     </div>
 
                                     <Star
-                                        onClick={() => handleAddCity2?(val) : ""}
+                                        onClick={() => handleAddCity2?.(val)}
                                         size={16}
                                         className="shrink-0 text-slate-400 transition-colors hover:fill-amber-400 hover:text-amber-400"
                                     />

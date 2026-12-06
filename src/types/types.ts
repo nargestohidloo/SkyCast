@@ -185,3 +185,6 @@ export interface WeatherApiData {
   hourly: HourlyWeather;
   timezone: string;
 }
+export type CityCardProps = {
+    data: CityWeatherData[];
+};
