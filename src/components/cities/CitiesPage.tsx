@@ -16,10 +16,14 @@ export default function CitiesPage() {
     function handleAddCity(data: CityWeatherData) {
         setData(prev => [...prev, data]);
     }
+    function handleAddCity2(data: CityWeatherData) {
+            console.log(data);
+
+    }
     // خواندن شهرهای ذخیره‌شده
     // دو تا useEffect داریم: یکی برای خواندن و یکی برای ذخیره کردن.
     useEffect(() => {
-       setTimeout(() => {
+        setTimeout(() => {
             try {
                 const savedCities = localStorage.getItem("cities");
                 if (savedCities) {
@@ -69,7 +73,7 @@ export default function CitiesPage() {
                     </div>
 
                     <div>
-                        <CitiyList data={data} />
+                        <CitiyList data={data} handleAddCity2={handleAddCity2} />
                     </div>
 
                 </div>

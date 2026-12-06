@@ -2,7 +2,7 @@
 import { Building2, Wind, Droplets, Star, ThermometerSun } from "lucide-react";
 import { CitiesBannerProps } from "@/types/types";
 
-export default function CityList({ data }: CitiesBannerProps) {
+export default function CityList({ data, handleAddCity2 }: CitiesBannerProps) {
     return (
         <>
             {/* حتی اگر ارایه خالی باشه بازم مقدار صحیح میشه و کدهای داخلشو میخونه */}
@@ -47,6 +47,7 @@ export default function CityList({ data }: CitiesBannerProps) {
                                     </div>
 
                                     <Star
+                                        onClick={() => handleAddCity2?(val) : ""}
                                         size={16}
                                         className="shrink-0 text-slate-400 transition-colors hover:fill-amber-400 hover:text-amber-400"
                                     />

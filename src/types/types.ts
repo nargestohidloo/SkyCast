@@ -166,20 +166,22 @@ export interface HourlyAQI {
   european_aqi: (number | null)[];
 }
 export interface CityWeatherData {
-    current: CurrentWeather;
-    daily: DailyWeather;
-    hourly: HourlyWeather;
-    timezone: string;
-    city: City;
+  current: CurrentWeather;
+  daily: DailyWeather;
+  hourly: HourlyWeather;
+  timezone: string;
+  city: City;
 }
-export  interface CitiesBannerProps  {
+export interface CitiesBannerProps {
   onAddCity?: (value: boolean) => void;
   handleAddCity?: (data: CityWeatherData) => void;
-    data?: CityWeatherData[];
+  data?: CityWeatherData[];
+  handleAddCity2?: (data: CityWeatherData) => void;
+
 };
 export interface WeatherApiData {
-    current: CurrentWeather;
-    daily: DailyWeather;
-    hourly: HourlyWeather;
-    timezone: string;
+  current: CurrentWeather;
+  daily: DailyWeather;
+  hourly: HourlyWeather;
+  timezone: string;
 }
