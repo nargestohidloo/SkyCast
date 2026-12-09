@@ -26,8 +26,12 @@ export default function CitiesPage() {
         setTimeout(() => {
             try {
                 const savedCities = localStorage.getItem("cities");
+                const savedCities2 = localStorage.getItem("cities2");
                 if (savedCities) {
                     setData(JSON.parse(savedCities));
+                }
+                if (savedCities2) {
+                    SetData2(JSON.parse(savedCities2));
                 }
             } catch (error) {
                 // این برای قطعی اینترنته
@@ -43,8 +47,11 @@ export default function CitiesPage() {
     useEffect(() => {
         if (isLoaded) {
             localStorage.setItem("cities", JSON.stringify(data));
+            // بار اول حتما باید مقدار isLoaded رو true کنیم تا این کد اجرا نشه وگرنه مقدار اولیه خالی رو ذخیره میکنه و داده های قبلی پاک میشه
+            // بار اول حتما باید فیوریت کنه که دستور اجرا بشه
+            localStorage.setItem("cities2", JSON.stringify(data2));
         }
-    }, [data, isLoaded]);
+    }, [data, data2, isLoaded]);
 
 
     return (
