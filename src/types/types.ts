@@ -187,4 +187,4 @@ export interface WeatherApiData {
 }
 export type CityCardProps = {
     data: CityWeatherData[];
-};
+onRemoveCity: (cityId: number) => void;};

@@ -17,8 +17,24 @@ export default function CitiesPage() {
     function handleAddCity(data: CityWeatherData) {
         setData(prev => [...prev, data]);
     }
+
+
     function handleAddCity2(data: CityWeatherData) {
         SetData2(prev => [...prev, data]);
+    }
+
+
+    function onRemoveCity(cityId: number) {
+        const savedCities = localStorage.getItem("cities2");
+
+        const cities = JSON.parse(savedCities || "[]");
+
+        const updatedCities = cities.filter(
+            (city: CityWeatherData) => city.city.id !== cityId
+        );
+
+        localStorage.setItem("cities2", JSON.stringify(updatedCities));
+        SetData2(updatedCities);
     }
     // خواندن شهرهای ذخیره‌شده
     // دو تا useEffect داریم: یکی برای خواندن و یکی برای ذخیره کردن.
@@ -76,7 +92,7 @@ export default function CitiesPage() {
                     )}
 
                     <div>
-                       <CityCard data={data2} />
+                        <CityCard data={data2} onRemoveCity={onRemoveCity} />
                     </div>
 
                     <div>

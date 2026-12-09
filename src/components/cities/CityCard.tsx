@@ -2,7 +2,7 @@
 import { CityCardProps } from "@/types/types";
 import { Heart, MapPin, ThermometerSun, Droplets, Wind } from "lucide-react";
 
-export default function CityCard({ data }: CityCardProps) {
+export default function CityCard({ data, onRemoveCity }: CityCardProps) {
     return (
         <div className="w-full  overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm">
 
@@ -48,6 +48,7 @@ export default function CityCard({ data }: CityCardProps) {
                                 <Heart
                                     size={19}
                                     className="fill-rose-400 text-rose-400"
+                                    onClick={() => onRemoveCity(val.city.id)}
                                 />
                             </div>
 
