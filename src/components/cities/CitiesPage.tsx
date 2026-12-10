@@ -7,28 +7,28 @@ import RecentlyCities from "./RecentlyCities";
 import SearchCities from "./SearchCities";
 import WeatherTip from "./WeatherTip";
 import AddCityModal from "./AddCityModal";
-import { CityWeatherData } from "@/types/types";
+import { City, CityWeatherData } from "@/types/types";
 import { searchCities } from "@/services/weather";
 export default function CitiesPage() {
     const [isOpen, setIsOpen] = useState(false)
     const [data, setData] = useState<CityWeatherData[]>([]);
     const [isLoaded, setIsLoaded] = useState(false);
     const [data2, SetData2] = useState<CityWeatherData[]>([]);
-    const [data3, SetData3] = useState<CityWeatherData[]>([]);
-
+    const [data3, SetData3] = useState<City[]>([]);
     function handleAddCity(data: CityWeatherData) {
         setData(prev => [...prev, data]);
     }
 
-
     function handleAddCity2(data: CityWeatherData) {
         SetData2(prev => [...prev, data]);
     }
-   function handleAddCity3(data: string) {
-    searchCities(data).then((city) => {
-        SetData3(city)
-    })
-}
+
+
+    function handleAddCity3(data: string) {
+        searchCities(data).then((city) => {
+            SetData3(prev => [...prev , ...city]);
+        })
+    }
 
 
     function onRemoveCity(cityId: number) {
