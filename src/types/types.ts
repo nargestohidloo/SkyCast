@@ -177,6 +177,7 @@ export interface CitiesBannerProps {
   handleAddCity?: (data: CityWeatherData) => void;
   data?: CityWeatherData[];
   handleAddCity2?: (data: CityWeatherData) => void;
+  handleAddCity3?: (cityName: string) => void;
 
 };
 export interface WeatherApiData {

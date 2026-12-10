@@ -127,8 +127,6 @@ export function useWeather() {
         setIsCityModalOpen(false);
         setAirQuality(airData.current);
         setTimezone(data.timezone);
-
-
     }
 
 

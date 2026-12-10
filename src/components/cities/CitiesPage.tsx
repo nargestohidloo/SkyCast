@@ -8,11 +8,13 @@ import SearchCities from "./SearchCities";
 import WeatherTip from "./WeatherTip";
 import AddCityModal from "./AddCityModal";
 import { CityWeatherData } from "@/types/types";
+import { searchCities } from "@/services/weather";
 export default function CitiesPage() {
     const [isOpen, setIsOpen] = useState(false)
     const [data, setData] = useState<CityWeatherData[]>([]);
     const [isLoaded, setIsLoaded] = useState(false);
     const [data2, SetData2] = useState<CityWeatherData[]>([]);
+    const [data3, SetData3] = useState<CityWeatherData[]>([]);
 
     function handleAddCity(data: CityWeatherData) {
         setData(prev => [...prev, data]);
@@ -22,6 +24,11 @@ export default function CitiesPage() {
     function handleAddCity2(data: CityWeatherData) {
         SetData2(prev => [...prev, data]);
     }
+   function handleAddCity3(data: string) {
+    searchCities(data).then((city) => {
+        SetData3(city)
+    })
+}
 
 
     function onRemoveCity(cityId: number) {
@@ -100,20 +107,18 @@ export default function CitiesPage() {
                 <div className="w-[700px] h-full flex flex-col gap-2  lg:gap-2 max-lg:w-full ">
 
                     <div className="w-full h-70 max-lg:h-auto">
-                        <SearchCities />
+                        <SearchCities handleAddCity3={handleAddCity3} />
                     </div>
 
                     <div className=" max-lg:h-auto">
                         <RecentlyCities data={data} />
                     </div>
                     <div className="h-28 mt-0  ">
-                        <WeatherTip data={data}/>
+                        <WeatherTip data={data} />
                     </div>
                 </div>
 
-
             </div>
-
 
         </>
     );
