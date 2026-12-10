@@ -5,7 +5,7 @@ const MyData = ["Tehran", "London", "Tokyo", "Paris", "New York", "Dubai"];
 
 export default function SearchCities() {
     return (
-        <div className="w-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm max-lg:p-4">
+        <div className="w-full  rounded-2xl border border-slate-200 bg-white p-5 shadow-sm max-lg:p-4">
 
             {/* Header */}
             <div className="mb-5 flex items-center gap-3">

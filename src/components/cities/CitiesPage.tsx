@@ -26,12 +26,8 @@ export default function CitiesPage() {
 
     function onRemoveCity(cityId: number) {
         const savedCities = localStorage.getItem("cities2");
-
-        const cities = JSON.parse(savedCities || "[]");
-
-        const updatedCities = cities.filter(
-            (city: CityWeatherData) => city.city.id !== cityId
-        );
+        const cities = JSON.parse(savedCities!);
+        const updatedCities = cities.filter((val: CityWeatherData) => val.city.id !== cityId);
 
         localStorage.setItem("cities2", JSON.stringify(updatedCities));
         SetData2(updatedCities);
@@ -101,7 +97,7 @@ export default function CitiesPage() {
 
                 </div>
 
-                <div className="w-[700px] h-full flex flex-col gap-2 lg:gap-5 max-lg:w-full ">
+                <div className="w-[700px] h-full flex flex-col gap-2  lg:gap-2 max-lg:w-full ">
 
                     <div className="w-full h-70 max-lg:h-auto">
                         <SearchCities />
@@ -110,14 +106,15 @@ export default function CitiesPage() {
                     <div className=" max-lg:h-auto">
                         <RecentlyCities data={data} />
                     </div>
-
+                    <div className="h-28 mt-0  ">
+                        <WeatherTip data={data}/>
+                    </div>
                 </div>
 
+
             </div>
 
-            <div className="h-28 lg:ml-2 max-lg:w-full mt-2 lg:mt-0">
-                <WeatherTip />
-            </div>
+
         </>
     );
 }

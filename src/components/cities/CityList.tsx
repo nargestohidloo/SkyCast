@@ -11,7 +11,7 @@ export default function CityList({ data, handleAddCity2 }: CitiesBannerProps) {
             {/* پس اگر data خالی باشه، باز هم شرط درست محسوب می‌شه و وارد بخش اول می‌شه. */}
             {data && data.length > 0 ? (
 
-                <div className="max-h-[303px] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+                <div className="max-h-[303px]  overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
                     <div className="mb-6 flex items-center justify-between border-b border-slate-200/70 pb-4">
                         <div>
                             <h2 className="m-1 text-xl font-bold tracking-tight text-slate-800">
@@ -30,11 +30,11 @@ export default function CityList({ data, handleAddCity2 }: CitiesBannerProps) {
                             <span className="text-xs text-sky-600">Cities</span>
                         </div>
                     </div>
-                    <div className="flex flex-wrap gap-3 p-1">
+                    <div className="flex  flex-wrap gap-3 p-1">
                         {data.map((val) => (
                             <div
                                 key={val.city.id}
-                                className="group w-[145px] shrink-0 rounded-xl border border-blue-100 bg-gradient-to-br from-white via-blue-50 to-sky-100 p-2 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                                className="group w-[145px]  shrink-0 rounded-xl border border-blue-100 bg-gradient-to-br from-white via-blue-50 to-sky-100 p-2 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
                             >
                                 <div className="flex items-start justify-between">
                                     <div className="min-w-0">
@@ -109,7 +109,7 @@ export default function CityList({ data, handleAddCity2 }: CitiesBannerProps) {
                     </div>
                 </div>
             ) : (
-                <div className="flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm max-lg:gap-2 max-lg:p-4">
+                <div className="flex w-full h-[220px] flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm max-lg:gap-2 max-lg:p-4">
                     <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-500 max-lg:h-12 max-lg:w-12 max-lg:rounded-xl">
                         <Building2 className="size-[30px] max-lg:size-6" strokeWidth={1.7} />
                     </div>

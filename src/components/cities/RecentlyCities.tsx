@@ -5,10 +5,10 @@ import { CitiesBannerProps } from "@/types/types";
 export default function RecentlyCities({ data }: CitiesBannerProps) {
     return (
         <div
-            className={`flex w-full mt-9 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm max-lg:p-4 
+            className={`flex w-full lg:mt-13 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm max-lg:p-4 
                 ${data && data.length > 0
-                    ? "h-[350px]"
-                    : "h-81"} `}
+                    ? "h-[300px]"
+                    : "h-60"} `}
         >
             {/* Header */}
             <div className="flex items-center gap-3">

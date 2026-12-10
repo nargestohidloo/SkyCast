@@ -25,11 +25,11 @@ export default function CityCard({ data, onRemoveCity }: CityCardProps) {
             </div>
 
             {data.length > 0 ? (
-                <div className="grid max-h-[230px] overflow-y-auto  grid-cols-1 gap-2 p-3 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid max-h-[250px] overflow-y-auto  grid-cols-1 gap-2 p-3 sm:grid-cols-2 xl:grid-cols-3">
                     {data.map((val) => (
                         <div
                             key={val.city.id}
-                            className="group relative overflow-hidden rounded-2xl border border-sky-100 bg-gradient-to-br from-white via-sky-50 to-blue-100 p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                            className="group h-[220px] mt-2 relative overflow-hidden rounded-2xl border border-sky-100 bg-gradient-to-br from-white via-sky-50 to-blue-100 p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                         >
                             <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-sky-200/30 blur-2xl" />
 
