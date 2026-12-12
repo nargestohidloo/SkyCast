@@ -9,6 +9,7 @@ import WeatherTip from "./WeatherTip";
 import AddCityModal from "./AddCityModal";
 import { City, CityWeatherData } from "@/types/types";
 import { searchCities } from "@/services/weather";
+import { getWeather } from "@/services/weather";
 export default function CitiesPage() {
     const [isOpen, setIsOpen] = useState(false)
     const [data, setData] = useState<CityWeatherData[]>([]);
@@ -24,10 +25,26 @@ export default function CitiesPage() {
     }
 
 
+
     function handleAddCity3(data: string) {
         searchCities(data).then((city) => {
-            SetData3(prev => [...prev , ...city]);
-        })
+            console.log(city);
+            const myCity = city[0];
+
+            if (!myCity) return;
+
+
+            getWeather(myCity.latitude, myCity.longitude).then((weatherData) => {
+
+                const newCityData = {
+                    ...weatherData,
+                    city: myCity
+                };
+
+                SetData2(prev => [...prev, newCityData]);
+
+            });
+        });
     }
 
 

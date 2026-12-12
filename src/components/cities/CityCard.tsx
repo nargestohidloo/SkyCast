@@ -2,7 +2,7 @@
 import { CityCardProps } from "@/types/types";
 import { Heart, MapPin, ThermometerSun, Droplets, Wind } from "lucide-react";
 
-export default function CityCard({ data, onRemoveCity }: CityCardProps) {
+export default function CityCard({ data,  onRemoveCity }: CityCardProps) {
     return (
         <div className="w-full  overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm">
 
@@ -24,7 +24,7 @@ export default function CityCard({ data, onRemoveCity }: CityCardProps) {
                 </div>
             </div>
 
-            {data.length > 0 ? (
+            {data.length > 0  ? (
                 <div className="grid max-h-[250px] overflow-y-auto  grid-cols-1 gap-2 p-3 sm:grid-cols-2 xl:grid-cols-3">
                     {data.map((val) => (
                         <div
@@ -91,6 +91,7 @@ export default function CityCard({ data, onRemoveCity }: CityCardProps) {
                         </div>
                     ))}
                 </div>
+                
             ) : (
                 <div className="flex flex-col items-center justify-center px-5 py-10 text-center">
                     <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-rose-50">
