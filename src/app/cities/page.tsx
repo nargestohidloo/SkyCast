@@ -1,30 +1,31 @@
-"use client"
-
+﻿"use client";
+import { useState } from "react";
 import CitiesPage from "@/components/cities/CitiesPage";
+import CitySearchModal from "@/components/cities/CitySearchModal";
 import MainLayout from "@/components/layout/MainLayout";
-import { useWeather } from "@/hooks/useWeather";
 
 export default function Page() {
+    const [searchQuery, setSearchQuery] = useState("");
+    const [submittedQuery, setSubmittedQuery] = useState("");
 
-    const {
-        searchQuery,
-        setSearchQuery,
-        handleSearch,
-    } = useWeather();
-
+    // فقط با Enter یا کلیک روی ذره‌بین جست‌وجو شروع می‌شود.
+    function handleSearch() {
+        setSubmittedQuery(searchQuery.trim());
+    }
 
     return (
-        <div>
-            <MainLayout
-                searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
-                handleSearch={handleSearch}
-            >
-                <CitiesPage 
-                
+        <MainLayout
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            handleSearch={handleSearch}
+        >
+            <CitiesPage />
+            {submittedQuery && (
+                <CitySearchModal
+                    query={submittedQuery}
+                    onClose={() => setSubmittedQuery("")}
                 />
-            </MainLayout>
-
-        </div>
-    )
+            )}
+        </MainLayout>
+    );
 }
