@@ -13,6 +13,16 @@ function isNumberArray(value: unknown): value is number[] {
     return Array.isArray(value) && value.every(item => typeof item === "number" && Number.isFinite(item));
 }
 
+function isStringArray(value: unknown): value is string[] {
+    return Array.isArray(value) && value.every(item => typeof item === "string");
+}
+
+function isNullableNumberArray(value: unknown): value is (number | null)[] {
+    return Array.isArray(value) && value.every(item =>
+        item === null || (typeof item === "number" && Number.isFinite(item))
+    );
+}
+
 function validateCoordinates(latitude: number, longitude: number) {
     if (
         !Number.isFinite(latitude) ||
@@ -84,13 +94,29 @@ export async function getWeather(latitude: number, longitude: number): Promise<W
         !isRecord(payload.hourly) ||
         typeof payload.timezone !== "string" ||
         typeof payload.current.time !== "string" ||
-        typeof payload.current.temperature_2m !== "number" ||
-        typeof payload.current.weather_code !== "number" ||
-        !Array.isArray(payload.daily.time) ||
+        !Number.isFinite(payload.current.temperature_2m) ||
+        !Number.isFinite(payload.current.relative_humidity_2m) ||
+        !Number.isFinite(payload.current.apparent_temperature) ||
+        !Number.isFinite(payload.current.is_day) ||
+        !Number.isFinite(payload.current.weather_code) ||
+        !Number.isFinite(payload.current.wind_speed_10m) ||
+        !Number.isFinite(payload.current.wind_direction_10m) ||
+        !isStringArray(payload.daily.time) ||
+        !isNumberArray(payload.daily.weather_code) ||
         !isNumberArray(payload.daily.temperature_2m_max) ||
         !isNumberArray(payload.daily.temperature_2m_min) ||
+        !isNumberArray(payload.daily.apparent_temperature_max) ||
+        !isNumberArray(payload.daily.apparent_temperature_min) ||
+        !isStringArray(payload.daily.sunrise) ||
+        !isStringArray(payload.daily.sunset) ||
+        !isNumberArray(payload.daily.precipitation_sum) ||
+        !isNumberArray(payload.daily.uv_index_max) ||
+        !isStringArray(payload.hourly.time) ||
         !isNumberArray(payload.hourly.temperature_2m) ||
-        !Array.isArray(payload.hourly.time)
+        !isNumberArray(payload.hourly.apparent_temperature) ||
+        !isNumberArray(payload.hourly.relative_humidity_2m) ||
+        !isNumberArray(payload.hourly.wind_speed_10m) ||
+        !isNumberArray(payload.hourly.wind_direction_10m)
     ) {
         throw new Error("Weather API returned an invalid response");
     }
@@ -126,8 +152,8 @@ export async function getAirQuality(latitude: number, longitude: number): Promis
         !isRecord(payload.hourly) ||
         typeof payload.current.european_aqi !== "number" ||
         typeof payload.current.uv_index !== "number" ||
-        !Array.isArray(payload.hourly.time) ||
-        !Array.isArray(payload.hourly.european_aqi)
+        !isStringArray(payload.hourly.time) ||
+        !isNullableNumberArray(payload.hourly.european_aqi)
     ) {
         throw new Error("Air quality API returned an invalid response");
     }
