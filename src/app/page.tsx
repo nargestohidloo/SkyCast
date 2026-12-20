@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 // وارد کردن کامپوننت‌های موردنیاز صفحه
 import MainLayout from "@/components/layout/MainLayout";
 // کامپوننت ها 
@@ -15,6 +15,7 @@ import {
 // وارد کردن هوک مدیریت اطلاعات آب‌وهوا
 import { useWeather } from "@/hooks/useWeather";
 import { useState } from "react";
+import DashboardSkeleton from "@/components/weather/DashboardSkeleton";
 
 export default function Page() {
   // اجرای هوک و دریافت اطلاعات و توابع موردنیاز
@@ -58,7 +59,7 @@ export default function Page() {
         </div>
       )}
       {loading && weather && <p role="status" className="mb-3 text-sm">Updating weather…</p>}
-      {(weather || loading) && <div className="w-full min-w-0 space-y-4">
+      {loading && !weather ? <DashboardSkeleton /> : weather && <div className="w-full min-w-0 space-y-4">
 
         {/* ردیف اول: وضعیت فعلی آب‌وهوا */}
         <div className="grid w-full min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">

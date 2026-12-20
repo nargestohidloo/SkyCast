@@ -6,6 +6,7 @@ import MainLayout from "@/components/layout/MainLayout";
 import { useWeather } from "@/hooks/useWeather";
 import ReportChart, { dayLabel } from "./ReportChart";
 import StatCard from "./StatCard";
+import ReportsSkeleton from "./ReportsSkeleton";
 
 export default function ReportsPage() {
     const fmt = useWeatherFormat();
@@ -45,7 +46,7 @@ export default function ReportsPage() {
                         <Download size={17} /> Download CSV
                     </button>
                 </div>
-                {loading && <p role="status">Loading forecast…</p>}
+                {loading && !daily && <ReportsSkeleton />}
                 {error && <p role="alert">{error} <button className="underline" onClick={retry}>Reload forecast</button></p>}
                 {daily && (
                     <>

@@ -1,4 +1,6 @@
-﻿"use client";
+"use client";
+
+import SkyCastLoader from "@/components/account/SkyCastLoader";
 
 import { createContext, useContext, type ReactNode } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -21,7 +23,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
     // با تغییر حساب، stateهای صفحه قبلی را به حساب بعدی منتقل نکن.
     return (
         <AccountContext.Provider key={user?.id ?? "guest"} value={user}>
-            {isPending ? <div role="status" className="grid min-h-screen place-items-center text-blue-600">Loading SkyCast…</div> : children}
+            {isPending ? <SkyCastLoader /> : children}
         </AccountContext.Provider>
     );
 }
