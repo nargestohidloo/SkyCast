@@ -22,7 +22,7 @@ export default function LanguageToggle() {
             aria-label={locale === "en" ? "Switch to Persian" : "Switch to English"}
             className="shrink-0 rounded-lg border border-blue-100 px-2.5 py-2 text-xs font-semibold text-blue-800 transition hover:bg-blue-50 sm:px-3"
         >
-            {locale === "en" ? "فا" : "EN"}
+            {locale === "en" ? "فارسی" : "English"}
         </button>
     );
 }
