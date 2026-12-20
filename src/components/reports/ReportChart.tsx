@@ -2,16 +2,18 @@
 import { useState } from "react";
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { DailyWeather } from "@/types/types";
+import { useLocale } from "@/i18n/LocaleProvider";
 
-export function dayLabel(date: string) {
-    return new Date(date + "T12:00").toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" });
+export function dayLabel(date: string, locale = "en-US") {
+    return new Date(date + "T12:00").toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short" });
 }
 
 export default function ReportChart({ daily }: { daily: DailyWeather }) {
     const fmt = useWeatherFormat();
+    const { t } = useLocale();
     const [rain, setRain] = useState(false);
     const rows = daily.time.map((date, index) => ({
-        date: dayLabel(date),
+        date: dayLabel(date, fmt.locale),
         high: fmt.temp(daily.temperature_2m_max[index]),
         low: fmt.temp(daily.temperature_2m_min[index]),
         rain: fmt.rain(daily.precipitation_sum?.[index] ?? 0),
@@ -20,9 +22,9 @@ export default function ReportChart({ daily }: { daily: DailyWeather }) {
     return (
         <section className="min-w-0 rounded-2xl bg-white p-4 shadow-sm sm:p-6">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-lg font-semibold">Seven-day outlook</h2>
+                <h2 className="text-lg font-semibold">{t("sevenDayOutlook")}</h2>
                 <div className="flex rounded-xl bg-slate-100 p-1 text-xs sm:text-sm">
-                    {["Temperature", "Precipitation"].map((name, index) => (
+                    {[t("temperature"), t("precipitation")].map((name, index) => (
                         <button key={name} aria-pressed={rain === Boolean(index)} onClick={() => setRain(Boolean(index))}
                             className="rounded-lg px-3 py-2 aria-pressed:bg-white aria-pressed:text-blue-700 aria-pressed:shadow-sm">{name}</button>
                     ))}
@@ -38,10 +40,10 @@ export default function ReportChart({ daily }: { daily: DailyWeather }) {
                             tick={{ fill: "var(--plot-label)", fontSize: 11 }} axisLine={false} tickLine={false} />
                         <Tooltip contentStyle={{ background: "var(--canvas)", border: "none", borderRadius: 12 }} />
                         <Legend />
-                        {rain ? <Bar dataKey="rain" name="Precipitation" unit={" " + fmt.depth} fill="#4297ef" radius={[8, 8, 0, 0]} maxBarSize={44} /> : (
+                        {rain ? <Bar dataKey="rain" name={t("precipitation")} unit={" " + fmt.depth} fill="#4297ef" radius={[8, 8, 0, 0]} maxBarSize={44} /> : (
                             <>
-                                <Line dataKey="high" name="High" unit={fmt.degree} stroke="#f08a40" strokeWidth={3} type="monotone" />
-                                <Line dataKey="low" name="Low" unit={fmt.degree} stroke="#3888fc" strokeWidth={3} type="monotone" />
+                                <Line dataKey="high" name={t("high")} unit={fmt.degree} stroke="#f08a40" strokeWidth={3} type="monotone" />
+                                <Line dataKey="low" name={t("low")} unit={fmt.degree} stroke="#3888fc" strokeWidth={3} type="monotone" />
                             </>
                         )}
                     </ComposedChart>
