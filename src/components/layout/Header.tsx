@@ -1,101 +1,35 @@
+﻿"use client";
 
-"use client";
-
+import Image from "next/image";
+import WeatherNotifications from "./WeatherNotifications";
+import Link from "next/link";
+import { Search, UserRound, ChevronRight } from "lucide-react";
+import { usePreferences } from "@/hooks/usePreferences";
 import type { HeaderProps } from "@/types/types";
-import {
-    Search,
-    Sun,
-    Moon,
-    ChevronDown,
-    UserRound,
-    Bell,
-} from "lucide-react";
+import { useAccount } from "@/components/account/AccountProvider";
+import ThemeSwitch from "./ThemeSwitch";
 
-export default function Header({
-    searchQuery,
-    setSearchQuery,
-    handleSearch,
-}: HeaderProps) {
+export default function Header({ searchQuery, setSearchQuery, handleSearch }: HeaderProps) {
+    const user = useAccount();
+    const { name, inApp } = usePreferences();
+
     return (
-        <header className="relative flex h-[60px] w-full min-w-0 items-center justify-between gap-2 rounded-2xl border border-blue-100 bg-white/90 px-2.5 shadow-sm sm:gap-3 sm:px-4 lg:px-5">
-
-            {/* Search */}
-            <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-blue-100 bg-blue-50/50 px-3 transition-all duration-200 focus-within:border-blue-400 focus-within:ring-4 focus-within:ring-blue-100/70 sm:max-w-[45%] sm:gap-3 sm:px-4">
-
-                <button
-                    type="button"
-                    onClick={() => handleSearch?.()}
-                    aria-label="Search"
-                    className="shrink-0 text-blue-800 transition hover:text-blue-500"
-                >
-                    <Search size={18} />
-                </button>
-
-                <input
-                    className="w-full min-w-0 bg-transparent text-xs text-slate-700 outline-none placeholder:text-slate-400 sm:text-sm"
-                    value={searchQuery ?? ""}
-                    onChange={(e) => setSearchQuery?.(e.target.value)}
-                    onKeyDown={(e) => {
-                        if (e.key === "Enter") handleSearch?.();
-                    }}
-                    type="text"
-                    placeholder="Search city..."
-                />
-            </div>
-
-            {/* Header Actions */}
-            <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3 lg:gap-4">
-
-                {/* Theme */}
-                <div className="flex items-center gap-0.5 rounded-full border border-blue-100 bg-blue-50/70 p-0.5 sm:gap-1 sm:p-1">
-                    <button
-                        aria-label="Light mode"
-                        className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500 text-white shadow-sm transition hover:bg-blue-600 sm:h-9 sm:w-9"
-                    >
-                        <Sun size={17} />
-                    </button>
-
-                    <button
-                        aria-label="Dark mode"
-                        className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 transition hover:bg-white hover:text-indigo-500 sm:h-9 sm:w-9"
-                    >
-                        <Moon size={17} />
-                    </button>
-                </div>
-
-                {/* Notifications */}
-                <button
-                    aria-label="Notifications"
-                    className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-blue-100 bg-white text-slate-600 transition hover:bg-blue-50 sm:h-10 sm:w-10"
-                >
-                    <Bell size={19} />
-
-                    <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
-                </button>
-
-                {/* Divider */}
-                <div className="hidden h-8 w-px bg-slate-200 sm:block" />
-
-                {/* User */}
-                <div className="flex shrink-0 items-center gap-2 rounded-xl sm:gap-3 sm:px-1">
-
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 sm:h-10 sm:w-10">
-                        <UserRound size={20} />
-                    </div>
-
-                    <div className="hidden min-w-0 sm:block">
-                        <p className="whitespace-nowrap text-sm text-blue-950">
-                            Narges Tohidloo
-                        </p>
-                    </div>
-
-                    <ChevronDown
-                        size={17}
-                        className="hidden shrink-0 text-blue-800 sm:block"
-                    />
-                </div>
-
-            </div>
+        <header className="flex min-h-16 items-center gap-2 rounded-2xl border border-blue-100 bg-white px-2 shadow-sm sm:gap-4 sm:px-4">
+            <form role="search" onSubmit={event => { event.preventDefault(); handleSearch?.(); }}
+                className="mr-auto flex h-10 min-w-0 flex-1 items-center rounded-full border border-blue-100 bg-blue-50/50 pr-3 focus-within:ring-2 focus-within:ring-blue-400 sm:max-w-md">
+                <button aria-label="Search" className="p-2.5 text-blue-700"><Search size={18} /></button>
+                <input type="search" aria-label="Search city" placeholder="Search city..." value={searchQuery ?? ""}
+                    onChange={event => setSearchQuery?.(event.target.value)}
+                    className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 focus-visible:outline-none" />
+            </form>
+            <ThemeSwitch />
+            {inApp && <WeatherNotifications />}
+            <Link href={user ? "/settings" : "/account"} aria-label={user ? "Profile settings" : "Create account or sign in"} className="flex items-center gap-2 text-sm text-slate-800">
+                <span className="grid size-9 place-items-center rounded-full bg-blue-100 text-blue-700">{user?.image?.startsWith("data:image/jpeg;base64,") ? <Image unoptimized src={user.image} alt="" width={36} height={36} className="rounded-full" /> : <UserRound size={18} />}</span>
+                {user ? <span className="hidden max-w-36 truncate md:block">{name}</span>
+                    : <span className="hidden font-medium text-blue-700 sm:block">Create account</span>}
+                <ChevronRight className="hidden md:block" size={16} />
+            </Link>
         </header>
     );
 }

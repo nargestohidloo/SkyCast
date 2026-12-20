@@ -15,12 +15,14 @@ import {
 // وارد کردن هوک مدیریت اطلاعات آب‌وهوا
 import { useWeather } from "@/hooks/useWeather";
 import { useState } from "react";
+import DashboardSkeleton from "@/components/weather/DashboardSkeleton";
 
 export default function Page() {
   // اجرای هوک و دریافت اطلاعات و توابع موردنیاز
 
   // روش دریافت اطلاعات از ابجکت 
   const {
+    loading, error, retry, airLoading,
     weather,
     daily,
     cityName,
@@ -50,7 +52,14 @@ export default function Page() {
       setSearchQuery={setSearchQuery}
       handleSearch={handleSearch}
     >
-      <div className="w-full min-w-0 space-y-4">
+      {error && (
+        <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-4 text-sm">
+          {error}
+          <button onClick={retry} className="font-medium text-blue-600">Reload weather</button>
+        </div>
+      )}
+      {loading && weather && <p role="status" className="mb-3 text-sm">Updating weather…</p>}
+      {loading && !weather ? <DashboardSkeleton /> : weather && <div className="w-full min-w-0 space-y-4">
 
         {/* ردیف اول: وضعیت فعلی آب‌وهوا */}
         <div className="grid w-full min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
@@ -83,9 +92,9 @@ export default function Page() {
         </div>
 
         {/* ردیف دوم: پیش‌بینی و شهرها */}
-        <div className="grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,380px)_minmax(0,205px)]">
+        <div className="grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-[minmax(0,1fr)_320px_210px]">
           {/* پیش‌بینی هفتگی */}
-          <div className="h-full min-w-0 md:col-span-2 xl:col-span-1">
+          <div className="h-full min-w-0 md:col-span-2 2xl:col-span-1">
             <Forecast
               daily={daily}
               DailyIcon={DailyIcon}
@@ -122,15 +131,17 @@ export default function Page() {
 
           {/* کیفیت هوا */}
           <div className="h-full min-w-0">
-            <WeatherQuality
+            {!airQuality && !airLoading ? (
+              <div className="grid h-full min-h-32 place-items-center rounded-2xl bg-white p-5 text-sm">Air quality unavailable. <button className="text-blue-600" onClick={retry}>Retry</button></div>
+            ) : <WeatherQuality
               daily={daily}
               airQuality={airQuality}
               selectedDay={selectedDay}
               Myaqi={aqi}
-            />
+            />}
           </div>
         </div>
-      </div>
+      </div>}
     </MainLayout>
   );
 }

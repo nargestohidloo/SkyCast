@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import type { WeatherQualityProps } from "@/types/types";
 
 import {
@@ -10,137 +10,115 @@ import {
 } from "lucide-react"
 
 export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }: WeatherQualityProps) {
-    const aqi = airQuality?.european_aqi ?? 0;
-    const uv = airQuality?.uv_index ?? 0;
-    console.log(Myaqi);
     const selectedDate = daily?.time[selectedDay];
+    const hourly = Myaqi?.european_aqi.filter((value, i): value is number =>
+        value !== null && Myaqi.time[i].startsWith(selectedDate ?? "missing")
+    ) ?? [];
+    const uv = selectedDay === 0 ? airQuality?.uv_index : daily?.uv_index_max[selectedDay];
+    const aqi = selectedDay === 0 ? airQuality?.european_aqi : hourly.length ? Math.max(...hourly) : null;
 
-    const mydata = Myaqi?.time?.map((time, index) => ({
-        time: time,
-        aqi: Myaqi.european_aqi[index]
-    })).filter((item) => item.time.split("T")[0] === selectedDate) ?? [];
-    console.log(mydata);
+    if (aqi == null || uv == null) {
+        return (
+            <div className="grid h-full min-h-36 place-items-center rounded-2xl bg-white p-5 text-sm text-slate-500">
+                {airQuality ? "No air quality forecast for this day." : "Loading air quality…"}
+            </div>
+        );
+    }
 
-    
-    const TheEndaqi = Math.max(...mydata.map((item) => item.aqi ?? 0));
-  
-    // هم روش ساعتی گرفت دارههم پیش بینی. من یکیشو ساعتی گرفتم یکیشو پیش بینی
-    const weeklyUVData = daily?.uv_index_max?.map((val, index) => ({
-        uv: val,
-        date: daily.time[index],
-    })) ?? [];
-
-
-    const DeafaultUV = selectedDay === 0 ? uv : weeklyUVData[selectedDay]?.uv ?? 0;
-    const DeafaultAQI = selectedDay === 0 ? aqi : TheEndaqi ?? 0;
-    const aqiPercent = Math.min(Math.max(DeafaultAQI, 0), 100);
-    const uvPercent = Math.min(Math.max((DeafaultUV / 11) * 100, 0), 100);
+    const aqiPercent = Math.min(Math.max(aqi, 0), 100);
+    const uvPercent = Math.min(Math.max((uv / 11) * 100, 0), 100);
 
 
 
     const uvState =
-        DeafaultUV <= 2 ? "Low" :
-            DeafaultUV <= 5 ? "Moderate" :
-                DeafaultUV <= 7 ? "High" :
-                    DeafaultUV <= 10 ? "Very High" :
+        uv <= 2 ? "Low" :
+            uv <= 5 ? "Moderate" :
+                uv <= 7 ? "High" :
+                    uv <= 10 ? "Very High" :
                         "Extreme";
 
     const aqiStatus =
-        DeafaultAQI <= 20 ? "Good" :
-            DeafaultAQI <= 40 ? "Fair" :
-                DeafaultAQI <= 60 ? "Moderate" :
-                    DeafaultAQI <= 80 ? "Poor" :
-                        DeafaultAQI <= 100 ? "Very Poor" :
+        aqi <= 20 ? "Good" :
+            aqi <= 40 ? "Fair" :
+                aqi <= 60 ? "Moderate" :
+                    aqi <= 80 ? "Poor" :
+                        aqi <= 100 ? "Very Poor" :
                             "Extremely Poor";
 
     const aqiDescription =
-        DeafaultAQI <= 20 ? "Air quality is good." :
-            DeafaultAQI <= 40 ? "Air quality is acceptable." :
-                DeafaultAQI <= 60 ? "Sensitive people should be cautious." :
-                    DeafaultAQI <= 80 ? "Health effects may occur." :
-                        DeafaultAQI <= 100 ? "Health alert: limit outdoor activity." :
+        aqi <= 20 ? "Air quality is good." :
+            aqi <= 40 ? "Air quality is acceptable." :
+                aqi <= 60 ? "Sensitive people should be cautious." :
+                    aqi <= 80 ? "Health effects may occur." :
+                        aqi <= 100 ? "Health alert: limit outdoor activity." :
                             "Avoid outdoor activities if possible.";
 
     const uvDescription =
-        DeafaultUV <= 2 ? "No special sun protection needed." :
-            DeafaultUV <= 5 ? "Use sunscreen if outdoors." :
-                DeafaultUV <= 7 ? "Protection is needed outdoors." :
-                    DeafaultUV <= 10 ? "Extra protection is essential." :
+        uv <= 2 ? "No special sun protection needed." :
+            uv <= 5 ? "Use sunscreen if outdoors." :
+                uv <= 7 ? "Protection is needed outdoors." :
+                    uv <= 10 ? "Extra protection is essential." :
                         "Avoid direct sunlight if possible.";
 
     const aqiColor =
-        DeafaultAQI <= 20 ? "text-green-600" :
-            DeafaultAQI <= 40 ? "text-lime-600" :
-                DeafaultAQI <= 60 ? "text-yellow-600" :
-                    DeafaultAQI <= 80 ? "text-orange-600" :
-                        DeafaultAQI <= 100 ? "text-red-600" :
+        aqi <= 20 ? "text-green-600" :
+            aqi <= 40 ? "text-lime-600" :
+                aqi <= 60 ? "text-yellow-600" :
+                    aqi <= 80 ? "text-orange-600" :
+                        aqi <= 100 ? "text-red-600" :
                             "text-red-800";
 
     const uvColor =
-        DeafaultUV <= 2 ? "text-green-600" :
-            DeafaultUV <= 5 ? "text-yellow-600" :
-                DeafaultUV <= 7 ? "text-orange-500" :
-                    DeafaultUV <= 10 ? "text-red-600" :
+        uv <= 2 ? "text-green-600" :
+            uv <= 5 ? "text-yellow-600" :
+                uv <= 7 ? "text-orange-500" :
+                    uv <= 10 ? "text-red-600" :
                         "text-purple-700";
 
     const aqiGaugeColor =
-        DeafaultAQI <= 20 ? "#16a34a" :
-            DeafaultAQI <= 40 ? "#65a30d" :
-                DeafaultAQI <= 60 ? "#ca8a04" :
-                    DeafaultAQI <= 80 ? "#ea580c" :
-                        DeafaultAQI <= 100 ? "#dc2626" :
+        aqi <= 20 ? "#16a34a" :
+            aqi <= 40 ? "#65a30d" :
+                aqi <= 60 ? "#ca8a04" :
+                    aqi <= 80 ? "#ea580c" :
+                        aqi <= 100 ? "#dc2626" :
                             "#991b1b";
 
     const uvGaugeColor =
-        DeafaultUV <= 2 ? "#16a34a" :
-            DeafaultUV <= 5 ? "#ca8a04" :
-                DeafaultUV <= 7 ? "#ea580c" :
-                    DeafaultUV <= 10 ? "#dc2626" :
+        uv <= 2 ? "#16a34a" :
+            uv <= 5 ? "#ca8a04" :
+                uv <= 7 ? "#ea580c" :
+                    uv <= 10 ? "#dc2626" :
                         "#7e22ce";
 
     const aqiBadge =
-        DeafaultAQI <= 20 ? "No health risk" :
-            DeafaultAQI <= 40 ? "Acceptable air quality" :
-                DeafaultAQI <= 60 ? "Sensitive groups: Be cautious" :
-                    DeafaultAQI <= 80 ? "Limit outdoor activity" :
-                        DeafaultAQI <= 100 ? "Health alert" :
+        aqi <= 20 ? "No health risk" :
+            aqi <= 40 ? "Acceptable air quality" :
+                aqi <= 60 ? "Sensitive groups: Be cautious" :
+                    aqi <= 80 ? "Limit outdoor activity" :
+                        aqi <= 100 ? "Health alert" :
                             "Avoid outdoor activity";
 
     const aqiBadgeColor =
-        DeafaultAQI <= 20 ? "bg-green-100 text-green-700" :
-            DeafaultAQI <= 40 ? "bg-lime-100 text-lime-700" :
-                DeafaultAQI <= 60 ? "bg-yellow-100 text-yellow-700" :
-                    DeafaultAQI <= 80 ? "bg-orange-100 text-orange-700" :
-                        DeafaultAQI <= 100 ? "bg-red-100 text-red-700" :
+        aqi <= 20 ? "bg-green-100 text-green-700" :
+            aqi <= 40 ? "bg-lime-100 text-lime-700" :
+                aqi <= 60 ? "bg-yellow-100 text-yellow-700" :
+                    aqi <= 80 ? "bg-orange-100 text-orange-700" :
+                        aqi <= 100 ? "bg-red-100 text-red-700" :
                             "bg-red-200 text-red-800";
 
     const uvBadge =
-        DeafaultUV <= 2 ? "No protection needed" :
-            DeafaultUV <= 5 ? "SPF 30+ recommended" :
-                DeafaultUV <= 7 ? "Use SPF 30+ and seek shade" :
-                    DeafaultUV <= 10 ? "Avoid midday sun" :
+        uv <= 2 ? "No protection needed" :
+            uv <= 5 ? "SPF 30+ recommended" :
+                uv <= 7 ? "Use SPF 30+ and seek shade" :
+                    uv <= 10 ? "Avoid midday sun" :
                         "Avoid sun exposure";
 
     const uvBadgeColor =
-        DeafaultUV <= 2 ? "bg-green-100 text-green-700" :
-            DeafaultUV <= 5 ? "bg-yellow-100 text-yellow-700" :
-                DeafaultUV <= 7 ? "bg-orange-100 text-orange-700" :
-                    DeafaultUV <= 10 ? "bg-red-100 text-red-700" :
+        uv <= 2 ? "bg-green-100 text-green-700" :
+            uv <= 5 ? "bg-yellow-100 text-yellow-700" :
+                uv <= 7 ? "bg-orange-100 text-orange-700" :
+                    uv <= 10 ? "bg-red-100 text-red-700" :
                         "bg-purple-100 text-purple-700";
-
-    if (!airQuality) {
-        return (
-            <div className="flex h-full w-full items-center justify-center rounded-[20px] bg-white">
-                <div className="flex flex-col items-center gap-4">
-                    <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600" />
-
-                    <p className="text-sm text-slate-500">
-                        Loading air quality...
-                    </p>
-                </div>
-            </div>
-        );
-    }
 
     return (
         <div className="min-h-[300px] w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200/80 bg-white p-3 shadow-[0_8px_30px_rgba(30,64,175,0.06)] sm:p-4">
@@ -178,12 +156,12 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                         <div
                             className="relative flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-full sm:h-[88px] sm:w-[88px]"
                             style={{
-                                background: `conic-gradient(${aqiGaugeColor} 0% ${aqiPercent}%, #e2e8f0 ${aqiPercent}% 100%)`
+                                background: `conic-gradient(${aqiGaugeColor} 0% ${aqiPercent}%, var(--plot-line) ${aqiPercent}% 100%)`
                             }}
                         >
                             <div className="flex h-[62px] w-[62px] flex-col items-center justify-center rounded-full bg-white sm:h-[72px] sm:w-[72px]">
                                 <span className="text-2xl font-bold text-slate-800 sm:text-3xl">
-                                    {DeafaultAQI}
+                                    {aqi}
                                 </span>
 
                                 <span className="text-[10px] font-semibold text-slate-500">
@@ -206,7 +184,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
 
                     {/* AQI Badge */}
                     <div className={`mt-2 flex min-w-0 items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-center text-[9px] font-semibold sm:text-[10px] ${aqiBadgeColor}`}>
-                        {DeafaultAQI <= 40 ? (
+                        {aqi <= 40 ? (
                             <CheckCircle2 size={13} className="shrink-0" />
                         ) : (
                             <AlertTriangle size={13} className="shrink-0" />
@@ -235,12 +213,12 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                         <div
                             className="relative flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-full sm:h-[88px] sm:w-[88px]"
                             style={{
-                                background: `conic-gradient(${uvGaugeColor} 0% ${uvPercent}%, #e2e8f0 ${uvPercent}% 100%)`
+                                background: `conic-gradient(${uvGaugeColor} 0% ${uvPercent}%, var(--plot-line) ${uvPercent}% 100%)`
                             }}
                         >
                             <div className="flex h-[62px] w-[62px] flex-col items-center justify-center rounded-full bg-white sm:h-[72px] sm:w-[72px]">
                                 <span className="text-2xl font-bold text-slate-800 sm:text-3xl">
-                                    {DeafaultUV}
+                                    {uv}
                                 </span>
 
                                 <span className="text-[10px] font-semibold text-slate-500">
@@ -263,7 +241,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
 
                     {/* UV Badge */}
                     <div className={`mt-2 flex min-w-0 items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-center text-[9px] font-semibold sm:text-[10px] ${uvBadgeColor}`}>
-                        {DeafaultUV <= 2 ? (
+                        {uv <= 2 ? (
                             <CheckCircle2 size={13} className="shrink-0" />
                         ) : (
                             <AlertTriangle size={13} className="shrink-0" />

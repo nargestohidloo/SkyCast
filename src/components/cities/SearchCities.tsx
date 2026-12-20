@@ -1,81 +1,81 @@
+﻿import { useState } from "react";
+import { Check, LoaderCircle, Plus, Search } from "lucide-react";
+import CitySkyline, { type Destination } from "./CitySkyline";
+import type { CityWeatherData } from "@/types/types";
 
-import { CitiesBannerProps } from "@/types/types";
-import { MapPin, Search, Plus } from "lucide-react";
+const destinations: [Destination, string][] = [
+    ["Tehran", "Iran"], ["London", "United Kingdom"], ["Tokyo", "Japan"],
+    ["Paris", "France"], ["New York", "United States"], ["Dubai", "United Arab Emirates"],
+];
 
-const MyData = ["Tehran", "London", "Tokyo", "Paris", "New York", "Dubai"];
+interface SearchCitiesProps {
+    onQuickAdd: (name: string) => Promise<string>;
+    favorites: CityWeatherData[];
+    onExplore: (name: string) => void;
+}
 
-export default function SearchCities({ handleAddCity3 }: CitiesBannerProps) {
+export default function SearchCities({ onQuickAdd, favorites, onExplore }: SearchCitiesProps) {
+    const [query, setQuery] = useState("");
+    const [message, setMessage] = useState("");
+    const [pending, setPending] = useState("");
+
+    async function add(name: string) {
+        if (pending || !name.trim()) return;
+        setPending(name.trim());
+        setMessage("");
+        try {
+            setMessage(await onQuickAdd(name.trim()));
+        } catch {
+            setMessage("Couldn’t add this city. Please try again.");
+        } finally {
+            setPending("");
+        }
+    }
+
     return (
-        <div className="w-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm max-lg:p-4">
-
-            {/* Header */}
-            <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-500">
-                    <MapPin size={21} strokeWidth={1.8} />
-                </div>
-
+        <section>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 className="text-base font-semibold text-slate-800">
-                        Quick Add
-                    </h3>
-                    <p className="mt-1 text-xs text-slate-400">
-                        Find and add your favorite cities
-                    </p>
+                    <h2 className="text-xl font-semibold tracking-tight">Explore cities</h2>
+                    <p className="mt-1 text-sm text-slate-600">Select a city for weather or use + to save a favorite.</p>
                 </div>
+                <form onSubmit={event => { event.preventDefault(); add(query); }}
+                    className="flex w-full items-center gap-2 rounded-xl border border-slate-200 bg-white p-1 pl-3 focus-within:border-blue-500 sm:w-60">
+                    <Search size={16} className="shrink-0 text-slate-500" />
+                    <input value={query} onChange={event => setQuery(event.target.value)} aria-label="City to favorite"
+                        placeholder="Quick add a favorite" className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
+                    <button aria-label="Add to favorites" disabled={!!pending || !query.trim()}
+                        className="rounded-lg bg-blue-600 p-2 text-white disabled:bg-blue-50 disabled:text-blue-600">
+                        {pending ? <LoaderCircle size={18} className="animate-spin" /> : <Plus size={18} />}
+                    </button>
+                </form>
             </div>
-
-            {/* Search */}
-            <div className="mb-6 flex h-11 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 transition-all focus-within:border-sky-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-sky-50">
-                <Search size={18} className="shrink-0 text-slate-400" />
-
-                <input
-                    type="text"
-                    placeholder="Search for a city..."
-                    className="h-full w-full bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400"
-                />
-            </div>
-
-            {/* Popular Cities */}
-            <div>
-                <div className="mb-3 flex items-center justify-between">
-                    <span className="text-sm font-semibold text-slate-700">
-                        Popular Cities
-                    </span>
-
-                    <span className="text-xs text-slate-400">
-                        {MyData.length} cities
-                    </span>
-                </div>
-
-                <div className="flex max-h-[126px] flex-col gap-2 overflow-y-auto pr-1">
-                    {MyData.map((val) => (
-                        <button
-                            key={val}
-                            className="group flex w-full shrink-0 items-center justify-between rounded-xl border border-slate-100 bg-white px-3 py-2.5 transition-colors hover:border-sky-100 hover:bg-sky-50/60"
-                        >
-                            <span className="flex items-center gap-2.5">
-                                <MapPin
-                                    size={15}
-                                    className="text-slate-400 transition-colors group-hover:text-sky-500"
-                                />
-                                <span className="text-sm font-medium text-slate-600 transition-colors group-hover:text-sky-700">
-                                    {val}
+            <p role="status" className="mb-3 text-sm text-blue-900 empty:hidden">{message}</p>
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
+                {destinations.map(([name, country]) => {
+                    const saved = favorites.some(({city}) => city.country === country && city.name.replace(/ City$/, "") === name);
+                    return (
+                        <article key={name} className="group relative overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-blue-950/5 transition hover:shadow-md">
+                            <button onClick={() => onExplore(name)} className="block w-full text-left focus-visible:outline-offset-[-3px]">
+                                <span className="block overflow-hidden">
+                                    <span className="block transition-transform duration-500 motion-safe:group-hover:scale-105">
+                                        <CitySkyline name={name} />
+                                    </span>
                                 </span>
-                            </span>
-
-                            <span
-                                onClick={() => {
-                                    handleAddCity3?.(val);
-                                }}
-                                className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all group-hover:bg-sky-100 group-hover:text-sky-600">
-                                <Plus size={16} />
-
-                            </span>
-                        </button>
-                    ))}
-                </div>
+                                <span className="block p-3 sm:p-4 sm:pr-16">
+                                    <span className="block font-semibold sm:text-lg">{name}</span>
+                                    <span className="block text-xs text-slate-500 sm:text-sm">{country}</span>
+                                </span>
+                            </button>
+                            <button disabled={saved || !!pending} onClick={() => add(name)}
+                                aria-label={saved ? name + " in favorites" : "Favorite " + name}
+                                className="absolute right-2 top-2 rounded-full bg-white/95 p-2 text-blue-700 shadow-sm hover:bg-blue-600 hover:text-white sm:top-auto sm:right-4 sm:bottom-5 sm:bg-blue-50 sm:p-2.5 sm:shadow-none">
+                                {saved ? <Check size={18} /> : pending === name ? <LoaderCircle className="animate-spin" size={18} /> : <Plus size={18} />}
+                            </button>
+                        </article>
+                    );
+                })}
             </div>
-
-        </div>
+        </section>
     );
 }

@@ -1,38 +1,41 @@
-
+﻿
 "use client";
 
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { getWeatherIcon } from "@/hooks/useWeather";
 import { getWeather } from "@/services/weather";
 import type { LocationProps, WeatherData } from "@/types/types";
 import { MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import Link from "next/link";
+
+const cities = [
+    { id: 1, name: "Tehran", latitude: 35.6892, longitude: 51.3890 },
+    { id: 2, name: "London", latitude: 51.5072, longitude: -0.1276 },
+    { id: 3, name: "Dubai", latitude: 25.2048, longitude: 55.2708 },
+    { id: 4, name: "Seoul", latitude: 37.5665, longitude: 126.9780 },
+];
+
 export default function Location({ onSelectCity }: LocationProps) {
-    const [weather, setWeather] = useState<WeatherData[]>([]);
-
-    const DailyIcon = weather.map((val) => {
-        return getWeatherIcon(
-            val.daily.weather_code[0],
-            val.current.is_day
-        );
-    });
-
-    const MyData = [
-        { id: 1, name: "Tehran", icon: DailyIcon?.[0], latitude: 35.6892, longitude: 51.3890, maxTemp: weather[0]?.daily?.temperature_2m_max[0], minTemp: weather[0]?.daily?.temperature_2m_min[0] },
-        { id: 2, name: "London", icon: DailyIcon?.[1], latitude: 51.5072, longitude: -0.1276, maxTemp: weather[1]?.daily?.temperature_2m_max[0], minTemp: weather[1]?.daily?.temperature_2m_min[0] },
-        { id: 3, name: "Dubai", icon: DailyIcon?.[2], latitude: 25.2048, longitude: 55.2708, maxTemp: weather[2]?.daily?.temperature_2m_max[0], minTemp: weather[2]?.daily?.temperature_2m_min[0] },
-        { id: 4, name: "Seoul", icon: DailyIcon?.[3], latitude: 37.5665, longitude: 126.9780, maxTemp: weather[3]?.daily?.temperature_2m_max[0], minTemp: weather[3]?.daily?.temperature_2m_min[0] },
-    ];
-
+    const fmt = useWeatherFormat();
+    const [weather, setWeather] = useState<(WeatherData | null)[]>([]);
     useEffect(() => {
-        Promise.all(
-            MyData.map((val) =>
-                getWeather(val.latitude, val.longitude)
-            )
-        ).then((data) => {
-            setWeather(data);
-        });
+        let active = true;
+        Promise.all(cities.map(city => getWeather(city.latitude, city.longitude).catch(() => null)))
+            .then(data => { if (active) setWeather(data); });
+        return () => { active = false; };
     }, []);
+
+    const MyData = cities.map((city, i) => {
+        const data = weather[i];
+        return {
+            ...city,
+            icon: data ? getWeatherIcon(data.daily.weather_code[0], data.current.is_day) : undefined,
+            maxTemp: data?.daily.temperature_2m_max[0],
+            minTemp: data?.daily.temperature_2m_min[0],
+        };
+    });
 
     return (
         <div className="h-full w-full min-w-0 rounded-2xl border border-slate-100 bg-white p-3 shadow-sm sm:p-4">
@@ -47,9 +50,9 @@ export default function Location({ onSelectCity }: LocationProps) {
                     </h2>
                 </div>
 
-                <button className="shrink-0 text-xs font-medium text-blue-500 transition hover:text-blue-700">
+                <Link href="/cities" className="shrink-0 text-xs font-medium text-blue-500 transition hover:text-blue-700">
                     View all
-                </button>
+                </Link>
             </div>
 
             {/* Cities */}
@@ -73,11 +76,11 @@ export default function Location({ onSelectCity }: LocationProps) {
                                 </span>
 
                                 <span className="text-xs font-semibold text-slate-800">
-                                    {val.maxTemp ?? "--"}°
+                                    {val.maxTemp == null ? "--" : fmt.temp(val.maxTemp)}°
                                 </span>
 
                                 <span className="text-xs text-slate-400">
-                                    {val.minTemp ?? "--"}°
+                                    {val.minTemp == null ? "--" : fmt.temp(val.minTemp)}°
                                 </span>
 
                                 <button

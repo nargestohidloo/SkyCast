@@ -1,125 +1,114 @@
-"use client"
+﻿"use client";
+
 import { useEffect, useState } from "react";
+import { storageKey, useAccount } from "@/components/account/AccountProvider";
 import CitiesBanner from "./CitiesBanner";
-import CityCard from "./CityCard";
-import CitiyList from "./CityList";
+import CityList from "./CityList";
 import RecentlyCities from "./RecentlyCities";
 import SearchCities from "./SearchCities";
-import WeatherTip from "./WeatherTip";
 import AddCityModal from "./AddCityModal";
-import { City, CityWeatherData } from "@/types/types";
-import { searchCities } from "@/services/weather";
-export default function CitiesPage() {
-    const [isOpen, setIsOpen] = useState(false)
-    const [data, setData] = useState<CityWeatherData[]>([]);
+import type { City, CityWeatherData } from "@/types/types";
+import { getWeather, searchCities } from "@/services/weather";
+
+interface CitiesPageProps {
+    recentCities: City[];
+    onSelectCity: (city: City | string) => void;
+}
+
+function uniqueCities(items: CityWeatherData[]) {
+    return Array.from(new Map(items.map(item => [item.city.id, item])).values());
+}
+
+export default function CitiesPage({ recentCities, onSelectCity }: CitiesPageProps) {
+    const userId = useAccount()?.id;
+    const savedKey = storageKey("cities", userId);
+    const favoritesKey = storageKey("cities2", userId);
+    const [isOpen, setIsOpen] = useState(false);
+    const [cities, setCities] = useState<CityWeatherData[]>([]);
+    const [favorites, setFavorites] = useState<CityWeatherData[]>([]);
     const [isLoaded, setIsLoaded] = useState(false);
-    const [data2, SetData2] = useState<CityWeatherData[]>([]);
-    const [data3, SetData3] = useState<City[]>([]);
-    function handleAddCity(data: CityWeatherData) {
-        setData(prev => [...prev, data]);
-    }
 
-    function handleAddCity2(data: CityWeatherData) {
-        SetData2(prev => [...prev, data]);
-    }
+    const [storageError, setStorageError] = useState(false);
 
-
-    function handleAddCity3(data: string) {
-        searchCities(data).then((city) => {
-            SetData3(prev => [...prev , ...city]);
-        })
-    }
-
-
-    function onRemoveCity(cityId: number) {
-        const savedCities = localStorage.getItem("cities2");
-        const cities = JSON.parse(savedCities!);
-        const updatedCities = cities.filter((val: CityWeatherData) => val.city.id !== cityId);
-
-        localStorage.setItem("cities2", JSON.stringify(updatedCities));
-        SetData2(updatedCities);
-    }
-    // خواندن شهرهای ذخیره‌شده
-    // دو تا useEffect داریم: یکی برای خواندن و یکی برای ذخیره کردن.
+    // کلیدهای قبلی را نگه می‌داریم تا شهرهای ذخیره‌شده همچنان نمایش داده شوند.
     useEffect(() => {
-        setTimeout(() => {
+        let active = true;
+        const timer = setTimeout(async () => {
             try {
-                const savedCities = localStorage.getItem("cities");
-                const savedCities2 = localStorage.getItem("cities2");
-                if (savedCities) {
-                    setData(JSON.parse(savedCities));
-                }
-                if (savedCities2) {
-                    SetData2(JSON.parse(savedCities2));
-                }
-            } catch (error) {
-                // این برای قطعی اینترنته
-                console.error("Error loading cities:", error);
-            } finally {
+                const saved = JSON.parse(localStorage.getItem(savedKey) ?? "[]");
+                const starred = uniqueCities(JSON.parse(localStorage.getItem(favoritesKey) ?? "[]"));
+                const all = uniqueCities([...saved, ...starred]);
+                setCities(all);
+                setFavorites(starred);
                 setIsLoaded(true);
+
+                // هر بار فقط سه شهر را به‌روز می‌کنیم. در حالت آفلاین آخرین داده باقی می‌ماند.
+                for (let i = 0; active && i < all.length; i += 3) {
+                    await Promise.all(all.slice(i, i + 3).map(async item => {
+                        const { city } = item;
+                        const weather = await getWeather(city.latitude, city.longitude).catch(() => null);
+                        if (!active || !weather) return;
+                        const update = (entries: CityWeatherData[]) => entries.map(entry =>
+                            entry.city.id === city.id ? { ...weather, city } : entry
+                        );
+                        setCities(update);
+                        setFavorites(update);
+                    }));
+                }
+            } catch {
+                setStorageError(true);
             }
         }, 0);
+        return () => { active = false; clearTimeout(timer); };
+    }, [savedKey, favoritesKey]);
 
-    }, []);
-
-    // ذخیره شهر ها
     useEffect(() => {
-        if (isLoaded) {
-            localStorage.setItem("cities", JSON.stringify(data));
-            // بار اول حتما باید مقدار isLoaded رو true کنیم تا این کد اجرا نشه وگرنه مقدار اولیه خالی رو ذخیره میکنه و داده های قبلی پاک میشه
-            // بار اول حتما باید فیوریت کنه که دستور اجرا بشه
-            localStorage.setItem("cities2", JSON.stringify(data2));
+        if (!isLoaded) return;
+        try {
+            localStorage.setItem(savedKey, JSON.stringify(cities));
+            localStorage.setItem(favoritesKey, JSON.stringify(favorites));
+        } catch {
+            console.warn("Could not save cities to browser storage.");
         }
-    }, [data, data2, isLoaded]);
+    }, [cities, favorites, isLoaded, savedKey, favoritesKey]);
 
+    function handleAddCity(item: CityWeatherData) {
+        setCities(previous => uniqueCities([...previous, item]));
+        setFavorites(previous => previous.map(entry => entry.city.id === item.city.id ? item : entry));
+    }
+
+    function removeCity(city: City) {
+        if (!window.confirm(`Remove ${city.name} from saved cities and favorites?`)) return;
+        setCities(previous => previous.filter(entry => entry.city.id !== city.id));
+        setFavorites(previous => previous.filter(entry => entry.city.id !== city.id));
+    }
+
+    function toggleFavorite(item: CityWeatherData) {
+        handleAddCity(item);
+        setFavorites(previous => previous.some(entry => entry.city.id === item.city.id)
+            ? previous.filter(entry => entry.city.id !== item.city.id)
+            : [item, ...previous]);
+    }
+
+    async function quickAdd(name: string) {
+        const [city] = await searchCities(name);
+        if (!city) return "No city found. Try another name.";
+        const weather = await getWeather(city.latitude, city.longitude);
+        const item = { ...weather, city };
+        handleAddCity(item);
+        setFavorites(previous => uniqueCities([...previous, item]));
+        return city.name + " saved to favorites.";
+    }
 
     return (
-        <>
-            <div className="relative w-full *:text-black flex min-w-0 space-y-4 max-lg:flex-col max-lg:gap-4 max-lg:space-y-0">
-
-                <div className="h-full w-full m-2 flex flex-col gap-2 max-lg:m-0 max-lg:w-full">
-
-                    <div className="w-full h-[100px]">
-                        <CitiesBanner
-                            onAddCity={setIsOpen}
-                        />
-                    </div>
-                    {isOpen && (
-                        <>
-                            {/* فیکسد باعث میشه از اندازه اصلی خارج بشه و نسبت به انداره مرورگر جا بگیره */}
-                            <div className="fixed inset-0 z-998  bg-black/40"></div>
-                            <div className="w-[400px] fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-999 ">
-                                <AddCityModal onAddCity={setIsOpen} handleAddCity={handleAddCity} />
-                            </div>
-                        </>
-                    )}
-
-                    <div>
-                        <CityCard data={data2} onRemoveCity={onRemoveCity} />
-                    </div>
-
-                    <div>
-                        <CitiyList data={data} handleAddCity2={handleAddCity2} />
-                    </div>
-
-                </div>
-
-                <div className="w-[700px] h-full flex flex-col gap-2  lg:gap-2 max-lg:w-full ">
-
-                    <div className="w-full h-70 max-lg:h-auto">
-                        <SearchCities handleAddCity3={handleAddCity3} />
-                    </div>
-
-                    <div className=" max-lg:h-auto">
-                        <RecentlyCities data={data} />
-                    </div>
-                    <div className="h-28 mt-0  ">
-                        <WeatherTip data={data} />
-                    </div>
-                </div>
-
-            </div>
-
-        </>
+        <div className="space-y-6 font-sans text-[var(--ink)] sm:space-y-7 [&_button:enabled]:cursor-pointer">
+            <CitiesBanner onAddCity={setIsOpen} />
+            {storageError && <p role="alert">Browser storage unavailable. Changes are temporary.</p>}
+            <RecentlyCities cities={recentCities} onSelectCity={onSelectCity} />
+            <CityList onRemove={removeCity} data={cities} favorites={favorites}
+                onToggle={toggleFavorite} onSelectCity={onSelectCity} />
+            <SearchCities onQuickAdd={quickAdd} favorites={favorites} onExplore={onSelectCity} />
+            {isOpen && <AddCityModal onAddCity={setIsOpen} handleAddCity={handleAddCity} />}
+        </div>
     );
 }

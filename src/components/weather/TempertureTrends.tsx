@@ -1,6 +1,7 @@
-
+﻿
 "use client";
 
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import type { TempertureTrendsProps } from "@/types/types";
 
 import {
@@ -18,20 +19,18 @@ import { useState } from "react";
 
 export default function TempertureTrends({ hourly, daily }: TempertureTrendsProps) {
 
+    const fmt = useWeatherFormat();
     const chartData = hourly?.time.slice(0, 24).map((val, index) => ({
-        time: new Date(val).toLocaleTimeString("en-US", {
-            hour: "numeric",
-            hour12: true,
-        }),
-        temperature: hourly?.temperature_2m[index],
+        time: fmt.time(val),
+        temperature: fmt.temp(hourly.temperature_2m[index]),
     })) ?? [];
 
     const weekday = daily?.time.map((val, index) => {
         return {
-            time: new Date(val).toLocaleDateString("en-US", {
+            time: new Date(val + "T12:00").toLocaleDateString(fmt.locale, {
                 weekday: "short",
             }),
-            temperature: daily?.temperature_2m_max[index],
+            temperature: fmt.temp(daily.temperature_2m_max[index]),
         };
     }) ?? [];
 
@@ -116,23 +115,22 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                         </defs>
 
                         <CartesianGrid
-                            stroke="#E5EDF8"
+                            stroke="var(--plot-line)"
                             vertical={false}
                         />
 
                         <XAxis
                             dataKey="time"
-                            interval={selectedPeriod === "today" ? 2 : 0}
-                            tick={{ fontSize: 10, fill: "#31558A" }}
+                            minTickGap={8}
+                            tick={{ fontSize: 10, fill: "var(--plot-label)" }}
                             axisLine={false}
                             tickLine={false}
                             tickMargin={11}
                         />
 
                         <YAxis
-                            domain={[0, 30]}
-                            ticks={[0, 5, 10, 15, 20, 25, 30]}
-                            tick={{ fontSize: 10, fill: "#31558A" }}
+                            domain={["auto", "auto"]}
+                            tick={{ fontSize: 10, fill: "var(--plot-label)" }}
                             axisLine={false}
                             tickLine={false}
                             tickFormatter={(value) => `${value}°`}
@@ -148,7 +146,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                             }}
                             labelStyle={{ color: "#fff" }}
                             itemStyle={{ color: "#fff" }}
-                            formatter={(value) => [`${value}°C`, "Temperature"]}
+                            formatter={(value) => [`${value}${fmt.degree}`, "Temperature"]}
                         />
 
                         <Area

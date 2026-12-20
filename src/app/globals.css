@@ -1,27 +1,303 @@
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: light;
+  --canvas: #eaf2ff;
+  --ink: #152c4b;
+  --plot-label: #426188;
+  --plot-line: #dce7f5;
 }
 
 body {
-  background: var(--background);
-  color: var(--background);
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+button:enabled, select { cursor: pointer; }
+:focus-visible { outline: 2px solid #4898ff; outline-offset: 2px; }
+input::placeholder { color: var(--color-slate-500); }
+dialog { color: var(--ink); }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0a1221;
+  --ink: #e6efff;
+  --plot-label: #b6cae7;
+  --plot-line: #344764;
+  --color-slate-50: #1b2b42;
+  --color-slate-100: #23344c;
+  --color-slate-200: #344764;
+  --color-slate-300: #8196b5;
+  --color-slate-400: #9db1cd;
+  --color-slate-500: #adc0d9;
+  --color-slate-600: #bdcfe7;
+  --color-slate-700: #cfdef2;
+  --color-slate-800: #e0eafb;
+  --color-slate-900: #f0f5ff;
+  --color-blue-50: #192f4c;
+  --color-blue-100: #244364;
+  --color-blue-200: #32507a;
+  --color-gray-600: #c1d0e7;
+}
+
+/* Keep white lettering on saturated buttons and photographs. */
+@layer utilities {
+  [data-theme=dark] :is(.bg-white, .bg-white\/90, .bg-white\/95) { background-color: #132137; }
+  [data-theme=dark] :is(.text-blue-950, .text-blue-900, .text-blue-800) { color: #e0ecff; }
+  [data-theme=dark] :is(.text-blue-700, .text-blue-600, .text-blue-500, .text-sky-600, .text-indigo-500) { color: #89bdff; }
+  [data-theme=dark] :is(.text-blue-50, .text-blue-100) { color: #e6f0ff; }
+  [data-theme=dark] [aria-pressed=true].aria-pressed\:bg-white { background: #35547c; color: white; }
+  [data-theme=dark] .hover\:bg-white:hover { background: #263d5a; }
+  [data-theme=dark] .hover\:text-white:hover { color: white; }
+  [data-theme=dark] .hover\:text-blue-700:hover { color: #c4deff; }
+  [data-theme=dark] .bg-rose-50 { background: #492637; color: #ffacc3; }
+  [data-theme=dark] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(1.25) contrast(.86) saturate(.8); }
+  [data-theme=dark] .leaflet-container { background: #162236; }
+  [data-theme=dark] .leaflet-control-attribution { background: #132137; color: #d7e5ff; }
+  [data-theme=dark] .leaflet-control-attribution a { color: #92c3ff; }
+  [data-theme=dark] :is(.text-green-600,.text-lime-600,.text-yellow-600,.text-orange-600,.text-red-600,.text-red-800,.text-purple-700):not([class*="bg-"]) { filter: brightness(1.65); }
+  [data-theme=dark] img[alt=mountain] { opacity: .48; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* SkyCast full-screen loading experience */
+.sky-loader {
+  --loader-blue: #3987ed;
+  --loader-soft: #9dcaff;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(255,255,255,.92), transparent 38%),
+    var(--canvas);
+  color: var(--ink);
+}
+
+.sky-loader-scene {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 25px;
+}
+
+.sky-loader-orbit {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(75, 147, 235, .18);
+  border-radius: 50%;
+}
+
+.sky-loader-orbit-one {
+  animation: sky-orbit 8s linear infinite;
+}
+
+.sky-loader-orbit-two {
+  width: 178px;
+  height: 178px;
+  border-style: dashed;
+  border-color: rgba(75, 147, 235, .2);
+  animation: sky-orbit 14s linear infinite reverse;
+}
+
+.sky-loader-sun {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  top: 28px;
+  right: 35px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffe9a6, #ffb84d);
+  box-shadow: 0 0 35px rgba(255, 190, 83, .45);
+  animation: sky-sun 3s ease-in-out infinite;
+}
+
+.sky-loader-cloud {
+  position: absolute;
+  width: 112px;
+  height: 62px;
+  left: 36px;
+  top: 76px;
+  filter: drop-shadow(0 10px 12px rgba(64, 126, 194, .18));
+  animation: sky-cloud 3.5s ease-in-out infinite;
+}
+
+.sky-loader-cloud-part,
+.sky-loader-cloud-base {
+  position: absolute;
+  display: block;
+  background: linear-gradient(145deg, #ffffff, #d9eaff);
+}
+
+.sky-loader-cloud-part {
+  border-radius: 50%;
+}
+
+.cloud-left {
+  width: 43px;
+  height: 43px;
+  left: 9px;
+  top: 18px;
+}
+
+.cloud-center {
+  width: 61px;
+  height: 61px;
+  left: 30px;
+  top: 0;
+}
+
+.cloud-right {
+  width: 43px;
+  height: 43px;
+  right: 4px;
+  top: 19px;
+}
+
+.sky-loader-cloud-base {
+  width: 106px;
+  height: 34px;
+  left: 3px;
+  bottom: 3px;
+  border-radius: 30px;
+}
+
+.sky-loader-rain {
+  position: absolute;
+  top: 143px;
+  left: 66px;
+  display: flex;
+  gap: 20px;
+}
+
+.sky-loader-rain i {
+  width: 3px;
+  height: 12px;
+  border-radius: 5px;
+  background: #68aaf5;
+  transform: rotate(18deg);
+  animation: sky-rain 1s ease-in infinite;
+}
+
+.sky-loader-rain i:nth-child(2) { animation-delay: .2s; }
+.sky-loader-rain i:nth-child(3) { animation-delay: .4s; }
+
+.sky-loader-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #78b8ff;
+  box-shadow: 0 0 12px rgba(83, 158, 255, .7);
+  animation: sky-twinkle 2s ease-in-out infinite;
+}
+
+.sky-loader-spark-one { top: 35px; left: 25px; }
+.sky-loader-spark-two { top: 105px; right: 7px; animation-delay: .7s; }
+.sky-loader-spark-three { bottom: 18px; left: 35px; animation-delay: 1.2s; }
+
+.sky-loader-brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .34em;
+  color: var(--loader-blue);
+  margin-left: .34em;
+}
+
+.sky-loader-message {
+  margin-top: 9px;
+  font-size: 13px;
+  color: var(--plot-label);
+  letter-spacing: .01em;
+}
+
+.sky-loader-dots {
+  display: inline-block;
+  width: 17px;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: sky-dots 1.4s steps(4, end) infinite;
+}
+
+.sky-loader-track {
+  width: 112px;
+  height: 3px;
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--plot-line);
+}
+
+.sky-loader-track span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #70b8ff, #367fe8);
+  animation: sky-progress 1.6s ease-in-out infinite;
+}
+
+@keyframes sky-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sky-sun {
+  50% { transform: scale(1.09); box-shadow: 0 0 48px rgba(255, 190, 83, .58); }
+}
+
+@keyframes sky-cloud {
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes sky-rain {
+  0% { opacity: 0; transform: translateY(-5px) rotate(18deg); }
+  45% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(12px) rotate(18deg); }
+}
+
+@keyframes sky-twinkle {
+  50% { opacity: .25; transform: scale(.55); }
+}
+
+@keyframes sky-dots {
+  to { width: 0; }
+}
+
+@keyframes sky-progress {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(290%); }
+}
+
+:root[data-theme="dark"] .sky-loader {
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(48, 91, 145, .2), transparent 42%),
+    var(--canvas);
+}
+
+:root[data-theme="dark"] .sky-loader-cloud-part,
+:root[data-theme="dark"] .sky-loader-cloud-base {
+  background: linear-gradient(145deg, #dceaff, #91afd5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-loader *,
+  .sky-loader *::before,
+  .sky-loader *::after {
+    animation-duration: 3s !important;
+  }
 }

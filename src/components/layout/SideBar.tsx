@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import Image from "next/image";
@@ -31,6 +31,7 @@ export default function SideBar() {
                 <Image
                     src="/images/sky.jpg"
                     alt="SkyCast weather logo"
+                    className="rounded-full"
                     width={60}
                     height={60}
                 />
@@ -57,6 +58,7 @@ export default function SideBar() {
                             key={val.id}
                             href={val.href}
                             aria-label={val.name}
+                            aria-current={isActive ? "page" : undefined}
                             className={`flex h-12 flex-1 flex-col items-center justify-center gap-1 rounded-xl transition-colors lg:h-12 lg:flex-row lg:flex-none lg:justify-start lg:gap-3 lg:p-4 ${
                                 isActive
                                     ? "bg-blue-100 text-blue-900"
@@ -75,7 +77,7 @@ export default function SideBar() {
             </nav>
 
             {/* Mountain Image */}
-            <div className="absolute bottom-20 left-0 hidden h-[200px] w-full overflow-hidden lg:block">
+            <div className="pointer-events-none absolute bottom-20 left-0 hidden h-[200px] w-full overflow-hidden lg:[@media(min-height:730px)]:block">
                 <Image
                     src="/images/mountain.jpg"
                     alt="mountain"
@@ -92,7 +94,7 @@ export default function SideBar() {
             </div>
 
             {/* Bottom Text */}
-            <div className="absolute bottom-10 left-0 hidden flex-col text-blue-950 lg:flex lg:pl-5 lg:text-[12px]">
+            <div className="absolute bottom-10 left-0 hidden flex-col text-blue-950 lg:[@media(min-height:550px)]:flex lg:pl-5 lg:text-[12px]">
                 <span>Better days</span>
                 <span>start with</span>
                 <span>better weather</span>

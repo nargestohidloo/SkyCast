@@ -1,0 +1,38 @@
+"use client";
+
+export default function SkyCastLoader() {
+  return (
+    <main className="sky-loader" role="status" aria-label="Loading SkyCast">
+      <div className="sky-loader-scene">
+        <span className="sky-loader-orbit sky-loader-orbit-one" />
+        <span className="sky-loader-orbit sky-loader-orbit-two" />
+
+        <span className="sky-loader-spark sky-loader-spark-one" />
+        <span className="sky-loader-spark sky-loader-spark-two" />
+        <span className="sky-loader-spark sky-loader-spark-three" />
+
+        <div className="sky-loader-sun" />
+
+        <div className="sky-loader-cloud">
+          <span className="sky-loader-cloud-part cloud-left" />
+          <span className="sky-loader-cloud-part cloud-center" />
+          <span className="sky-loader-cloud-part cloud-right" />
+          <span className="sky-loader-cloud-base" />
+        </div>
+
+        <div className="sky-loader-rain">
+          <i /><i /><i />
+        </div>
+      </div>
+
+      <div className="sky-loader-brand">SKYCAST</div>
+      <p className="sky-loader-message">
+        Preparing your forecast<span className="sky-loader-dots">...</span>
+      </p>
+
+      <div className="sky-loader-track">
+        <span />
+      </div>
+    </main>
+  );
+}
