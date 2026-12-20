@@ -49,7 +49,7 @@ async function initialize() {
         plugins: [username(), twoFactor({ issuer: "SkyCast" })],
         user: {
             additionalFields: { phone: { type: "string", required: false } },
-            changeEmail: { enabled: true, updateEmailWithoutVerification: true },
+            changeEmail: { enabled: false },
             deleteUser: { enabled: true },
         },
         hooks: {
