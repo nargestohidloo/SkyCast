@@ -3,7 +3,7 @@ name: CI
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main, improve/production-readiness]
+    branches: [main]
   # Validate the bilingual branch while localization is in progress.
   push:
     branches: [main, improve/production-readiness, feature/bilingual-support]
