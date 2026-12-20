@@ -16,7 +16,7 @@ export function storageKey(key: string, userId?: string) {
     return userId ? "skycast." + userId + "." + key : key;
 }
 
-export default function AccountProvider({ children }: { children: ReactNode }) {
+export default function AccountProvider({ children, locale }: { children: ReactNode; locale: "en" | "fa" }) {
     const { data, isPending } = authClient.useSession();
     const user = data?.user ?? null;
 
@@ -33,7 +33,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
     // با تغییر حساب، stateهای صفحه قبلی را به حساب بعدی منتقل نکن.
     return (
         <AccountContext.Provider key={user?.id ?? "guest"} value={user}>
-            {isPending || !minimumTimePassed ? <SkyCastLoader /> : children}
+            {isPending || !minimumTimePassed ? <SkyCastLoader locale={locale} /> : children}
         </AccountContext.Provider>
     );
 }
