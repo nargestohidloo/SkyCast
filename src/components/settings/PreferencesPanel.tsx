@@ -5,9 +5,11 @@ import { defaults, metrics, type Metric } from "@/hooks/usePreferences";
 import { searchCities } from "@/services/weather";
 import type { City } from "@/types/types";
 import { Notice, Panel, Row, secondary, useSettings } from "./Shared";
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 
 export default function PreferencesPanel({ initialQuery }: { initialQuery: string }) {
     const { settings, t, change, notice } = useSettings();
+    const fmt = useWeatherFormat();
     const [query, setQuery] = useState(initialQuery);
     const [matches, setMatches] = useState<City[]>([]);
     const [status, setStatus] = useState<"searching" | "none" | "error" | "idle">(initialQuery ? "searching" : "idle");
@@ -39,7 +41,7 @@ export default function PreferencesPanel({ initialQuery }: { initialQuery: strin
                 </Row>
                 <Row title={t("Time format", "قالب ساعت")}>
                     <select className={select} aria-label={t("Time format", "قالب ساعت")} value={settings.clock} onChange={e => change({ clock: e.target.value === "12" ? "12" : "24" })}>
-                        <option value="12">1:30 PM</option><option value="24">13:30</option>
+                        <option value="12">{t("1:30 PM", "۱:۳۰ ب.ظ")}</option><option value="24">{t("13:30", "۱۳:۳۰")}</option>
                     </select>
                 </Row>
                 <Notice>{notice}</Notice>
@@ -58,7 +60,7 @@ export default function PreferencesPanel({ initialQuery }: { initialQuery: strin
                 <div className="max-h-48 overflow-auto empty:hidden">
                     {matches.map(city => <button key={city.id} className="block w-full rounded-lg p-2 text-start text-sm hover:bg-blue-50"
                         onClick={() => { change({ home: city }); setQuery(""); setMatches([]); }}>
-                        {city.name}, {city.country} · {city.latitude.toFixed(2)}, {city.longitude.toFixed(2)}
+                        {city.name}, {city.country} · {fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}
                     </button>)}
                 </div>
                 <Row title={t("Map reading", "شاخص نقشه")}>
