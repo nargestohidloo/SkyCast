@@ -1,0 +1,106 @@
+﻿"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createElement } from "react";
+import { MapPin, RotateCw } from "lucide-react";
+import MainLayout from "@/components/layout/MainLayout";
+import { metrics, usePreferences, type Metric } from "@/hooks/usePreferences";
+import { getWeatherIcon } from "@/hooks/useWeather";
+import { getWeather, searchCities } from "@/services/weather";
+import type { City, WeatherApiData } from "@/types/types";
+import WeatherMap from "./WeatherMap";
+import MapToolbar from "./MapToolbar";
+
+export default function MapsPage() {
+    const settings = usePreferences();
+    const [selected, setSelected] = useState<City>();
+    const [layer, setLayer] = useState<Metric>();
+    const [query, setQuery] = useState("");
+    const [message, setMessage] = useState("");
+    const [result, setResult] = useState<{ city: City; data?: WeatherApiData }>();
+    const request = useRef(0);
+    const city = selected ?? settings.home;
+    const metric = layer ?? settings.metric;
+    const data = result?.city === city ? result.data : undefined;
+    const current = data?.current;
+    const label = current ? current[metric] + metrics[metric].unit : result?.city === city ? "—" : "…";
+
+    useEffect(() => {
+        let active = true;
+        getWeather(city.latitude, city.longitude)
+            .then(data => { if (active) setResult({ city, data }); })
+            .catch(() => { if (active) setResult({ city }); });
+        return () => { active = false; };
+    }, [city]);
+
+    const selectCity = useCallback((location: City) => {
+        request.current++;
+        setMessage("");
+        setSelected(location);
+    }, []);
+
+    async function handleSearch() {
+        if (!query.trim()) return;
+        const id = ++request.current;
+        setMessage("Searching…");
+        try {
+            const [match] = await searchCities(query.trim());
+            if (id !== request.current) return;
+            if (match) selectCity(match);
+            else setMessage("No matching city. Try another name.");
+        } catch {
+            if (id === request.current) setMessage("Search unavailable. Try again.");
+        }
+    }
+
+    return (
+        <MainLayout searchQuery={query} setSearchQuery={setQuery} handleSearch={handleSearch}>
+            <div className="rounded-3xl bg-white p-3 font-sans text-[var(--ink)] shadow-sm sm:p-5 [&_button]:cursor-pointer">
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h1 className="text-2xl font-semibold tracking-tight">Weather map</h1>
+                        <p className="mt-1 text-sm text-slate-600">Search above or select a point on the map.</p>
+                    </div>
+                    <MapToolbar metric={metric} onChange={setLayer} />
+                </div>
+                <p role="status" className="mb-3 text-sm text-blue-700 empty:hidden">{message}</p>
+                <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
+                    <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
+                        onHome={() => selectCity({ ...settings.home })} />
+                    <aside aria-live="polite" className="space-y-4">
+                        <div className="rounded-2xl bg-linear-to-br from-blue-950 via-blue-800 to-blue-600 p-5 text-white">
+                            <div className="flex items-center gap-2">
+                                <MapPin className="shrink-0" size={18} />
+                                <h2 className="flex-1 truncate text-lg font-semibold">{city.name}</h2>
+                                <button aria-label="Refresh weather" className="rounded-full bg-white/15 p-2" onClick={() => selectCity({ ...city })}><RotateCw size={16} /></button>
+                            </div>
+                            <p className="mt-1 text-xs text-blue-100">{city.country && city.country + " · "}{city.latitude.toFixed(2)}, {city.longitude.toFixed(2)}</p>
+                            {current ? (
+                                <div className="mt-7 flex items-end justify-between">
+                                    <div>
+                                        <p className="text-sm text-blue-100">{metrics[metric].title}</p>
+                                        <p className="text-3xl font-semibold">{label}</p>
+                                    </div>
+                                    {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 46 })}
+                                </div>
+                            ) : <p className="mt-5 text-sm">{result?.city === city ? "Weather unavailable. Refresh to retry." : "Loading weather…"}</p>}
+                        </div>
+                        {current && data && (
+                            <div className="rounded-2xl border border-slate-200 p-4">
+                                <h3 className="font-semibold">Current conditions</h3>
+                                <dl className="mt-3 grid grid-cols-2 gap-3 text-sm [&_dd]:text-right [&_dt]:text-slate-500">
+                                    <dt>Temperature</dt><dd>{current.temperature_2m}°C</dd>
+                                    <dt>Feels like</dt><dd>{current.apparent_temperature}°C</dd>
+                                    <dt>Humidity</dt><dd>{current.relative_humidity_2m}%</dd>
+                                    <dt>Wind</dt><dd>{current.wind_speed_10m} km/h</dd>
+                                    <dt>High / low</dt><dd>{data.daily.temperature_2m_max[0]}° / {data.daily.temperature_2m_min[0]}°</dd>
+                                </dl>
+                                <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">Local time · {current.time.replace("T", " ")}</p>
+                            </div>
+                        )}
+                    </aside>
+                </div>
+            </div>
+        </MainLayout>
+    );
+}

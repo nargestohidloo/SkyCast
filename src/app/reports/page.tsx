@@ -1,18 +1,5 @@
-import MainLayout from "@/components/layout/MainLayout";
-import ToolBar from "@/components/layout/ToolBar";
-import { ChartNoAxesCombined } from "lucide-react";
+﻿import ReportsPage from "@/components/reports/ReportsPage";
 
-
-export default function page() {
-    return (
-        <div>
-            <MainLayout>
-                <ToolBar
-                    title="Weather Reports"
-                    des="Detailed weather insights and useful analytics "
-                    icon={ChartNoAxesCombined}
-                />
-            </MainLayout>
-        </div>
-    )
+export default function Page() {
+    return <ReportsPage />;
 }

@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import type { DailyWeather } from "@/types/types";
@@ -24,7 +24,7 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
     // ];
     const Mydata = daily?.time.map((val, index) => ({
         id: index + 1,
-        day: new Date(val).toLocaleDateString("en-US", {
+        day: new Date(val + "T12:00").toLocaleDateString("en-US", {
             weekday: "short",
         }),
         precipitation: daily.precipitation_sum?.[index] ?? 0
@@ -44,7 +44,7 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
                         Precipitation Levels
                     </h2>
                     <p className="text-[10px] text-slate-400 sm:text-xs">
-                        Weekly precipitation forecast
+                        Weekly precipitation forecast (mm)
                     </p>
                 </div>
             </div>
@@ -54,11 +54,9 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
 
                 {/* Percentage Labels */}
                 <div className="mb-5 flex h-35 shrink-0 flex-col justify-between text-[9px] text-slate-500 sm:text-[10px]">
-                    <span>100</span>
-                    <span>75</span>
-                    <span>50</span>
-                    <span>25</span>
-                    <span>0</span>
+                    {[1, .75, .5, .25, 0].map(factor => (
+                        <span key={factor}>{Number((maxPrecipitation * factor).toFixed(2))}</span>
+                    ))}
                 </div>
 
                 {/* Bars */}

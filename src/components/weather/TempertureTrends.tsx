@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import type { TempertureTrendsProps } from "@/types/types";
@@ -28,7 +28,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
 
     const weekday = daily?.time.map((val, index) => {
         return {
-            time: new Date(val).toLocaleDateString("en-US", {
+            time: new Date(val + "T12:00").toLocaleDateString("en-US", {
                 weekday: "short",
             }),
             temperature: daily?.temperature_2m_max[index],
@@ -116,23 +116,22 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                         </defs>
 
                         <CartesianGrid
-                            stroke="#E5EDF8"
+                            stroke="var(--plot-line)"
                             vertical={false}
                         />
 
                         <XAxis
                             dataKey="time"
-                            interval={selectedPeriod === "today" ? 2 : 0}
-                            tick={{ fontSize: 10, fill: "#31558A" }}
+                            minTickGap={8}
+                            tick={{ fontSize: 10, fill: "var(--plot-label)" }}
                             axisLine={false}
                             tickLine={false}
                             tickMargin={11}
                         />
 
                         <YAxis
-                            domain={[0, 30]}
-                            ticks={[0, 5, 10, 15, 20, 25, 30]}
-                            tick={{ fontSize: 10, fill: "#31558A" }}
+                            domain={["auto", "auto"]}
+                            tick={{ fontSize: 10, fill: "var(--plot-label)" }}
                             axisLine={false}
                             tickLine={false}
                             tickFormatter={(value) => `${value}°`}

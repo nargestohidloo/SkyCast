@@ -1,4 +1,4 @@
-
+﻿
 import type { WeatherCardProps } from "@/types/types";
 import { CalendarDays, Sunrise, Sunset } from "lucide-react";
 
@@ -18,7 +18,7 @@ export default function WeatherCard({ daily, selectedDay }: WeatherCardProps) {
                 <CalendarDays size={22} className="shrink-0 text-blue-700" />
                 <span className="text-base font-semibold text-blue-950">
                     {daily?.time?.[selectedDay] ?
-                        new Date(daily.time[selectedDay]).toLocaleDateString("en-US",
+                        new Date(daily.time[selectedDay] + "T12:00").toLocaleDateString("en-US",
                             { weekday: "long" })
                         : "Today"}
                 </span>

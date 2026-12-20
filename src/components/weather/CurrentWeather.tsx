@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 import { MapPin, Wind, Droplets, Sunrise, Sunset, Search } from "lucide-react";
 import type { CurrentWeatherProps } from "@/types/types";
@@ -77,7 +77,7 @@ export default function CurrentWeather({
 
     const temperature = isToday
         ? weather?.temperature_2m ?? "--"
-        : daily?.temperature_2m_max[selectedDay] ?? "--";
+        : hourly?.temperature_2m[selectedIndex] ?? "--";
 
 
 
@@ -89,7 +89,7 @@ export default function CurrentWeather({
     ];
 
     const time = daily?.time[selectedDay] ?
-        new Date(daily.time[selectedDay]).toLocaleDateString("en-US", {
+        new Date(daily.time[selectedDay] + "T12:00").toLocaleDateString("en-US", {
             weekday: "short",
             day: "numeric",
             month: "short",
@@ -128,7 +128,7 @@ export default function CurrentWeather({
                         </h2>
 
                         <p className="mt-1 text-xs text-slate-400">
-                            {time}
+                            {time}{!isToday && " · " + hourString + ":00 local"}
                         </p>
                     </div>
                 </div>
@@ -147,6 +147,11 @@ export default function CurrentWeather({
                             className="min-w-0 flex-1 outline-none"
                             value={searchQuery}
                             type="text"
+                            aria-label="Change city"
+                            onKeyDown={event => {
+                                if (event.key === "Enter") handleSearch?.();
+                                if (event.key === "Escape") setIsCityModalOpen?.(false);
+                            }}
                             onChange={(e) => setSearchQuery?.(e.target.value)}
                             placeholder="Search city..."
                         />

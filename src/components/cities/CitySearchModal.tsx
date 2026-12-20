@@ -4,14 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { MapPin, X } from "lucide-react";
 import { getWeatherIcon } from "@/hooks/useWeather";
 import { getWeather, searchCities } from "@/services/weather";
-import type { CityWeatherData } from "@/types/types";
+import type { City, CityWeatherData } from "@/types/types";
 
 interface CitySearchModalProps {
-    query: string;
+    query: string | City;
+    onViewed: (city: City) => void;
     onClose: () => void;
 }
 
-export default function CitySearchModal({ query, onClose }: CitySearchModalProps) {
+export default function CitySearchModal({ query, onClose, onViewed }: CitySearchModalProps) {
     const dialog = useRef<HTMLDialogElement>(null);
     const [result, setResult] = useState<(CityWeatherData & {
         WeatherIcon: ReturnType<typeof getWeatherIcon>;
@@ -26,9 +27,14 @@ export default function CitySearchModal({ query, onClose }: CitySearchModalProps
         async function loadCity() {
             try {
                 // ابتدا مختصات مکان را پیدا می‌کنیم، سپس آب‌وهوای همان نقطه را می‌گیریم.
-                const cities = await searchCities(query);
-                if (closed) return;
-                const city = cities.find(item => item.name.toLowerCase() === query.toLowerCase()) ?? cities[0];
+                let city: City | undefined;
+                if (typeof query === "string") {
+                    const cities = await searchCities(query);
+                    if (closed) return;
+                    city = cities.find(item => item.name.toLowerCase() === query.toLowerCase()) ?? cities[0];
+                } else {
+                    city = query;
+                }
                 if (!city) {
                     setMessage("No matching location found. Try another name.");
                     return;
@@ -38,6 +44,7 @@ export default function CitySearchModal({ query, onClose }: CitySearchModalProps
                 if (closed) return;
                 const { weather_code, is_day } = weather.current;
                 setResult({ ...weather, city, WeatherIcon: getWeatherIcon(weather_code, is_day) });
+                onViewed(city);
             } catch {
                 if (!closed) setMessage("Couldn’t load weather. Please try again.");
             }
@@ -48,7 +55,7 @@ export default function CitySearchModal({ query, onClose }: CitySearchModalProps
             closed = true;
             modal?.close();
         };
-    }, [query]);
+    }, [query, onViewed]);
 
     const current = result?.current;
 
@@ -60,13 +67,13 @@ export default function CitySearchModal({ query, onClose }: CitySearchModalProps
             onClick={event => {
                 if (event.target === event.currentTarget) onClose();
             }}
-            className="m-auto w-11/12 max-w-md rounded-2xl bg-white p-0 text-blue-950 shadow-xl backdrop:bg-slate-950/40"
+            className="m-auto w-11/12 max-w-md rounded-3xl bg-white p-0 text-blue-950 shadow-xl backdrop:bg-blue-950/40 backdrop:backdrop-blur-sm"
         >
             <div className="space-y-5 p-5">
                 <div className="flex items-center gap-3">
                     <MapPin className="shrink-0 text-blue-600" />
                     <h2 id="location-title" className="flex-1 wrap-anywhere text-lg font-semibold">
-                        {result ? result.city.name : query}
+                        {result?.city.name ?? (typeof query === "string" ? query : query.name)}
                     </h2>
                     <button onClick={onClose} aria-label="Close" className="rounded-full p-2 hover:bg-blue-50">
                         <X size={20} />
@@ -76,15 +83,15 @@ export default function CitySearchModal({ query, onClose }: CitySearchModalProps
                 <div aria-live="polite">
                     {result && current ? (
                         <>
-                            <div className="flex items-center justify-between gap-3 rounded-xl bg-blue-50 p-4">
+                            <div className="flex items-center justify-between gap-3 rounded-2xl bg-linear-to-br from-blue-700 to-sky-500 p-5 text-white">
                                 <div>
-                                    <p className="text-sm text-blue-700">{result.city.country}</p>
+                                    <p className="text-sm text-blue-50">{result.city.country}</p>
                                     <p className="text-4xl font-semibold">{current.temperature_2m}°C</p>
                                     <p className="text-sm">Feels like {current.apparent_temperature}°C</p>
                                 </div>
-                                <result.WeatherIcon size={56} className="text-blue-600" />
+                                <result.WeatherIcon size={56} strokeWidth={1.5} />
                             </div>
-                            <dl className="mt-4 grid grid-cols-2 gap-2 text-sm [&_dt]:text-slate-500 [&_dd]:text-right">
+                            <dl className="mt-4 grid grid-cols-2 gap-3 wrap-anywhere text-sm [&_dt]:text-slate-500 [&_dd]:text-right">
                                 <dt>Humidity</dt><dd>{current.relative_humidity_2m}%</dd>
                                 <dt>Wind speed</dt><dd>{current.wind_speed_10m} km/h</dd>
                                 <dt>Time zone</dt><dd>{result.timezone}</dd>

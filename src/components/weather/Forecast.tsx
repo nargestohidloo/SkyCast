@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { ForecastProps } from "@/types/types";
@@ -12,15 +12,17 @@ export default function Forecast({
     setSelectedDay
 }: ForecastProps) {
 
-    const MyData = [
-        { id: 1, name: daily ? new Date(daily.time[0]).toLocaleDateString("en-US", { weekday: "short" }) : "", date: daily ? new Date(daily.time[0]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "", icon: DailyIcon?.[0], temperture: daily?.temperature_2m_max[0], temp: daily?.temperature_2m_min[0] },
-        { id: 2, name: daily ? new Date(daily.time[1]).toLocaleDateString("en-US", { weekday: "short" }) : "", date: daily ? new Date(daily.time[1]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "", icon: DailyIcon?.[1], temperture: daily?.temperature_2m_max[1], temp: daily?.temperature_2m_min[1] },
-        { id: 3, name: daily ? new Date(daily.time[2]).toLocaleDateString("en-US", { weekday: "short" }) : "", date: daily ? new Date(daily.time[2]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "", icon: DailyIcon?.[2], temperture: daily?.temperature_2m_max[2], temp: daily?.temperature_2m_min[2] },
-        { id: 4, name: daily ? new Date(daily.time[3]).toLocaleDateString("en-US", { weekday: "short" }) : "", date: daily ? new Date(daily.time[3]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "", icon: DailyIcon?.[3], temperture: daily?.temperature_2m_max[3], temp: daily?.temperature_2m_min[3] },
-        { id: 5, name: daily ? new Date(daily.time[4]).toLocaleDateString("en-US", { weekday: "short" }) : "", date: daily ? new Date(daily.time[4]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "", icon: DailyIcon?.[4], temperture: daily?.temperature_2m_max[4], temp: daily?.temperature_2m_min[4] },
-        { id: 6, name: daily ? new Date(daily.time[5]).toLocaleDateString("en-US", { weekday: "short" }) : "", date: daily ? new Date(daily.time[5]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "", icon: DailyIcon?.[5], temperture: daily?.temperature_2m_max[5], temp: daily?.temperature_2m_min[5] },
-        { id: 7, name: daily ? new Date(daily.time[6]).toLocaleDateString("en-US", { weekday: "short" }) : "", date: daily ? new Date(daily.time[6]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "", icon: DailyIcon?.[6], temperture: daily?.temperature_2m_max[6], temp: daily?.temperature_2m_min[6] },
-    ];
+    const MyData = daily?.time.map((day, index) => {
+        const date = new Date(day + "T12:00");
+        return {
+            id: index + 1,
+            name: date.toLocaleDateString("en-US", { weekday: "short" }),
+            date: date.toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
+            icon: DailyIcon?.[index],
+            temperture: daily.temperature_2m_max[index],
+            temp: daily.temperature_2m_min[index],
+        };
+    }) ?? [];
 
     const [tempUnit, setTempUnit] = useState<"C" | "F">("C");
 

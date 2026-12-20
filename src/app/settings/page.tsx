@@ -1,16 +1,5 @@
-import MainLayout from "@/components/layout/MainLayout";
-import ToolBar from "@/components/layout/ToolBar";
-import { Settings } from "lucide-react";
+﻿import SettingPage from "@/components/settings/SettingPage";
 
-export default function page() {
-    return (
-        <div>
-            <MainLayout>
-                <ToolBar
-                    title="Settings"
-                    des="Mange your account and app prefrences "
-                    icon={Settings} />
-            </MainLayout>
-        </div>
-    )
+export default function Page() {
+    return <SettingPage />;
 }

@@ -1,8 +1,10 @@
-
+﻿
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useAccount } from "@/components/account/AccountProvider";
+import { readPreferences } from "./usePreferences";
 import { getAirQuality, getWeather, searchCities } from "@/services/weather";
-import type { AirQuality, CurrentWeather, DailyWeather, HourlyAQI, HourlyWeather, MyCity } from "../types/types";
+import type { AirQuality, HourlyAQI, MyCity, WeatherApiData } from "../types/types";
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Moon, Sun, } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -58,138 +60,77 @@ export function getWeatherIcon(code: number, isDay?: number): LucideIcon {
     }
 }
 
-export function useWeather() {
-    // اطلاعات وضعیت فعلی هوا
-    const [weather, setWeather] = useState<CurrentWeather | null>(null);
-
-    // اطلاعات پیش‌بینی روزانه
-    const [daily, setDaily] = useState<DailyWeather | null>(null);
-
-    // نام شهر انتخاب‌شده
-    const [cityName, setCityName] = useState("Tehran");
-
-    // اطلاعات جست‌وجوی شهر
+export function useWeather(includeAir = true) {
+    const userId = useAccount()?.id;
+    const [city, setCity] = useState<MyCity>();
+    const [data, setData] = useState<WeatherApiData>();
+    const [air, setAir] = useState<{ current: AirQuality; hourly: HourlyAQI }>();
+    const [airLoading, setAirLoading] = useState(includeAir);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [searchQuery, setSearchQuery] = useState("");
-
-    // وضعیت مودال جست‌وجو
     const [isCityModalOpen, setIsCityModalOpen] = useState(false);
-    // برای نمودار
-    const [hourly, setHourly] = useState<HourlyWeather | null>(null);
+    const request = useRef(0);
+    const airRequest = useRef(0);
+    const lastTarget = useRef<MyCity | string | null>(null);
 
-    const [airQuality, setAirQuality] = useState<AirQuality | null>(null);
-
-    const [aqi, setAqi] = useState<HourlyAQI | null>(null);
-
-    const [timezone, setTimezone] = useState<string | null>(null);
-
-
-    // دریافت اطلاعات اولیه آب‌وهوا
-    useEffect(() => {
-        getWeather(35.667652, 51.403595).then((data) => {
-            setWeather(data.current);
-            setDaily(data.daily);
-            setHourly(data.hourly);
-            setTimezone(data.timezone);
-        });
-        getAirQuality(35.667652, 51.403595).then((data) => {
-            setAirQuality(data.current)
-            setAqi(data.hourly)
-        })
-    }, []);
-
-
-    // جست‌وجوی شهر و دریافت آب‌وهوای آن
-    async function handleSearch() {
-        if (!searchQuery.trim()) return;
-        const cities = await searchCities(searchQuery);
-        if (cities.length === 0) {
-            alert("City not found!");
-            return;
+    // فقط آخرین درخواست می‌تواند اطلاعات شهر را تغییر بدهد.
+    const load = useCallback(async (target: MyCity | string) => {
+        lastTarget.current = target;
+        const id = ++request.current;
+        setLoading(true);
+        setError("");
+        try {
+            const location = typeof target === "string" ? (await searchCities(target))[0] : target;
+            if (request.current !== id) return;
+            if (!location) {
+                setError("City not found. Try a different name.");
+                return;
+            }
+            const weather = await getWeather(location.latitude, location.longitude);
+            if (request.current !== id) return;
+            setCity(location);
+            setData(weather);
+            setIsCityModalOpen(false);
+            setAir(undefined);
+            if (includeAir) {
+                const airId = ++airRequest.current;
+                setAirLoading(true);
+                getAirQuality(location.latitude, location.longitude)
+                    .then(result => { if (airRequest.current === airId) setAir(result); })
+                    .catch(() => { if (airRequest.current === airId) setAir(undefined); })
+                    .finally(() => { if (airRequest.current === airId) setAirLoading(false); });
+            }
+        } catch {
+            if (request.current === id) setError("Weather unavailable. Check your connection and try again.");
+        } finally {
+            if (request.current === id) setLoading(false);
         }
-        const selectedCity = cities[0];
-        console.log("Search coordinates:", selectedCity.latitude, selectedCity.longitude);
-        const data = await getWeather(
-            selectedCity.latitude,
-            selectedCity.longitude
-        );
+    }, [includeAir]);
 
-        const airData = await getAirQuality(
-            selectedCity.latitude,
-            selectedCity.longitude
-        );
+    useEffect(() => {
+        const timer = setTimeout(() => load(readPreferences(userId).home), 0);
+        return () => clearTimeout(timer);
+    }, [load, userId]);
 
-        setWeather(data.current);
-        setDaily(data.daily);
-        setHourly(data.hourly);
-        setCityName(selectedCity.name);
-        // بستن مودال بعد از جست‌وجوی موفق
-        setIsCityModalOpen(false);
-        setAirQuality(airData.current);
-        setTimezone(data.timezone);
+    function handleSearch() {
+        if (searchQuery.trim()) load(searchQuery.trim());
     }
 
-
-    // تا زمان دریافت اطلاعات، مقدارهای اولیه برگردانده می‌شوند
-    if (!weather || !daily || !hourly || !airQuality || !aqi) {
-        return {
-            weather: null,
-            daily: null,
-            hourly: null,
-            airQuality: null,
-            timezone: null,
-            aqi: null,
-        };
-    }
-
-    // انتخاب آیکون بر اساس وضعیت هوا
-    const WeatherIcon = getWeatherIcon(
-        weather.weather_code,
-        weather.is_day
-    );
-
-    async function handleSelectCity(city: MyCity) {
-        const data = await getWeather(
-            city.latitude,
-            city.longitude
-        );
-        const airData = await getAirQuality(
-            city.latitude,
-            city.longitude
-        );
-
-        setWeather(data.current);
-        setDaily(data.daily);
-        setHourly(data.hourly);
-        setCityName(city.name);
-        setAirQuality(airData.current);
-        setTimezone(data.timezone);
-
-    }
-
-    const DailyIcon = daily.weather_code.map((val) => {
-        return getWeatherIcon(val, 1)
-    })
-
-    // یه ابجکت هست 
-    // به دلیل => {}
-
+    const weather = data?.current ?? null;
+    const daily = data?.daily ?? null;
     return {
-        // Shorthand Property Names
-        // weather : weather 
-        weather,
-        daily,
-        cityName,
-        isCityModalOpen,
-        setIsCityModalOpen,
-        searchQuery,
-        setSearchQuery,
-        handleSearch,
-        WeatherIcon,
-        DailyIcon,
-        handleSelectCity,
-        hourly,
-        airQuality,
-        aqi,
-        timezone
+        weather, daily, loading, error, airLoading,
+        retry: () => load(lastTarget.current ?? city ?? readPreferences(userId).home),
+        cityName: city?.name,
+        hourly: data?.hourly ?? null,
+        timezone: data?.timezone ?? null,
+        airQuality: air?.current ?? null,
+        aqi: air?.hourly ?? null,
+        isCityModalOpen, setIsCityModalOpen,
+        searchQuery, setSearchQuery, handleSearch,
+        handleSelectCity: load,
+        WeatherIcon: weather ? getWeatherIcon(weather.weather_code, weather.is_day) : undefined,
+        DailyIcon: daily?.weather_code.map(code => getWeatherIcon(code, 1)),
     };
 }
