@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { CloudRain, Download, Sun, ThermometerSnowflake, ThermometerSun } from "lucide-react";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
@@ -36,12 +36,12 @@ export default function ReportsPage() {
     return (
         <MainLayout searchQuery={searchQuery} setSearchQuery={setSearchQuery} handleSearch={handleSearch}>
             <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-linear-to-r from-blue-950 to-blue-700 p-6 text-white">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-slate-800 shadow-sm">
                     <div>
                         <h1 className="text-2xl font-semibold">{cityName || "Weather"} forecast</h1>
-                        {daily && <p className="mt-1 text-sm text-blue-100">{dayLabel(daily.time[0])} – {dayLabel(daily.time[6])} · Local dates</p>}
+                        {daily && <p className="mt-1 text-sm text-slate-500">{dayLabel(daily.time[0])} – {dayLabel(daily.time[6])} · Local dates</p>}
                     </div>
-                    <button disabled={!daily || loading} onClick={download} className="flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-medium text-blue-900 disabled:opacity-50">
+                    <button disabled={!daily || loading} onClick={download} className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50">
                         <Download size={17} /> Download CSV
                     </button>
                 </div>
@@ -79,3 +79,4 @@ export default function ReportsPage() {
         </MainLayout>
     );
 }
+

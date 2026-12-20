@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { Bell, ChevronRight, CreditCard, Fingerprint, LockKeyhole, SlidersHorizontal, UserRound } from "lucide-react";
+import { ChevronRight, CreditCard, Fingerprint, LockKeyhole, SlidersHorizontal, UserRound } from "lucide-react";
 import { useState } from "react";
 import MainLayout from "@/components/layout/MainLayout";
 import AccountControls from "@/components/account/AccountControls";
@@ -9,13 +9,12 @@ import Profile from "./Profile";
 import Security from "./Security";
 import Privacy from "./Privacy";
 import PreferencesPanel from "./PreferencesPanel";
-import { Notifications, Subscription } from "./Services";
+import { Subscription } from "./Services";
 
 const sections = [
     { id: "account", label: "Account", fa: "حساب کاربری", icon: UserRound },
     { id: "security", label: "Security", fa: "امنیت", icon: LockKeyhole },
     { id: "privacy", label: "Privacy", fa: "حریم خصوصی", icon: Fingerprint },
-    { id: "notifications", label: "Notifications", fa: "اعلان‌ها", icon: Bell },
     { id: "preferences", label: "Preferences", fa: "ترجیحات", icon: SlidersHorizontal },
     { id: "subscription", label: "Subscription", fa: "اشتراک", icon: CreditCard },
 ] as const;
@@ -41,7 +40,7 @@ export default function SettingPage() {
                 <p className="mt-1 text-sm text-slate-600">{t("Manage your account and personalize SkyCast.", "حساب و تجربهٔ شخصی خود را در اسکای‌کست مدیریت کنید.")}</p>
                 <div className="mt-6 grid items-start gap-5 md:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[235px_minmax(0,1fr)]">
                     <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")}
-                        className="flex gap-1 overflow-x-auto rounded-2xl border border-slate-100 bg-white p-2 shadow-sm md:sticky md:top-4 md:flex-col md:p-3">
+                        className="flex gap-1 overflow-x-auto rounded-2xl border border-slate-100 bg-white p-2 shadow-sm md:sticky md:top-6 md:self-start md:flex-col md:p-3">
                         {sections.map(({ id, label, fa: persian, icon: Icon }) => (
                             <button key={id} aria-current={page === id ? "page" : undefined}
                                 onClick={event => {
@@ -60,7 +59,6 @@ export default function SettingPage() {
                         {page === "security" && (user ? <Security user={user} /> :
                             <Panel title={t("Account security", "امنیت حساب")} description={t("Sign in to manage passwords and active devices.", "برای مدیریت رمز و دستگاه‌ها وارد شوید.")}><AccountControls /></Panel>)}
                         {page === "privacy" && <Privacy />}
-                        {page === "notifications" && <Notifications />}
                         {page === "preferences" && <PreferencesPanel key={attempt} initialQuery={search} />}
                         {page === "subscription" && <Subscription />}
                     </div>

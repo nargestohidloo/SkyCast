@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import type { Map as LeafletMap } from "leaflet";
@@ -33,9 +33,50 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
             tiles.on("tileerror", () => setOffline(true));
             tiles.on("tileload", () => setOffline(false));
             tiles.addTo(instance);
-            instance.on("click", event => {
+            let lookupId = 0;
+
+            instance.on("click", async event => {
                 const { lat, lng } = event.latlng.wrap();
-                onSelect({ id: 0, name: "Selected point", country: "", latitude: lat, longitude: lng });
+                const id = ++lookupId;
+
+                try {
+                    const response = await fetch(
+                        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=10&addressdetails=1`
+                    );
+
+                    if (!response.ok) throw new Error("Location lookup failed");
+
+                    const result = await response.json();
+                    if (cancelled || id !== lookupId) return;
+
+                    const address = result.address ?? {};
+                    const name =
+                        address.city ||
+                        address.town ||
+                        address.village ||
+                        address.municipality ||
+                        address.county ||
+                        address.state ||
+                        "Unknown location";
+
+                    onSelect({
+                        id: 0,
+                        name,
+                        country: address.country || "",
+                        latitude: lat,
+                        longitude: lng
+                    });
+                } catch {
+                    if (!cancelled && id === lookupId) {
+                        onSelect({
+                            id: 0,
+                            name: "Selected location",
+                            country: "",
+                            latitude: lat,
+                            longitude: lng
+                        });
+                    }
+                }
             });
             observer = new ResizeObserver(() => instance?.invalidateSize());
             observer.observe(container.current);

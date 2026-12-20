@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createElement } from "react";
@@ -19,6 +19,7 @@ export default function MapsPage() {
     const [layer, setLayer] = useState<Metric>();
     const [query, setQuery] = useState("");
     const [message, setMessage] = useState("");
+    const [searchResults, setSearchResults] = useState<City[]>([]);
     const [result, setResult] = useState<{ city: City; data?: WeatherApiData }>();
     const request = useRef(0);
     const city = selected ?? settings.home;
@@ -41,6 +42,8 @@ export default function MapsPage() {
     const selectCity = useCallback((location: City) => {
         request.current++;
         setMessage("");
+        setSearchResults([]);
+        setQuery(location.name);
         setSelected(location);
     }, []);
 
@@ -49,10 +52,10 @@ export default function MapsPage() {
         const id = ++request.current;
         setMessage("Searching…");
         try {
-            const [match] = await searchCities(query.trim());
+            const matches = await searchCities(query.trim());
             if (id !== request.current) return;
-            if (match) selectCity(match);
-            else setMessage("No matching city. Try another name.");
+            setSearchResults(matches);
+            setMessage(matches.length ? "Select your city from the results." : "No matching city. Try another name.");
         } catch {
             if (id === request.current) setMessage("Search unavailable. Try again.");
         }
@@ -69,22 +72,38 @@ export default function MapsPage() {
                     <MapToolbar metric={metric} onChange={setLayer} />
                 </div>
                 <p role="status" className="mb-3 text-sm text-blue-700 empty:hidden">{message}</p>
+                {searchResults.length > 0 && (
+                    <div className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                        {searchResults.map((location, index) => (
+                            <button
+                                key={`${location.id}-${location.latitude}-${location.longitude}-${index}`}
+                                onClick={() => selectCity(location)}
+                                className="rounded-xl border border-slate-200 bg-white p-3 text-left transition hover:border-blue-300 hover:bg-blue-50/50"
+                            >
+                                <span className="block font-medium text-slate-800">{location.name}</span>
+                                <span className="mt-1 block text-xs text-slate-500">
+                                    {location.country || "Unknown country"} ? {location.latitude.toFixed(2)}, {location.longitude.toFixed(2)}
+                                </span>
+                            </button>
+                        ))}
+                    </div>
+                )}
                 <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
                     <aside aria-live="polite" className="space-y-4">
-                        <div className="rounded-2xl bg-linear-to-br from-blue-950 via-blue-800 to-blue-600 p-5 text-white">
+                        <div className="rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 shadow-sm">
                             <div className="flex items-center gap-2">
                                 <MapPin className="shrink-0" size={18} />
                                 <h2 className="flex-1 truncate text-lg font-semibold">{city.name}</h2>
-                                <button aria-label="Refresh weather" className="rounded-full bg-white/15 p-2" onClick={() => selectCity({ ...city })}><RotateCw size={16} /></button>
+                                <button aria-label="Refresh weather" className="rounded-full bg-slate-100 p-2 text-slate-600 hover:bg-slate-200" onClick={() => selectCity({ ...city })}><RotateCw size={16} /></button>
                             </div>
-                            <p className="mt-1 text-xs text-blue-100">{city.country && city.country + " · "}{city.latitude.toFixed(2)}, {city.longitude.toFixed(2)}</p>
+                            <p className="mt-1 text-xs text-slate-500">{city.country && city.country + " · "}{city.latitude.toFixed(2)}, {city.longitude.toFixed(2)}</p>
                             {current ? (
                                 <div className="mt-7 flex items-end justify-between">
                                     <div>
-                                        <p className="text-sm text-blue-100">{metrics[metric].title}</p>
-                                        <p className="text-3xl font-semibold">{label}</p>
+                                        <p className="text-sm text-slate-500">{metrics[metric].title}</p>
+                                        <p className="text-3xl font-semibold tracking-tight text-slate-900">{label}</p>
                                     </div>
                                     {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 46 })}
                                 </div>
