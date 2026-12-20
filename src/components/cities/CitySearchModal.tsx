@@ -90,17 +90,17 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
                             <div className="flex items-center justify-between gap-3 rounded-2xl bg-linear-to-br from-blue-700 to-sky-500 p-5 text-white">
                                 <div>
                                     <p className="text-sm text-blue-50">{result.city.country}</p>
-                                    <p className="text-4xl font-semibold">{fmt.temp(current.temperature_2m)}{fmt.degree}</p>
-                                    <p className="text-sm">{t("feelsLike")} {fmt.temp(current.apparent_temperature)}{fmt.degree}</p>
+                                    <p className="text-4xl font-semibold">{fmt.number(fmt.temp(current.temperature_2m))}{fmt.degree}</p>
+                                    <p className="text-sm">{t("feelsLike")} {fmt.number(fmt.temp(current.apparent_temperature))}{fmt.degree}</p>
                                 </div>
                                 <result.WeatherIcon size={56} strokeWidth={1.5} />
                             </div>
                             <dl className="mt-4 grid grid-cols-2 gap-3 wrap-anywhere text-sm [&_dt]:text-slate-500 [&_dd]:text-end">
-                                <dt>{t("humidity")}</dt><dd>{current.relative_humidity_2m}%</dd>
+                                <dt>{t("humidity")}</dt><dd>{fmt.number(current.relative_humidity_2m, 0)}%</dd>
                                 <dt>{t("windSpeed")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
                                 <dt>{t("timeZone")}</dt><dd>{result.timezone}</dd>
                                 <dt>{t("coordinates")}</dt>
-                                <dd>{result.city.latitude.toFixed(2)}, {result.city.longitude.toFixed(2)}</dd>
+                                <dd>{fmt.number(result.city.latitude, 2)}, {fmt.number(result.city.longitude, 2)}</dd>
                             </dl>
                         </>
                     ) : (
