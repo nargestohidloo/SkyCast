@@ -1,11 +1,13 @@
-﻿"use client";
+"use client";
 
 import { Check, MapPin, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { CitiesBannerProps, City } from "@/types/types";
 import { getWeather, searchCities } from "@/services/weather";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerProps) {
+    const { t } = useLocale();
     const dialog = useRef<HTMLDialogElement>(null);
     const [query, setQuery] = useState("");
     const [cities, setCities] = useState<City[]>([]);
@@ -27,9 +29,9 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
                 const results = await searchCities(query.trim());
                 if (!active) return;
                 setCities(results);
-                setMessage(results.length ? "" : "No results. Try another city.");
+                setMessage(results.length ? "" : t("noSearchResults"));
             } catch {
-                if (active) setMessage("Search failed. Please try again.");
+                if (active) setMessage(t("searchFailed"));
             }
         }, 300);
         return () => {
@@ -47,7 +49,7 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
             handleAddCity?.({ ...weather, city: selected });
             onAddCity?.(false);
         } catch {
-            setMessage("Couldn’t load weather. Please try again.");
+            setMessage(t("weatherLoadFailed"));
             setSaving(false);
         }
     }
@@ -59,29 +61,29 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
             <div className="space-y-4 p-5 sm:p-6">
                 <div className="flex items-center gap-3">
                     <MapPin className="text-blue-600" />
-                    <h2 id="add-city-title" className="flex-1 text-xl font-semibold">Add a city</h2>
-                    <button aria-label="Close" onClick={() => onAddCity?.(false)} className="rounded-full bg-slate-50 p-2 hover:bg-blue-50"><X size={18} /></button>
+                    <h2 id="add-city-title" className="flex-1 text-xl font-semibold">{t("addCityTitle")}</h2>
+                    <button aria-label={t("close")} onClick={() => onAddCity?.(false)} className="rounded-full bg-slate-50 p-2 hover:bg-blue-50"><X size={18} /></button>
                 </div>
                 <label className="flex items-center gap-2 rounded-xl border border-blue-100 bg-slate-50 px-3 py-3 focus-within:border-blue-400">
                     <Search size={18} className="text-slate-500" />
-                    <input aria-label="Find a city" placeholder="Search for a city" disabled={saving}
+                    <input aria-label={t("findCity")} placeholder={t("searchForCity")} disabled={saving}
                         className="min-w-0 flex-1 bg-transparent text-sm outline-none"
                         value={query} onChange={event => {
                             const value = event.target.value;
                             setQuery(value);
                             setCities([]);
                             setSelected(null);
-                            setMessage(value.trim().length >= 2 ? "Searching…" : "");
+                            setMessage(value.trim().length >= 2 ? t("searching") : "");
                         }} />
                 </label>
                 <p role="status" className="text-sm text-slate-500 empty:hidden">
-                    {query.trim().length < 2 ? "Enter at least two characters." : message}
+                    {query.trim().length < 2 ? t("enterTwoCharacters") : message}
                 </p>
                 <div className="max-h-[38dvh] overflow-y-auto empty:hidden">
                     {cities.map(city => (
                         <button key={city.id} disabled={saving} aria-pressed={selected?.id === city.id}
                             onClick={() => setSelected(city)}
-                            className="flex w-full items-center gap-3 rounded-xl p-3 text-left hover:bg-slate-50 aria-pressed:bg-blue-50">
+                            className="flex w-full items-center gap-3 rounded-xl p-3 text-start hover:bg-slate-50 aria-pressed:bg-blue-50">
                             <MapPin size={17} className="shrink-0 text-blue-500" />
                             <span className="min-w-0 flex-1 text-sm">{city.name}
                                 <span className="block text-xs text-slate-500">{city.country}</span>
@@ -91,10 +93,10 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
                     ))}
                 </div>
                 <div className="flex justify-end gap-2 border-t border-slate-100 pt-4 text-sm">
-                    <button onClick={() => onAddCity?.(false)} className="rounded-full px-4 py-3 hover:bg-slate-50">Cancel</button>
+                    <button onClick={() => onAddCity?.(false)} className="rounded-full px-4 py-3 hover:bg-slate-50">{t("cancel")}</button>
                     <button disabled={!selected || saving} onClick={saveCity}
                         className="rounded-full bg-blue-600 px-5 py-3 text-white hover:bg-blue-700 disabled:opacity-50">
-                        {saving ? "Saving…" : "Add City"}
+                        {saving ? t("saving") : t("addCity")}
                     </button>
                 </div>
             </div>
