@@ -71,7 +71,7 @@ export default function SearchCities({ onQuickAdd, favorites, onExplore }: Searc
                             </button>
                             <button disabled={saved || !!pending} onClick={() => add(name)}
                                 aria-label={saved ? name + " · " + t("favorites") : t("favoriteCity") + " " + name}
-                                className="absolute right-2 top-2 rounded-full bg-white/95 p-2 text-blue-700 shadow-sm hover:bg-blue-600 hover:text-white sm:top-auto sm:right-4 sm:bottom-5 rtl:sm:right-auto rtl:sm:left-4 sm:bg-blue-50 sm:p-2.5 sm:shadow-none">
+                                className="absolute right-2 top-2 rounded-full bg-white/95 p-2 text-blue-700 shadow-sm hover:bg-blue-600 hover:text-white sm:top-auto sm:right-4 sm:bottom-5 rtl:right-auto rtl:left-2 sm:rtl:right-auto sm:rtl:left-4 sm:bg-blue-50 sm:p-2.5 sm:shadow-none">
                                 {saved ? <Check size={18} /> : pending === name ? <LoaderCircle className="animate-spin" size={18} /> : <Plus size={18} />}
                             </button>
                         </article>
