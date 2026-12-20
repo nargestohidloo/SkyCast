@@ -6,11 +6,14 @@ import { useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, CloudSun, Eye, EyeOff } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import ThemeSwitch from "@/components/layout/ThemeSwitch";
+import LanguageToggle from "@/components/layout/LanguageToggle";
 import AccountControls from "./AccountControls";
 import { useAccount } from "./AccountProvider";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function AccountForm({ login }: { login: boolean }) {
     const user = useAccount();
+    const { locale } = useLocale();
     const [challenge, setChallenge] = useState(false);
     const [backup, setBackup] = useState(false);
     const [visible, setVisible] = useState(false);
@@ -34,7 +37,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                 const verified = backup
                     ? await authClient.twoFactor.verifyBackupCode({ code })
                     : await authClient.twoFactor.verifyTotp({ code });
-                if (!verified.error) return window.location.replace("/settings");
+                if (!verified.error) return window.location.replace(`/${locale}/settings`);
                 setError("Invalid or expired code. Try again or restart sign-in.");
                 setBusy(false);
                 return;
@@ -48,7 +51,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                 return;
             }
             if (!result.error) {
-                window.location.replace("/settings");
+                window.location.replace(`/${locale}/settings`);
                 return;
             }
             if (result.error.status === 429) setError("Too many attempts. Please wait and try again.");
@@ -63,8 +66,8 @@ export default function AccountForm({ login }: { login: boolean }) {
     return (
         <main className="mx-auto flex min-h-dvh max-w-5xl flex-col px-4 py-5 sm:px-8">
             <div className="mb-5 flex items-center justify-between">
-                <Link href="/" className="flex items-center gap-2 text-sm"><ArrowLeft size={17} /> Back to SkyCast</Link>
-                <ThemeSwitch />
+                <Link href={`/${locale}`} className="flex items-center gap-2 text-sm"><ArrowLeft size={17} /> Back to SkyCast</Link>
+                <div className="flex items-center gap-2"><LanguageToggle /><ThemeSwitch /></div>
             </div>
             <div className="my-auto grid overflow-hidden rounded-3xl bg-white shadow-xl shadow-blue-950/10 md:grid-cols-[.9fr_1.1fr]">
                 <section className="relative isolate flex flex-col justify-between gap-6 bg-blue-950 p-6 text-white md:p-9">
@@ -78,7 +81,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                         <>
                             <h1 className="wrap-anywhere text-2xl font-semibold">Welcome, {user.name}</h1>
                             <AccountControls />
-                            <Link href="/settings" className="mt-5 block text-blue-600">Account settings</Link>
+                            <Link href={`/${locale}/settings`} className="mt-5 block text-blue-600">Account settings</Link>
                         </>
                     ) : challenge ? (
                         <form onSubmit={submit} className="space-y-5">
@@ -120,7 +123,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                             </form>
                             <p className="mt-5 text-center text-sm text-slate-600">
                                 {login ? "New to SkyCast? " : "Already have an account? "}
-                                <Link className="font-semibold text-blue-600" href={login ? "/account" : "/account?mode=login"}>
+                                <Link className="font-semibold text-blue-600" href={login ? `/${locale}/account` : `/${locale}/account?mode=login`}>
                                     {login ? "Create account" : "Sign in"}
                                 </Link>
                             </p>
