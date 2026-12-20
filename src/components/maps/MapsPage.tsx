@@ -144,7 +144,7 @@ export default function MapsPage() {
                             {current ? (
                                 <div className="mt-7 flex items-end justify-between">
                                     <div>
-                                        <p className="text-sm text-slate-500 dark:text-blue-200/75">{metrics[metric].title}</p>
+                                        <p className="text-sm text-slate-500 dark:text-[#c5d8f2]">{metrics[metric].title}</p>
                                         <p className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">{label}</p>
                                     </div>
                                     {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 46 })}

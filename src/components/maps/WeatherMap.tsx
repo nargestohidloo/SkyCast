@@ -25,7 +25,7 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
         async function initialize() {
             const L = await import("leaflet");
             if (cancelled || !container.current) return;
-            instance = L.map(container.current, { zoomControl: false, scrollWheelZoom: false });
+            instance = L.map(container.current, { zoomControl: false, scrollWheelZoom: true });
             const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
                 maxZoom: 19,
@@ -92,7 +92,22 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
 
     useEffect(() => {
         if (!map) return;
-        map.setView([city.latitude, city.longitude], city.id === -1 ? 14 : city.id === 0 ? map.getZoom() : zoom);
+
+        const mapContainer = map.getContainer();
+        const mapPane = map.getPane("mapPane");
+
+        if (!mapContainer.isConnected || !mapPane) return;
+
+        const targetZoom =
+            city.id === -1 ? 17 :
+            city.id === 0 ? map.getZoom() :
+            Math.max(zoom, 12);
+
+        map.setView(
+            [city.latitude, city.longitude],
+            targetZoom,
+            { animate: false }
+        );
     }, [map, city, zoom]);
 
     useEffect(() => {

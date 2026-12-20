@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useSyncExternalStore } from "react";
 import { storageKey, useAccount } from "@/components/account/AccountProvider";
@@ -29,7 +29,7 @@ export const defaults: Preferences = {
     name: "Guest",
     home: { id: 112931, name: "Tehran", country: "Iran", latitude: 35.667652, longitude: 51.403595 },
     metric: "temperature_2m",
-    zoom: 9,
+    zoom: 12,
     history: true,
     language: "en",
     units: "metric",
