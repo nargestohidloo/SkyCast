@@ -13,7 +13,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function AccountForm({ login }: { login: boolean }) {
     const user = useAccount();
-    const { locale } = useLocale();
+    const { locale, dir, t } = useLocale();
     const [challenge, setChallenge] = useState(false);
     const [backup, setBackup] = useState(false);
     const [visible, setVisible] = useState(false);
@@ -27,8 +27,8 @@ export default function AccountForm({ login }: { login: boolean }) {
         const name = String(values.get("name") ?? "").trim();
         const email = String(values.get("email")).trim();
         const password = String(values.get("password"));
-        if (!login && !name) return setError("Enter your display name.");
-        if (!login && password !== values.get("confirm")) return setError("Passwords don’t match.");
+        if (!login && !name) return setError(t("enterDisplayName"));
+        if (!login && password !== values.get("confirm")) return setError(t("passwordsDoNotMatch"));
         setBusy(true);
         setError("");
         try {
@@ -38,7 +38,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                     ? await authClient.twoFactor.verifyBackupCode({ code })
                     : await authClient.twoFactor.verifyTotp({ code });
                 if (!verified.error) return window.location.replace(`/${locale}/settings`);
-                setError("Invalid or expired code. Try again or restart sign-in.");
+                setError(t("invalidOrExpiredCode"));
                 setBusy(false);
                 return;
             }
@@ -54,19 +54,19 @@ export default function AccountForm({ login }: { login: boolean }) {
                 window.location.replace(`/${locale}/settings`);
                 return;
             }
-            if (result.error.status === 429) setError("Too many attempts. Please wait and try again.");
-            else if (login) setError("Couldn’t sign in. Check your email and password.");
-            else setError("Couldn’t create this account. Check your details or sign in if you already have an account.");
+            if (result.error.status === 429) setError(t("tooManyAttempts"));
+            else if (login) setError(t("signInFailed"));
+            else setError(t("accountCreationFailed"));
         } catch {
-            setError("Couldn’t reach SkyCast. Check your connection and try again.");
+            setError(t("connectionFailed"));
         }
         setBusy(false);
     }
 
     return (
-        <main className="mx-auto flex min-h-dvh max-w-5xl flex-col px-4 py-5 sm:px-8">
+        <main dir={dir} lang={locale} className="mx-auto flex min-h-dvh max-w-5xl flex-col px-4 py-5 sm:px-8">
             <div className="mb-5 flex items-center justify-between">
-                <Link href={`/${locale}`} className="flex items-center gap-2 text-sm"><ArrowLeft size={17} /> Back to SkyCast</Link>
+                <Link href={`/${locale}`} className="flex items-center gap-2 text-sm"><ArrowLeft className="rtl:rotate-180" size={17} /> {t("backToSkyCast")}</Link>
                 <div className="flex items-center gap-2"><LanguageToggle /><ThemeSwitch /></div>
             </div>
             <div className="my-auto grid overflow-hidden rounded-3xl bg-white shadow-xl shadow-blue-950/10 md:grid-cols-[.9fr_1.1fr]">
@@ -74,57 +74,57 @@ export default function AccountForm({ login }: { login: boolean }) {
                     <Image src="/images/mountain.png" alt="" fill sizes="(min-width:768px) 430px, 100vw" quality={100} className="-z-20 object-cover" />
                     <div className="absolute inset-0 -z-10 bg-linear-to-t from-blue-950/90 via-blue-900/20 to-blue-950/50" />
                     <div className="flex items-center gap-2 text-xl font-semibold"><CloudSun size={30} /> SkyCast</div>
-                    <p className="hidden text-3xl font-semibold leading-tight md:block">Your weather,<br />city by city.</p>
+                    <p className="hidden text-3xl font-semibold leading-tight md:block">{t("yourWeatherCityByCity")}</p>
                 </section>
                 <section className="p-6 sm:p-10">
                     {user ? (
                         <>
-                            <h1 className="wrap-anywhere text-2xl font-semibold">Welcome, {user.name}</h1>
+                            <h1 className="wrap-anywhere text-2xl font-semibold">{t("welcome")}, {user.name}</h1>
                             <AccountControls />
-                            <Link href={`/${locale}/settings`} className="mt-5 block text-blue-600">Account settings</Link>
+                            <Link href={`/${locale}/settings`} className="mt-5 block text-blue-600">{t("accountSettings")}</Link>
                         </>
                     ) : challenge ? (
                         <form onSubmit={submit} className="space-y-5">
-                            <h1 className="text-2xl font-semibold">Two-step verification</h1>
-                            <label className="block text-sm">{backup ? "Backup code" : "Authenticator code"}
+                            <h1 className="text-2xl font-semibold">{t("twoStepVerification")}</h1>
+                            <label className="block text-sm">{backup ? t("backupCode") : t("authenticatorCode")}
                                 <input name="code" key={String(backup)} autoComplete="one-time-code" required
                                     inputMode={backup ? "text" : "numeric"} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3" />
                             </label>
                             {error && <p role="alert">{error}</p>}
-                            <button disabled={busy} className="block rounded-xl bg-blue-600 px-5 py-3 text-white">Verify</button>
+                            <button disabled={busy} className="block rounded-xl bg-blue-600 px-5 py-3 text-white">{t("verify")}</button>
                             <button type="button" className="text-sm text-blue-600" onClick={() => setBackup(!backup)}>
-                                {backup ? "Use authenticator" : "Use a backup code"}
+                                {backup ? t("useAuthenticator") : t("useBackupCode")}
                             </button>
                         </form>
                     ) : (
                         <>
-                            <h1 className="text-2xl font-semibold tracking-tight">{login ? "Welcome back" : "Create your account"}</h1>
-                            <p className="mt-2 text-sm text-slate-500">{login ? "Sign in to SkyCast." : "Cities and preferences are saved on this browser."}</p>
+                            <h1 className="text-2xl font-semibold tracking-tight">{login ? t("welcomeBack") : t("createYourAccount")}</h1>
+                            <p className="mt-2 text-sm text-slate-500">{login ? t("signInToSkyCast") : t("localBrowserStorage")}</p>
                             <form onSubmit={submit} className="mt-6 space-y-4 text-sm [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-slate-200 [&_input]:bg-slate-50 [&_input]:p-3 [&_label]:block [&_label]:space-y-1.5">
-                                {!login && <label><span>Display name</span><input name="name" autoComplete="name" required maxLength={40} /></label>}
-                                <label><span>Email</span><input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+                                {!login && <label><span>{t("displayName")}</span><input name="name" autoComplete="name" required maxLength={40} /></label>}
+                                <label><span>{t("email")}</span><input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
                                 <div>
-                                    <label htmlFor="password">Password</label>
+                                    <label htmlFor="password">{t("password")}</label>
                                     <div className="relative mt-1.5">
                                         <input id="password" name="password" type={visible ? "text" : "password"} required
-                                            minLength={12} maxLength={128} autoComplete={login ? "current-password" : "new-password"} style={{ paddingRight: 48 }} />
-                                        <button type="button" aria-label={visible ? "Hide password" : "Show password"} onClick={() => setVisible(!visible)}
-                                            className="absolute inset-y-0 right-0 px-3 text-slate-500">
+                                            minLength={12} maxLength={128} autoComplete={login ? "current-password" : "new-password"} style={{ paddingInlineEnd: 48 }} />
+                                        <button type="button" aria-label={visible ? t("hidePassword") : t("showPassword")} onClick={() => setVisible(!visible)}
+                                            className="absolute inset-y-0 end-0 px-3 text-slate-500">
                                             {visible ? <EyeOff size={18} /> : <Eye size={18} />}
                                         </button>
                                     </div>
-                                    {!login && <p className="mt-1 text-xs text-slate-500">Use at least 12 characters.</p>}
+                                    {!login && <p className="mt-1 text-xs text-slate-500">{t("useAtLeastCharacters")}</p>}
                                 </div>
-                                {!login && <label><span>Confirm password</span><input name="confirm" type={visible ? "text" : "password"} autoComplete="new-password" required maxLength={128} /></label>}
+                                {!login && <label><span>{t("confirmPassword")}</span><input name="confirm" type={visible ? "text" : "password"} autoComplete="new-password" required maxLength={128} /></label>}
                                 {error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-rose-700">{error}</p>}
                                 <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
-                                    {busy ? "Please wait…" : login ? "Sign in" : "Create account"} <ArrowRight size={17} />
+                                    {busy ? t("pleaseWait") : login ? t("signIn") : t("createAccount")} <ArrowRight className="rtl:rotate-180" size={17} />
                                 </button>
                             </form>
                             <p className="mt-5 text-center text-sm text-slate-600">
-                                {login ? "New to SkyCast? " : "Already have an account? "}
+                                {login ? t("newToSkyCast") + " " : t("alreadyHaveAccount") + " "}
                                 <Link className="font-semibold text-blue-600" href={login ? `/${locale}/account` : `/${locale}/account?mode=login`}>
-                                    {login ? "Create account" : "Sign in"}
+                                    {login ? t("createAccount") : t("signIn")}
                                 </Link>
                             </p>
                         </>
