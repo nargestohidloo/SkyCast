@@ -1,6 +1,9 @@
-﻿export default function DashboardSkeleton() {
+﻿import { useLocale } from "@/i18n/LocaleProvider";
+
+export default function DashboardSkeleton() {
+    const { text } = useLocale();
     return (
-        <div className="space-y-4 animate-pulse" role="status" aria-label="Loading dashboard">
+        <div className="space-y-4 animate-pulse" role="status" aria-label={text("Loading dashboard", "در حال بارگذاری داشبورد")}>
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
                 <section className="flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
                     <div className="flex items-center justify-between gap-3">
