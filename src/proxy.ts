@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, locales } from "./src/i18n/routing";
+import { defaultLocale, locales } from "./i18n/routing";
 
 export function proxy(request: NextRequest) {
     const pathname = request.nextUrl.pathname;
