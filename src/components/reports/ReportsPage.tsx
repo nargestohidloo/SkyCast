@@ -45,7 +45,7 @@ export default function ReportsPage() {
                         {daily && <p className="mt-1 text-sm text-slate-500">{dayLabel(daily.time[0], fmt.locale)} – {dayLabel(daily.time[6], fmt.locale)} · {t("localDates")}</p>}
                     </div>
                     <button disabled={!daily || loading} onClick={download} className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50">
-                        <Download size={17} /> Download CSV
+                        <Download size={17} /> {t("downloadCsv")}
                     </button>
                 </div>
                 {loading && !daily && <ReportsSkeleton />}
@@ -53,10 +53,10 @@ export default function ReportsPage() {
                 {daily && (
                     <>
                         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-                            <StatCard title={t("warmest")} icon={ThermometerSun} value={high + fmt.degree} detail={dayLabel(daily.time[highs.indexOf(high)], fmt.locale)} />
-                            <StatCard title={t("coldest")} icon={ThermometerSnowflake} value={low + fmt.degree} detail={dayLabel(daily.time[lows.indexOf(low)], fmt.locale)} />
-                            <StatCard title={t("precipitation")} icon={CloudRain} value={rain.reduce((sum, n) => sum + n, 0).toFixed(2) + " " + fmt.depth} detail={t("sevenDayTotal")} />
-                            <StatCard title={t("peakUv")} icon={Sun} value={String(peak)} detail={dayLabel(daily.time[uv.indexOf(peak)], fmt.locale)} />
+                            <StatCard title={t("warmest")} icon={ThermometerSun} value={fmt.number(high, 0) + fmt.degree} detail={dayLabel(daily.time[highs.indexOf(high)], fmt.locale)} />
+                            <StatCard title={t("coldest")} icon={ThermometerSnowflake} value={fmt.number(low, 0) + fmt.degree} detail={dayLabel(daily.time[lows.indexOf(low)], fmt.locale)} />
+                            <StatCard title={t("precipitation")} icon={CloudRain} value={fmt.number(rain.reduce((sum, n) => sum + n, 0), 2) + " " + fmt.depth} detail={t("sevenDayTotal")} />
+                            <StatCard title={t("peakUv")} icon={Sun} value={fmt.number(peak, 0)} detail={dayLabel(daily.time[uv.indexOf(peak)], fmt.locale)} />
                         </div>
                         <ReportChart daily={daily} />
                         <div className="overflow-x-auto rounded-2xl bg-white p-4 shadow-sm">
@@ -69,7 +69,7 @@ export default function ReportsPage() {
                                     {daily.time.map((day, i) => (
                                         <tr key={day}>
                                             <th scope="row" className="text-left font-medium">{dayLabel(day, fmt.locale)}</th>
-                                            <td>{highs[i]}{fmt.degree}</td><td>{lows[i]}{fmt.degree}</td><td>{rain[i]} {fmt.depth}</td><td>{uv[i]}</td>
+                                            <td>{fmt.number(highs[i], 1)}{fmt.degree}</td><td>{fmt.number(lows[i], 1)}{fmt.degree}</td><td>{fmt.number(rain[i], 2)} {fmt.depth}</td><td>{fmt.number(uv[i], 0)}</td>
                                             <td>{fmt.time(daily.sunrise[i])}</td><td>{fmt.time(daily.sunset[i])}</td>
                                         </tr>
                                     ))}
