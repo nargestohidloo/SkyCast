@@ -59,7 +59,7 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
             closed = true;
             modal?.close();
         };
-    }, [query, onViewed]);
+    }, [query, onViewed, t]);
 
     const current = result?.current;
 
@@ -95,7 +95,7 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
                                 </div>
                                 <result.WeatherIcon size={56} strokeWidth={1.5} />
                             </div>
-                            <dl className="mt-4 grid grid-cols-2 gap-3 wrap-anywhere text-sm [&_dt]:text-slate-500 [&_dd]:text-right">
+                            <dl className="mt-4 grid grid-cols-2 gap-3 wrap-anywhere text-sm [&_dt]:text-slate-500 [&_dd]:text-end">
                                 <dt>{t("humidity")}</dt><dd>{current.relative_humidity_2m}%</dd>
                                 <dt>{t("windSpeed")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
                                 <dt>{t("timeZone")}</dt><dd>{result.timezone}</dd>
