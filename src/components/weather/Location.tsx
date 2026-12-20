@@ -60,10 +60,10 @@ export default function Location({ onSelectCity }: LocationProps) {
                                     {Icon && <Icon size={19} className="text-blue-500" />}
                                 </span>
                                 <span className="text-xs font-semibold text-slate-800">
-                                    {val.maxTemp == null ? "--" : fmt.temp(val.maxTemp)}°
+                                    {val.maxTemp == null ? "--" : fmt.number(fmt.temp(val.maxTemp))}°
                                 </span>
                                 <span className="text-xs text-slate-400">
-                                    {val.minTemp == null ? "--" : fmt.temp(val.minTemp)}°
+                                    {val.minTemp == null ? "--" : fmt.number(fmt.temp(val.minTemp))}°
                                 </span>
                                 <button type="button" onClick={() => onSelectCity && onSelectCity(val)} className="shrink-0 text-[10px] text-slate-400 transition hover:text-blue-500 sm:text-xs">
                                     {text("See more", "جزئیات بیشتر")}
