@@ -44,7 +44,9 @@ export default function MapsPage() {
         const requestId = request.current;
 
         if (!navigator.geolocation) {
-            setMessage("Geolocation is not supported by this browser.");
+            queueMicrotask(() => {
+                if (active) setMessage("Geolocation is not supported by this browser.");
+            });
             return;
         }
 
