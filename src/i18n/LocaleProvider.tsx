@@ -22,6 +22,7 @@ export default function LocaleProvider({ locale, children }: { locale: Locale; c
     useEffect(() => {
         document.documentElement.lang = locale;
         document.documentElement.dir = dir;
+        document.cookie = `skycast.locale=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`;
 
         try {
             const preferences = readPreferences(user?.id);
