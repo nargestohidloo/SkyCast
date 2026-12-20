@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Check, LoaderCircle, Plus, Search } from "lucide-react";
 import CitySkyline, { type Destination } from "./CitySkyline";
 import type { CityWeatherData } from "@/types/types";
@@ -55,7 +55,7 @@ export default function SearchCities({ onQuickAdd, favorites, onExplore }: Searc
                 {destinations.map(([name, country]) => {
                     const saved = favorites.some(({city}) => city.country === country && city.name.replace(/ City$/, "") === name);
                     return (
-                        <article key={name} className="group relative overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-blue-950/5 transition hover:shadow-md">
+                        <article key={name} className="group relative overflow-hidden rounded-2xl border border-[#dce8f7] bg-gradient-to-br from-white via-[#f9fbff] to-[#edf4ff] shadow-[0_5px_20px_rgba(47,91,145,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_12px_28px_rgba(47,91,145,0.13)]">
                             <button onClick={() => onExplore(name)} className="block w-full text-left focus-visible:outline-offset-[-3px]">
                                 <span className="block overflow-hidden">
                                     <span className="block transition-transform duration-500 motion-safe:group-hover:scale-105">

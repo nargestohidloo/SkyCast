@@ -1,4 +1,4 @@
-﻿import { useWeatherFormat } from "@/hooks/useWeatherFormat";
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { createElement } from "react";
 import { Heart, Trash2, Droplets, Wind } from "lucide-react";
 import { getWeatherIcon } from "@/hooks/useWeather";
@@ -16,7 +16,7 @@ export default function CityCard({ item, favorite, onSelectCity, onToggle, onRem
     const fmt = useWeatherFormat();
     const { city, current, daily } = item;
     return (
-        <article className="relative rounded-2xl bg-white shadow-sm ring-1 ring-blue-950/5 transition hover:shadow-md">
+        <article className="relative rounded-2xl border border-[#dce8f7] bg-gradient-to-br from-white via-[#f9fbff] to-[#edf4ff] shadow-[0_5px_20px_rgba(47,91,145,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_12px_28px_rgba(47,91,145,0.13)]">
             <button onClick={() => onSelectCity(city)} className="block w-full rounded-2xl p-5 text-left">
                 <span className="block truncate pr-20 text-lg font-semibold">{city.name}</span>
                 <span className="block truncate pr-20 text-sm text-slate-500">{city.country}</span>

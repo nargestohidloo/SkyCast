@@ -61,7 +61,7 @@ export default function MapsPage() {
                 };
 
                 setSelected(location);
-                setQuery("Your location");
+                setQuery("");
                 setSearchResults([]);
                 setMessage("");
             },

@@ -316,3 +316,13 @@ dialog { color: var(--ink); }
 :root[data-theme="dark"] .maps-refresh-button:hover {
     background-color: #385273 !important;
 }
+
+/* Remove focus border from header search input */
+header form[role="search"] input[type="search"],
+header form[role="search"] input[type="search"]:focus,
+header form[role="search"] input[type="search"]:focus-visible {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    ring: none !important;
+}
