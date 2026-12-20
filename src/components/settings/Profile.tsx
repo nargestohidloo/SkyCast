@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Camera, Check, UserRound } from "lucide-react";
 import AccountControls from "@/components/account/AccountControls";
 import { authClient } from "@/lib/auth-client";
-import { field, Notice, Panel, primary, secondary, useSettings } from "./Shared";
+import { field, Notice, Panel, primary, useSettings } from "./Shared";
 
 async function photoData(file: File) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) throw new Error();
