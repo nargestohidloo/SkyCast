@@ -40,8 +40,8 @@ export default function SideBar() {
                     );
                 })}
             </nav>
-            <div className="absolute bottom-10 left-0 hidden flex-col text-blue-950 lg:[@media(min-height:550px)]:flex lg:pl-5 lg:text-[12px]">
-                <span>Better days</span><span>start with</span><span>better weather</span>
+            <div className="absolute bottom-10 left-0 hidden flex-col text-blue-950 ltr:lg:pl-5 rtl:lg:right-0 rtl:lg:left-auto rtl:lg:pr-5 lg:[@media(min-height:550px)]:flex lg:text-[12px]">
+                <span>{t("betterDays")}</span><span>{t("startWith")}</span><span>{t("betterWeather")}</span>
             </div>
         </div>
     );
