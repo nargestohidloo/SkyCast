@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createElement } from "react";
@@ -39,6 +39,48 @@ export default function MapsPage() {
         return () => { active = false; };
     }, [city]);
 
+    useEffect(() => {
+        let active = true;
+        const requestId = request.current;
+
+        if (!navigator.geolocation) {
+            setMessage("Geolocation is not supported by this browser.");
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                if (!active || requestId !== request.current) return;
+
+                const location: City = {
+                    id: -1,
+                    name: "Your location",
+                    country: "Current location",
+                    latitude: position.coords.latitude,
+                    longitude: position.coords.longitude,
+                };
+
+                setSelected(location);
+                setQuery("Your location");
+                setSearchResults([]);
+                setMessage("");
+            },
+            () => {
+                if (!active || requestId !== request.current) return;
+                setMessage("Location unavailable. Showing your saved home city.");
+            },
+            {
+                enableHighAccuracy: false,
+                timeout: 10000,
+                maximumAge: 300000,
+            }
+        );
+
+        return () => {
+            active = false;
+        };
+    }, []);
+
     const selectCity = useCallback((location: City) => {
         request.current++;
         setMessage("");
@@ -63,7 +105,7 @@ export default function MapsPage() {
 
     return (
         <MainLayout searchQuery={query} setSearchQuery={setQuery} handleSearch={handleSearch}>
-            <div className="rounded-3xl bg-white p-3 font-sans text-[var(--ink)] shadow-sm sm:p-5 [&_button]:cursor-pointer">
+            <div className="rounded-3xl bg-gradient-to-br from-[#f7faff] via-[#edf4ff] to-[#e4efff] p-3 font-sans text-[var(--ink)] shadow-sm sm:p-5 dark:from-[#14243a] dark:via-[#172b45] dark:to-[#1c3554] [&_button]:cursor-pointer">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <h1 className="text-2xl font-semibold tracking-tight">Weather map</h1>
@@ -92,22 +134,35 @@ export default function MapsPage() {
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
                     <aside aria-live="polite" className="space-y-4">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 shadow-sm">
+                        <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-[#f7fbff] via-[#edf4ff] to-[#e3edfc] p-5 text-[#183454] shadow-[0_8px_30px_rgba(70,120,190,0.10)] dark:border-[#344b66] dark:from-[#17283d] dark:via-[#1b3049] dark:to-[#203b58] dark:text-[#e5eefb]">
                             <div className="flex items-center gap-2">
                                 <MapPin className="shrink-0" size={18} />
                                 <h2 className="flex-1 truncate text-lg font-semibold">{city.name}</h2>
-                                <button aria-label="Refresh weather" className="rounded-full bg-slate-100 p-2 text-slate-600 hover:bg-slate-200" onClick={() => selectCity({ ...city })}><RotateCw size={16} /></button>
+                                <button aria-label="Refresh weather" className="maps-refresh-button rounded-full p-2 transition-colors" onClick={() => selectCity({ ...city })}><RotateCw size={16} /></button>
                             </div>
                             <p className="mt-1 text-xs text-slate-500">{city.country && city.country + " آ· "}{city.latitude.toFixed(2)}, {city.longitude.toFixed(2)}</p>
                             {current ? (
                                 <div className="mt-7 flex items-end justify-between">
                                     <div>
-                                        <p className="text-sm text-slate-500">{metrics[metric].title}</p>
-                                        <p className="text-3xl font-semibold tracking-tight text-slate-900">{label}</p>
+                                        <p className="text-sm text-slate-500 dark:text-blue-200/75">{metrics[metric].title}</p>
+                                        <p className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">{label}</p>
                                     </div>
                                     {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 46 })}
                                 </div>
-                            ) : <p className="mt-5 text-sm">{result?.city === city ? "Weather unavailable. Refresh to retry." : "Loading weatherâ€¦"}</p>}
+                            ) : result?.city === city ? (
+    <p className="mt-5 text-sm">Weather unavailable. Refresh to retry.</p>
+) : (
+    <div role="status" aria-label="Loading weather" className="mt-7 animate-pulse">
+        <div className="flex items-end justify-between">
+            <div className="space-y-3">
+                <div className="h-4 w-24 rounded-md bg-blue-200/80 dark:bg-slate-600" />
+                <div className="h-10 w-32 rounded-lg bg-blue-200/80 dark:bg-slate-600" />
+            </div>
+            <div className="size-12 rounded-full bg-blue-200/80 dark:bg-slate-600" />
+        </div>
+        <div className="mt-6 h-3 w-36 rounded-md bg-blue-200/60 dark:bg-slate-700" />
+    </div>
+)}
                         </div>
                         {current && data && (
                             <div className="rounded-2xl border border-slate-200 p-4">

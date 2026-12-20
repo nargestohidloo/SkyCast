@@ -301,3 +301,16 @@ dialog { color: var(--ink); }
     animation-duration: 3s !important;
   }
 }
+/* Maps card dark mode details */
+:root[data-theme="dark"] .maps-temperature-label {
+    color: #a9bfdc !important;
+}
+
+:root[data-theme="dark"] .maps-refresh-button {
+    background-color: #293c56 !important;
+    color: #dceaff !important;
+}
+
+:root[data-theme="dark"] .maps-refresh-button:hover {
+    background-color: #385273 !important;
+}

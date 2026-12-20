@@ -92,7 +92,7 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
 
     useEffect(() => {
         if (!map) return;
-        map.setView([city.latitude, city.longitude], city.id === 0 ? map.getZoom() : zoom);
+        map.setView([city.latitude, city.longitude], city.id === -1 ? 14 : city.id === 0 ? map.getZoom() : zoom);
     }, [map, city, zoom]);
 
     useEffect(() => {
