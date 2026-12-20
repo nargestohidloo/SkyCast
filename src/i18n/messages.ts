@@ -16,6 +16,9 @@ const messages = {
         language: "Language",
         english: "English",
         persian: "فارسی",
+        betterDays: "Better days",
+        startWith: "start with",
+        betterWeather: "better weather",
     },
     fa: {
         home: "خانه",
@@ -32,6 +35,9 @@ const messages = {
         language: "زبان",
         english: "English",
         persian: "فارسی",
+        betterDays: "روزهای بهتر",
+        startWith: "با",
+        betterWeather: "آب‌وهوای بهتر شروع می‌شن",
     },
 } as const;
 
