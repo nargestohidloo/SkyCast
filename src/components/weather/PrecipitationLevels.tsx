@@ -3,6 +3,7 @@
 
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import type { DailyWeather } from "@/types/types";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { Droplets } from "lucide-react";
 
 type PrecipitationLevelsProps = {
@@ -10,6 +11,7 @@ type PrecipitationLevelsProps = {
 };
 
 export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps) {
+    const { text } = useLocale();
 
     const fmt = useWeatherFormat();
     const precipitation = daily?.precipitation_sum?.map(fmt.rain);
@@ -43,10 +45,10 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
 
                 <div className="min-w-0">
                     <h2 className="text-sm font-semibold text-slate-800 sm:text-base">
-                        Precipitation Levels
+                        {text("Precipitation Levels", "میزان بارش")}
                     </h2>
                     <p className="text-[10px] text-slate-400 sm:text-xs">
-                        Weekly precipitation forecast ({fmt.depth})
+                        {text("Weekly precipitation forecast", "پیش‌بینی بارش هفتگی")} ({fmt.depth})
                     </p>
                 </div>
             </div>
