@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import Image from "next/image";
@@ -29,7 +29,7 @@ export default function SideBar() {
             {/* Logo */}
             <div className="hidden items-center justify-center lg:flex">
                 <Image
-                    src="/images/sky.jpg"
+                    src="/images/sky.png"
                     alt="SkyCast weather logo"
                     className="rounded-full"
                     width={60}
@@ -79,7 +79,7 @@ export default function SideBar() {
             {/* Mountain Image */}
             <div className="pointer-events-none absolute bottom-20 left-0 hidden h-[200px] w-full overflow-hidden lg:[@media(min-height:730px)]:block">
                 <Image
-                    src="/images/mountain.jpg"
+                    src="/images/mountain-new.png"
                     alt="mountain"
                     fill
                     className="object-cover object-center"

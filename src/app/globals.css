@@ -61,7 +61,7 @@ dialog { color: var(--ink); }
   [data-theme=dark] .leaflet-control-attribution { background: #132137; color: #d7e5ff; }
   [data-theme=dark] .leaflet-control-attribution a { color: #92c3ff; }
   [data-theme=dark] :is(.text-green-600,.text-lime-600,.text-yellow-600,.text-orange-600,.text-red-600,.text-red-800,.text-purple-700):not([class*="bg-"]) { filter: brightness(1.65); }
-  [data-theme=dark] img[alt=mountain] { opacity: .48; }
+  [data-theme=dark] img[alt=mountain] { filter: brightness(.62) saturate(.8); opacity: .85; }
 }
 
 @media (prefers-reduced-motion: reduce) {
