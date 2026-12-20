@@ -1,7 +1,6 @@
 
 "use client";
 
-import Image from "next/image";
 import {
     House,
     Map,
@@ -28,13 +27,6 @@ export default function SideBar() {
 
             {/* Logo */}
             <div className="hidden items-center justify-center lg:flex">
-                <Image
-                    src="/images/sky.png"
-                    alt="SkyCast weather logo"
-                    className="rounded-full"
-                    width={60}
-                    height={60}
-                />
 
                 <div className="p-2">
                     <span className="text-[18px] font-bold text-blue-900">
@@ -75,23 +67,6 @@ export default function SideBar() {
                 })}
 
             </nav>
-
-            {/* Mountain Image */}
-            <div className="pointer-events-none absolute bottom-20 left-0 hidden h-[200px] w-full overflow-hidden lg:[@media(min-height:730px)]:block">
-                <Image
-                    src="/images/mountain-new.png"
-                    alt="mountain"
-                    fill
-                    className="object-cover object-center"
-                    style={{
-                        maskImage:
-                            "linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)",
-                        WebkitMaskImage:
-                            "linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)",
-                    }}
-                    sizes="250px"
-                />
-            </div>
 
             {/* Bottom Text */}
             <div className="absolute bottom-10 left-0 hidden flex-col text-blue-950 lg:[@media(min-height:550px)]:flex lg:pl-5 lg:text-[12px]">
