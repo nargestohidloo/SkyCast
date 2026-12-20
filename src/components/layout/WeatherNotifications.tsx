@@ -49,9 +49,9 @@ export default function WeatherNotifications() {
         <details ref={menu} className="relative z-[60]" onKeyDown={e => { if (e.key === "Escape") e.currentTarget.open = false; }}>
             <summary aria-label={t("weatherNotifications")} className="relative grid size-8 cursor-pointer list-none place-items-center rounded-full bg-blue-50 text-blue-700">
                 <Bell size={17} />
-                {alerts && alert && <span className="absolute right-0 top-0 size-2 rounded-full bg-amber-500" />}
+                {alerts && alert && <span className="absolute end-0 top-0 size-2 rounded-full bg-amber-500" />}
             </summary>
-            <div dir={fa ? "rtl" : "ltr"} className="absolute -right-10 top-12 w-64 space-y-3 rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-lg">
+            <div dir={fa ? "rtl" : "ltr"} className="absolute -end-10 top-12 w-64 space-y-3 rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-lg">
                 <strong>{home.name}</strong>
                 {data ? <>
                     {updates && <p>{format.number(format.temp(data.current.temperature_2m))}{format.degree} · {format.time(data.current.time)}<br />
