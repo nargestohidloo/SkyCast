@@ -100,7 +100,6 @@ export function useWeather() {
 
     // جست‌وجوی شهر و دریافت آب‌وهوای آن
     async function handleSearch() {
-
         if (!searchQuery.trim()) return;
         const cities = await searchCities(searchQuery);
         if (cities.length === 0) {

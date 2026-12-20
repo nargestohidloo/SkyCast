@@ -2,14 +2,7 @@
 "use client";
 
 import type { HeaderProps } from "@/types/types";
-import {
-    Search,
-    Sun,
-    Moon,
-    ChevronDown,
-    UserRound,
-    Bell,
-} from "lucide-react";
+import { Search, Sun, Moon, ChevronDown, UserRound, Bell, } from "lucide-react";
 
 export default function Header({
     searchQuery,
