@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 const key = "skycast.theme";
 
@@ -23,6 +24,7 @@ function subscribe(update: () => void) {
 }
 
 export default function ThemeSwitch() {
+    const { t } = useLocale();
     const theme = useSyncExternalStore(subscribe, () => document.documentElement.dataset.theme, () => "light");
 
     function choose(mode: string) {
@@ -35,9 +37,9 @@ export default function ThemeSwitch() {
     }
 
     return (
-        <div className="flex items-center rounded-full bg-blue-50 p-1" role="group" aria-label="Appearance">
+        <div className="flex items-center rounded-full bg-blue-50 p-1" role="group" aria-label={t("appearance")}>
             {["light", "dark"].map(mode => (
-                <button key={mode} aria-pressed={theme === mode} aria-label={mode === "light" ? "Light mode" : "Dark mode"}
+                <button key={mode} aria-pressed={theme === mode} aria-label={mode === "light" ? t("lightMode") : t("darkMode")}
                     onClick={() => choose(mode)}
                     className="grid size-8 place-items-center rounded-full text-slate-600 transition hover:bg-blue-100 aria-pressed:bg-blue-600 aria-pressed:text-white sm:size-9">
                     {mode === "light" ? <Sun size={17} /> : <Moon size={17} />}
