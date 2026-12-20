@@ -1,4 +1,4 @@
-﻿import { Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import ThemeSwitch from "@/components/layout/ThemeSwitch";
 import { defaults, metrics, type Metric } from "@/hooks/usePreferences";
@@ -32,11 +32,6 @@ export default function PreferencesPanel({ initialQuery }: { initialQuery: strin
         <>
             <Panel title={t("Preferences", "ترجیحات")} description={t("Changes are applied immediately on this browser.", "تغییرات بلافاصله در این مرورگر اعمال می‌شوند.")}>
                 <Row title={t("Theme", "ظاهر")}><ThemeSwitch /></Row>
-                <Row title={t("Language", "زبان")} text={t("Settings and regional formatting", "تنظیمات و قالب‌های منطقه‌ای")}>
-                    <select className={select} aria-label="Language" value={settings.language} onChange={e => change({ language: e.target.value === "fa" ? "fa" : "en" })}>
-                        <option value="en">English</option><option value="fa">فارسی</option>
-                    </select>
-                </Row>
                 <Row title={t("Units", "واحد اندازه‌گیری")}>
                     <select className={select} aria-label="Units" value={settings.units} onChange={e => change({ units: e.target.value === "metric" ? "metric" : "imperial" })}>
                         <option value="metric">°C · km/h · mm</option><option value="imperial">°F · mph · in</option>

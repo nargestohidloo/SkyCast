@@ -2,7 +2,7 @@
 
 import SkyCastLoader from "@/components/account/SkyCastLoader";
 
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { authClient } from "@/lib/auth-client";
 
 export type Account = typeof authClient.$Infer.Session.user;
@@ -20,10 +20,20 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
     const { data, isPending } = authClient.useSession();
     const user = data?.user ?? null;
 
+    const [minimumTimePassed, setMinimumTimePassed] = useState(false);
+
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            setMinimumTimePassed(true);
+        }, 5000);
+
+        return () => window.clearTimeout(timer);
+    }, []);
+
     // با تغییر حساب، stateهای صفحه قبلی را به حساب بعدی منتقل نکن.
     return (
         <AccountContext.Provider key={user?.id ?? "guest"} value={user}>
-            {isPending ? <SkyCastLoader /> : children}
+            {isPending || !minimumTimePassed ? <SkyCastLoader /> : children}
         </AccountContext.Provider>
     );
 }
