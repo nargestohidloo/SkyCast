@@ -94,8 +94,8 @@ export default function CurrentWeather({
 
 
     const MyData = [
-        { id: 1, name: t("wind"), title: `${typeof windSpeed === "number" ? fmt.wind(windSpeed) : "--"}`, des: `${windDirection}°`, icon: Wind },
-        { id: 2, name: t("humidity"), title: `${humidity} %`, icon: Droplets },
+        { id: 1, name: t("wind"), title: `${typeof windSpeed === "number" ? fmt.wind(windSpeed) : "--"}`, des: `${typeof windDirection === "number" ? fmt.number(windDirection, 0) : windDirection}°`, icon: Wind },
+        { id: 2, name: t("humidity"), title: `${typeof humidity === "number" ? fmt.number(humidity, 0) : humidity} %`, icon: Droplets },
         { id: 3, name: t("sunrise"), title: `${fmt.time(daily?.sunrise[selectedDay])}`, icon: Sunrise },
         { id: 4, name: t("sunset"), title: `${fmt.time(daily?.sunset[selectedDay])}`, icon: Sunset },
     ];
@@ -216,22 +216,22 @@ export default function CurrentWeather({
 
                 <div className="flex min-w-0 flex-col">
                     <h1 className="text-5xl leading-none tracking-tight text-slate-800 sm:text-6xl">
-                        {typeof temperature === "number" ? fmt.temp(temperature) : "--"}{fmt.degree}
+                        {typeof temperature === "number" ? fmt.number(fmt.temp(temperature)) : "--"}{fmt.degree}
                     </h1>
 
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:gap-3 sm:text-sm">
                         <span>
-                            {t("feelsLike")} {typeof feelsLike === "number" ? fmt.temp(feelsLike) : "--"}°
+                            {t("feelsLike")} {typeof feelsLike === "number" ? fmt.number(fmt.temp(feelsLike)) : "--"}°
                         </span>
 
                         <span className="text-slate-300">·</span>
 
                         <span>
-                            {t("high")}: {fmt.temp(daily.temperature_2m_max[selectedDay])}°
+                            {t("high")}: {fmt.number(fmt.temp(daily.temperature_2m_max[selectedDay]))}°
                         </span>
 
                         <span>
-                            {t("low")}: {fmt.temp(daily.temperature_2m_min[selectedDay])}°
+                            {t("low")}: {fmt.number(fmt.temp(daily.temperature_2m_min[selectedDay]))}°
                         </span>
                     </div>
                 </div>
