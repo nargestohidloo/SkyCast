@@ -55,7 +55,7 @@ export default function SearchCities({ onQuickAdd, favorites, onExplore }: Searc
                 {destinations.map(([name, country]) => {
                     const saved = favorites.some(({city}) => city.country === country && city.name.replace(/ City$/, "") === name);
                     return (
-                        <article key={name} className="group relative overflow-hidden rounded-2xl border border-[#dce8f7] bg-gradient-to-br from-white via-[#f9fbff] to-[#edf4ff] shadow-[0_5px_20px_rgba(47,91,145,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_12px_28px_rgba(47,91,145,0.13)]">
+                        <article key={name} className="group relative overflow-hidden rounded-2xl border border-[#cbdcf1] bg-[#f5f8fe] shadow-[0_8px_24px_rgba(41,76,122,0.10)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bbce5] hover:bg-white hover:shadow-[0_16px_34px_rgba(41,76,122,0.16)] dark:border-[#344b66] dark:bg-[#17283d] dark:hover:border-[#52739b] dark:hover:bg-[#1b3049]">
                             <button onClick={() => onExplore(name)} className="block w-full text-left focus-visible:outline-offset-[-3px]">
                                 <span className="block overflow-hidden">
                                     <span className="block transition-transform duration-500 motion-safe:group-hover:scale-105">
