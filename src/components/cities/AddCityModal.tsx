@@ -38,7 +38,7 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
             active = false;
             clearTimeout(timer);
         };
-    }, [query]);
+    }, [query, t]);
 
     async function saveCity() {
         if (!selected || saving) return;
