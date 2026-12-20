@@ -15,7 +15,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function MapsPage() {
     const fmt = useWeatherFormat();
-    const { t } = useLocale();
+    const { t, text } = useLocale();
     const settings = usePreferences();
     const [selected, setSelected] = useState<City>();
     const [layer, setLayer] = useState<Metric>();
@@ -29,9 +29,9 @@ export default function MapsPage() {
     const data = result?.city === city ? result.data : undefined;
     const current = data?.current;
     const label = !current ? (result?.city === city ? "—" : "…")
-        : metric === "temperature_2m" ? fmt.temp(current.temperature_2m) + fmt.degree
+        : metric === "temperature_2m" ? fmt.number(fmt.temp(current.temperature_2m)) + fmt.degree
         : metric === "wind_speed_10m" ? fmt.wind(current.wind_speed_10m)
-        : current.relative_humidity_2m + "%";
+        : fmt.number(current.relative_humidity_2m, 0) + "%";
 
     useEffect(() => {
         let active = true;
@@ -128,7 +128,7 @@ export default function MapsPage() {
                             >
                                 <span className="block font-medium text-slate-800">{location.name}</span>
                                 <span className="mt-1 block text-xs text-slate-500">
-                                    {location.country || t("unknownCountry")} · {location.latitude.toFixed(2)}, {location.longitude.toFixed(2)}
+                                    {location.country || t("unknownCountry")} · {fmt.number(location.latitude, 2)}, {fmt.number(location.longitude, 2)}
                                 </span>
                             </button>
                         ))}
@@ -144,11 +144,11 @@ export default function MapsPage() {
                                 <h2 className="flex-1 truncate text-lg font-semibold">{city.name}</h2>
                                 <button aria-label={t("refreshWeather")} className="maps-refresh-button rounded-full p-2 transition-colors" onClick={() => selectCity({ ...city })}><RotateCw size={16} /></button>
                             </div>
-                            <p className="mt-1 text-xs text-slate-500">{city.country && city.country + " · "}{city.latitude.toFixed(2)}, {city.longitude.toFixed(2)}</p>
+                            <p className="mt-1 text-xs text-slate-500">{city.country && city.country + " · "}{fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}</p>
                             {current ? (
                                 <div className="mt-7 flex items-end justify-between">
                                     <div>
-                                        <p className="text-sm text-slate-500 dark:text-[#c5d8f2]">{metrics[metric].title}</p>
+                                        <p className="text-sm text-slate-500 dark:text-[#c5d8f2]">{metric === "temperature_2m" ? t("temperature") : metric === "relative_humidity_2m" ? t("humidity") : t("wind")}</p>
                                         <p className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">{label}</p>
                                     </div>
                                     {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 46 })}
@@ -156,7 +156,7 @@ export default function MapsPage() {
                             ) : result?.city === city ? (
     <p className="mt-5 text-sm">{t("weatherUnavailable")}</p>
 ) : (
-    <div role="status" aria-label="Loading weather" className="mt-7 animate-pulse">
+    <div role="status" aria-label={t("fetchingWeather")} className="mt-7 animate-pulse">
         <div className="flex items-end justify-between">
             <div className="space-y-3">
                 <div className="h-4 w-24 rounded-md bg-blue-200/80 dark:bg-slate-600" />
@@ -172,11 +172,11 @@ export default function MapsPage() {
                             <div className="rounded-2xl border border-slate-200 p-4">
                                 <h3 className="font-semibold">{t("currentConditions")}</h3>
                                 <dl className="mt-3 grid grid-cols-2 gap-3 text-sm [&_dd]:text-right [&_dt]:text-slate-500">
-                                    <dt>{t("temperature")}</dt><dd>{fmt.temp(current.temperature_2m)}{fmt.degree}</dd>
-                                    <dt>{t("feelsLike")}</dt><dd>{fmt.temp(current.apparent_temperature)}{fmt.degree}</dd>
-                                    <dt>{t("humidity")}</dt><dd>{current.relative_humidity_2m}%</dd>
+                                    <dt>{t("temperature")}</dt><dd>{fmt.number(fmt.temp(current.temperature_2m))}{fmt.degree}</dd>
+                                    <dt>{t("feelsLike")}</dt><dd>{fmt.number(fmt.temp(current.apparent_temperature))}{fmt.degree}</dd>
+                                    <dt>{t("humidity")}</dt><dd>{fmt.number(current.relative_humidity_2m, 0)}%</dd>
                                     <dt>{t("wind")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
-                                    <dt>{t("high")} / {t("low")}</dt><dd>{fmt.temp(data.daily.temperature_2m_max[0])}° / {fmt.temp(data.daily.temperature_2m_min[0])}°</dd>
+                                    <dt>{t("high")} / {t("low")}</dt><dd>{fmt.number(fmt.temp(data.daily.temperature_2m_max[0]))}° / {fmt.number(fmt.temp(data.daily.temperature_2m_min[0]))}°</dd>
                                 </dl>
                                 <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">{t("localTime")} · {current.time.slice(0, 10) + " " + fmt.time(current.time)}</p>
                             </div>
