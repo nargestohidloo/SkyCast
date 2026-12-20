@@ -7,6 +7,7 @@ import { getAirQuality, getWeather, searchCities } from "@/services/weather";
 import type { AirQuality, HourlyAQI, MyCity, WeatherApiData } from "../types/types";
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Moon, Sun, } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 // انتخاب آیکون متناسب با وضعیت آب‌وهوا
 export function getWeatherIcon(code: number, isDay?: number): LucideIcon {
@@ -61,6 +62,7 @@ export function getWeatherIcon(code: number, isDay?: number): LucideIcon {
 }
 
 export function useWeather(includeAir = true) {
+    const { t } = useLocale();
     const userId = useAccount()?.id;
     const [city, setCity] = useState<MyCity>();
     const [data, setData] = useState<WeatherApiData>();
@@ -87,7 +89,7 @@ export function useWeather(includeAir = true) {
             const location = typeof target === "string" ? (await searchCities(target))[0] : target;
             if (request.current !== id) return;
             if (!location) {
-                setError("City not found. Try a different name.");
+                setError(t("cityNotFoundError"));
                 setAirLoading(false);
                 return;
             }
@@ -106,13 +108,13 @@ export function useWeather(includeAir = true) {
             }
         } catch {
             if (request.current === id) {
-                setError("Weather unavailable. Check your connection and try again.");
+                setError(t("weatherRequestFailed"));
                 setAirLoading(false);
             }
         } finally {
             if (request.current === id) setLoading(false);
         }
-    }, [includeAir]);
+    }, [includeAir, t]);
 
     useEffect(() => {
         const timer = setTimeout(() => load(readPreferences(userId).home), 0);
