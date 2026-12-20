@@ -80,11 +80,15 @@ export function useWeather(includeAir = true) {
         const id = ++request.current;
         setLoading(true);
         setError("");
+        setAir(undefined);
+        setAirLoading(includeAir);
+        const airId = ++airRequest.current;
         try {
             const location = typeof target === "string" ? (await searchCities(target))[0] : target;
             if (request.current !== id) return;
             if (!location) {
                 setError("City not found. Try a different name.");
+                setAirLoading(false);
                 return;
             }
             const weather = await getWeather(location.latitude, location.longitude);
@@ -92,17 +96,19 @@ export function useWeather(includeAir = true) {
             setCity(location);
             setData(weather);
             setIsCityModalOpen(false);
-            setAir(undefined);
             if (includeAir) {
-                const airId = ++airRequest.current;
-                setAirLoading(true);
                 getAirQuality(location.latitude, location.longitude)
                     .then(result => { if (airRequest.current === airId) setAir(result); })
                     .catch(() => { if (airRequest.current === airId) setAir(undefined); })
                     .finally(() => { if (airRequest.current === airId) setAirLoading(false); });
+            } else {
+                setAirLoading(false);
             }
         } catch {
-            if (request.current === id) setError("Weather unavailable. Check your connection and try again.");
+            if (request.current === id) {
+                setError("Weather unavailable. Check your connection and try again.");
+                setAirLoading(false);
+            }
         } finally {
             if (request.current === id) setLoading(false);
         }
