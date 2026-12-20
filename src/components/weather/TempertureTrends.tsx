@@ -135,7 +135,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                             tick={{ fontSize: 10, fill: "var(--plot-label)" }}
                             axisLine={false}
                             tickLine={false}
-                            tickFormatter={(value) => `${value}°`}
+                            tickFormatter={(value) => `${fmt.number(Number(value), 0)}°`}
                             width={35}
                         />
 
@@ -148,7 +148,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                             }}
                             labelStyle={{ color: "#fff" }}
                             itemStyle={{ color: "#fff" }}
-                            formatter={(value) => [`${value}${fmt.degree}`, text("Temperature", "دما")]}
+                            formatter={(value) => [`${typeof value === "number" ? fmt.number(value) : value}${fmt.degree}`, text("Temperature", "دما")]}
                         />
 
                         <Area
