@@ -176,7 +176,7 @@ export default function MapsPage() {
                                     <dt>{t("feelsLike")}</dt><dd>{fmt.temp(current.apparent_temperature)}{fmt.degree}</dd>
                                     <dt>{t("humidity")}</dt><dd>{current.relative_humidity_2m}%</dd>
                                     <dt>{t("wind")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
-                                    <dt>{t("high")} / {t("low")}</dt><dd>{fmt.temp(data.daily.temperature_2m_max[0])}° / {fmt.temp(data.daily.temperature_2m_min[0])}آ°</dd>
+                                    <dt>{t("high")} / {t("low")}</dt><dd>{fmt.temp(data.daily.temperature_2m_max[0])}° / {fmt.temp(data.daily.temperature_2m_min[0])}°</dd>
                                 </dl>
                                 <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">{t("localTime")} · {current.time.slice(0, 10) + " " + fmt.time(current.time)}</p>
                             </div>
