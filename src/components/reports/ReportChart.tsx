@@ -39,7 +39,7 @@ export default function ReportChart({ daily }: { daily: DailyWeather }) {
                         <YAxis width={48} unit={rain ? fmt.depth : "°"} domain={[rain ? 0 : "auto", "auto"]}
                             tickFormatter={value => fmt.number(Number(value), 1)}
                             tick={{ fill: "var(--plot-label)", fontSize: 11 }} axisLine={false} tickLine={false} />
-                        <Tooltip contentStyle={{ background: "var(--canvas)", border: "none", borderRadius: 12 }} formatter={value => [typeof value === "number" ? fmt.number(value, 2) : value, ""]} />
+                        <Tooltip contentStyle={{ background: "var(--canvas)", border: "none", borderRadius: 12 }} formatter={(value, name) => [typeof value === "number" ? fmt.number(value, 2) : value, name]} />
                         <Legend />
                         {rain ? <Bar dataKey="rain" name={t("precipitation")} unit={" " + fmt.depth} fill="#4297ef" radius={[8, 8, 0, 0]} maxBarSize={44} /> : (
                             <>
