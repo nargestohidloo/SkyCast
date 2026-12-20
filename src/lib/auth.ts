@@ -3,24 +3,13 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { betterAuth } from "better-auth";
-import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { twoFactor, username } from "better-auth/plugins";
 import { getMigrations } from "better-auth/db/migration";
 
 const validateAccount = createAuthMiddleware(async ctx => {
     if (ctx.path === "/delete-user" && !ctx.body?.password) {
         throw new APIError("BAD_REQUEST", { message: "Password required." });
-    }
-    if (ctx.path === "/change-email") {
-        const session = await getSessionFromCtx(ctx);
-        const proof = ctx.headers?.get("authorization");
-        if (!session || !proof?.startsWith("Confirm ")) throw new APIError("UNAUTHORIZED");
-        const accounts = await ctx.context.internalAdapter.findAccounts(session.user.id);
-        const hash = accounts.find(account => account.providerId === "credential")?.password;
-        const password = decodeURIComponent(proof.slice(8));
-        if (!hash || password.length > 128 || !await ctx.context.password.verify({ hash, password })) {
-            throw new APIError("UNAUTHORIZED", { message: "Check your current password." });
-        }
     }
     if (ctx.path !== "/update-user" && ctx.path !== "/sign-up/email") return;
     const { phone, name, image } = ctx.body;
@@ -68,7 +57,6 @@ async function initialize() {
         emailAndPassword: { enabled: true, minPasswordLength: 12, maxPasswordLength: 128 },
         rateLimit: {
             enabled: true, storage: "database",
-            customRules: { "/change-email": { window: 60, max: 5 } },
         },
     });
 
