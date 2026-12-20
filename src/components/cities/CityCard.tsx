@@ -22,22 +22,22 @@ export default function CityCard({ item, favorite, onSelectCity, onToggle, onRem
             <button onClick={() => onSelectCity(city)} className="block w-full rounded-2xl p-5 text-start">
                 <span className="block truncate pe-20 text-lg font-semibold">{city.name}</span>
                 <span className="block truncate pe-20 text-sm text-slate-500">{city.country}</span>
-                <span className="block text-xs text-slate-500">{current.time.slice(0, 10) + " " + fmt.time(current.time)} {t("local")}</span>
+                <span className="block text-xs text-slate-500">{new Date(current.time).toLocaleDateString(fmt.locale, { year: "numeric", month: "short", day: "numeric" }) + " " + fmt.time(current.time)} {t("local")}</span>
                 <span className="my-4 flex items-center justify-between gap-2">
                     <span>
-                        <span className="block text-4xl font-medium tracking-tight">{Math.round(fmt.temp(current.temperature_2m))}{fmt.degree}</span>
-                        <span className="text-xs text-slate-600">{t("feelsLike")} {Math.round(fmt.temp(current.apparent_temperature))}°</span>
+                        <span className="block text-4xl font-medium tracking-tight">{fmt.number(Math.round(fmt.temp(current.temperature_2m)), 0)}{fmt.degree}</span>
+                        <span className="text-xs text-slate-600">{t("feelsLike")} {fmt.number(Math.round(fmt.temp(current.apparent_temperature)), 0)}°</span>
                     </span>
                     <span className="flex flex-col items-center gap-1 text-xs text-slate-600">
                         {createElement(getWeatherIcon(current.weather_code, current.is_day), {
                             size: 44, strokeWidth: 1.6,
                             className: current.is_day ? "text-sky-600" : "text-indigo-500",
                         })}
-                        {t("high")} {Math.round(fmt.temp(daily.temperature_2m_max[0]))}° · {t("low")} {Math.round(fmt.temp(daily.temperature_2m_min[0]))}°
+                        {t("high")} {fmt.number(Math.round(fmt.temp(daily.temperature_2m_max[0])), 0)}° · {t("low")} {fmt.number(Math.round(fmt.temp(daily.temperature_2m_min[0])), 0)}°
                     </span>
                 </span>
                 <span className="flex flex-wrap justify-between gap-2 border-t border-slate-100 pt-3 text-sm text-slate-600">
-                    <span className="flex items-center gap-1"><Droplets size={16} /> {current.relative_humidity_2m}%</span>
+                    <span className="flex items-center gap-1"><Droplets size={16} /> {fmt.number(current.relative_humidity_2m, 0)}%</span>
                     <span className="flex items-center gap-1"><Wind size={16} /> {fmt.wind(current.wind_speed_10m)}</span>
                 </span>
             </button>
