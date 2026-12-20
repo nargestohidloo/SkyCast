@@ -25,6 +25,24 @@ const validateAccount = createAuthMiddleware(async ctx => {
 });
 
 async function initialize() {
+    const secret = process.env.BETTER_AUTH_SECRET;
+    const baseURL = process.env.BETTER_AUTH_URL;
+
+    if (!secret || secret.length < 32) {
+        throw new Error("BETTER_AUTH_SECRET must be configured with at least 32 characters.");
+    }
+
+    if (process.env.NODE_ENV === "production") {
+        if (!baseURL) throw new Error("BETTER_AUTH_URL must be configured in production.");
+        if (new URL(baseURL).protocol !== "https:") {
+            throw new Error("BETTER_AUTH_URL must use HTTPS in production.");
+        }
+    }
+
+    if (process.env.VERCEL === "1") {
+        throw new Error("SkyCast account storage currently requires a persistent Node.js server and is not compatible with Vercel's ephemeral filesystem. Migrate accounts to a managed database before enabling authentication on Vercel.");
+    }
+
     const directory = process.env.SKYCAST_DATA_DIR || join(process.cwd(), ".skycast");
     mkdirSync(directory, { recursive: true });
     const database = new DatabaseSync(join(directory, "accounts.sqlite"));
@@ -33,8 +51,8 @@ async function initialize() {
     const auth = betterAuth({
         appName: "SkyCast",
         database,
-        baseURL: process.env.BETTER_AUTH_URL,
-        secret: process.env.BETTER_AUTH_SECRET,
+        baseURL,
+        secret,
         plugins: [username(), twoFactor({ issuer: "SkyCast" })],
         user: {
             additionalFields: { phone: { type: "string", required: false } },
