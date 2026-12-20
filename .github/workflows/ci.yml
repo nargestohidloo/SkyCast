@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main, improve/production-readiness]
   push:
-    branches: [main, improve/production-readiness]
+    branches: [main, improve/production-readiness, feature/bilingual-support]
 
 permissions:
   contents: read
