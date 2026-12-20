@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import AccountProvider from "@/components/account/AccountProvider";
 import "./globals.css";
 
@@ -15,7 +16,7 @@ const themeScript = `
   } catch {}
 `;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
