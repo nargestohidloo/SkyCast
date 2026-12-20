@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { useAccount } from "@/components/account/AccountProvider";
+import { readPreferences, savePreferences } from "@/hooks/usePreferences";
 import type { Locale } from "./routing";
 import { getMessages, type MessageKey } from "./messages";
 
@@ -15,25 +17,31 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 export default function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
     const dir = locale === "fa" ? "rtl" : "ltr";
     const messages = getMessages(locale);
+    const user = useAccount();
 
     useEffect(() => {
         document.documentElement.lang = locale;
         document.documentElement.dir = dir;
-    }, [locale, dir]);
+
+        try {
+            const preferences = readPreferences(user?.id);
+            if (preferences.language !== locale) {
+                savePreferences({ ...preferences, language: locale }, user?.id);
+            }
+        } catch {
+            // The URL remains the source of truth if browser storage is unavailable.
+        }
+    }, [locale, dir, user?.id]);
 
     return (
         <LocaleContext.Provider value={{ locale, dir, t: key => messages[key] }}>
-            <div lang={locale} dir={dir} className="contents">
-                {children}
-            </div>
+            <div lang={locale} dir={dir} className="contents">{children}</div>
         </LocaleContext.Provider>
     );
 }
 
 export function useLocale() {
     const context = useContext(LocaleContext);
-    if (!context) {
-        throw new Error("useLocale must be used inside LocaleProvider.");
-    }
+    if (!context) throw new Error("useLocale must be used inside LocaleProvider.");
     return context;
 }
