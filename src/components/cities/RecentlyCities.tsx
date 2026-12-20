@@ -13,7 +13,7 @@ export default function RecentlyCities({ cities, onSelectCity }: RecentlyCitiesP
     return (
         <section className="flex flex-wrap items-center gap-2">
             <h2 className="me-2 flex items-center gap-2 text-sm font-medium text-slate-600">
-                <Clock size={16} /> Recently viewed
+                <Clock size={16} /> {t("recentlyViewed")}
             </h2>
             {cities.map(city => (
                 <button key={city.id} onClick={() => onSelectCity(city)}
