@@ -67,19 +67,27 @@ export default function CurrentWeather({
 
     const windSpeed = isToday
         ? weather?.wind_speed_10m ?? "--"
-        : hourly?.wind_speed_10m[selectedIndex] ?? "--";
+        : selectedIndex >= 0
+            ? hourly?.wind_speed_10m[selectedIndex] ?? "--"
+            : "--";
 
     const windDirection = isToday
         ? weather?.wind_direction_10m ?? "--"
-        : hourly?.wind_direction_10m[selectedIndex] ?? "--";
+        : selectedIndex >= 0
+            ? hourly?.wind_direction_10m[selectedIndex] ?? "--"
+            : "--";
 
     const humidity = isToday
         ? weather?.relative_humidity_2m ?? "--"
-        : hourly?.relative_humidity_2m[selectedIndex] ?? "--";
+        : selectedIndex >= 0
+            ? hourly?.relative_humidity_2m[selectedIndex] ?? "--"
+            : "--";
 
     const temperature = isToday
         ? weather?.temperature_2m ?? "--"
-        : hourly?.temperature_2m[selectedIndex] ?? "--";
+        : selectedIndex >= 0
+            ? hourly?.temperature_2m[selectedIndex] ?? "--"
+            : "--";
 
 
 
