@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MapPin, X } from "lucide-react";
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { getWeatherIcon } from "@/hooks/useWeather";
 import { getWeather, searchCities } from "@/services/weather";
 import type { City, CityWeatherData } from "@/types/types";
@@ -13,6 +14,7 @@ interface CitySearchModalProps {
 }
 
 export default function CitySearchModal({ query, onClose, onViewed }: CitySearchModalProps) {
+    const fmt = useWeatherFormat();
     const dialog = useRef<HTMLDialogElement>(null);
     const [result, setResult] = useState<(CityWeatherData & {
         WeatherIcon: ReturnType<typeof getWeatherIcon>;
@@ -86,14 +88,14 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
                             <div className="flex items-center justify-between gap-3 rounded-2xl bg-linear-to-br from-blue-700 to-sky-500 p-5 text-white">
                                 <div>
                                     <p className="text-sm text-blue-50">{result.city.country}</p>
-                                    <p className="text-4xl font-semibold">{current.temperature_2m}°C</p>
-                                    <p className="text-sm">Feels like {current.apparent_temperature}°C</p>
+                                    <p className="text-4xl font-semibold">{fmt.temp(current.temperature_2m)}{fmt.degree}</p>
+                                    <p className="text-sm">Feels like {fmt.temp(current.apparent_temperature)}{fmt.degree}</p>
                                 </div>
                                 <result.WeatherIcon size={56} strokeWidth={1.5} />
                             </div>
                             <dl className="mt-4 grid grid-cols-2 gap-3 wrap-anywhere text-sm [&_dt]:text-slate-500 [&_dd]:text-right">
                                 <dt>Humidity</dt><dd>{current.relative_humidity_2m}%</dd>
-                                <dt>Wind speed</dt><dd>{current.wind_speed_10m} km/h</dd>
+                                <dt>Wind speed</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
                                 <dt>Time zone</dt><dd>{result.timezone}</dd>
                                 <dt>Coordinates</dt>
                                 <dd>{result.city.latitude.toFixed(2)}, {result.city.longitude.toFixed(2)}</dd>

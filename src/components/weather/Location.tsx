@@ -1,6 +1,7 @@
 ﻿
 "use client";
 
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { getWeatherIcon } from "@/hooks/useWeather";
 import { getWeather } from "@/services/weather";
 import type { LocationProps, WeatherData } from "@/types/types";
@@ -17,6 +18,7 @@ const cities = [
 ];
 
 export default function Location({ onSelectCity }: LocationProps) {
+    const fmt = useWeatherFormat();
     const [weather, setWeather] = useState<(WeatherData | null)[]>([]);
     useEffect(() => {
         let active = true;
@@ -74,11 +76,11 @@ export default function Location({ onSelectCity }: LocationProps) {
                                 </span>
 
                                 <span className="text-xs font-semibold text-slate-800">
-                                    {val.maxTemp ?? "--"}°
+                                    {val.maxTemp == null ? "--" : fmt.temp(val.maxTemp)}°
                                 </span>
 
                                 <span className="text-xs text-slate-400">
-                                    {val.minTemp ?? "--"}°
+                                    {val.minTemp == null ? "--" : fmt.temp(val.minTemp)}°
                                 </span>
 
                                 <button

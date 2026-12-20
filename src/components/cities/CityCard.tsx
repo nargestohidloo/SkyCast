@@ -1,4 +1,5 @@
-﻿import { createElement } from "react";
+﻿import { useWeatherFormat } from "@/hooks/useWeatherFormat";
+import { createElement } from "react";
 import { Heart, Trash2, Droplets, Wind } from "lucide-react";
 import { getWeatherIcon } from "@/hooks/useWeather";
 import type { City, CityWeatherData } from "@/types/types";
@@ -12,29 +13,30 @@ interface CityCardProps {
 }
 
 export default function CityCard({ item, favorite, onSelectCity, onToggle, onRemove }: CityCardProps) {
+    const fmt = useWeatherFormat();
     const { city, current, daily } = item;
     return (
         <article className="relative rounded-2xl bg-white shadow-sm ring-1 ring-blue-950/5 transition hover:shadow-md">
             <button onClick={() => onSelectCity(city)} className="block w-full rounded-2xl p-5 text-left">
                 <span className="block truncate pr-20 text-lg font-semibold">{city.name}</span>
                 <span className="block truncate pr-20 text-sm text-slate-500">{city.country}</span>
-                <span className="block text-xs text-slate-500">{current.time.replace("T", " ")} local</span>
+                <span className="block text-xs text-slate-500">{current.time.slice(0, 10) + " " + fmt.time(current.time)} local</span>
                 <span className="my-4 flex items-center justify-between gap-2">
                     <span>
-                        <span className="block text-4xl font-medium tracking-tight">{Math.round(current.temperature_2m)}°C</span>
-                        <span className="text-xs text-slate-600">Feels like {Math.round(current.apparent_temperature)}°</span>
+                        <span className="block text-4xl font-medium tracking-tight">{Math.round(fmt.temp(current.temperature_2m))}{fmt.degree}</span>
+                        <span className="text-xs text-slate-600">Feels like {Math.round(fmt.temp(current.apparent_temperature))}°</span>
                     </span>
                     <span className="flex flex-col items-center gap-1 text-xs text-slate-600">
                         {createElement(getWeatherIcon(current.weather_code, current.is_day), {
                             size: 44, strokeWidth: 1.6,
                             className: current.is_day ? "text-sky-600" : "text-indigo-500",
                         })}
-                        H {Math.round(daily.temperature_2m_max[0])}° · L {Math.round(daily.temperature_2m_min[0])}°
+                        H {Math.round(fmt.temp(daily.temperature_2m_max[0]))}° · L {Math.round(fmt.temp(daily.temperature_2m_min[0]))}°
                     </span>
                 </span>
                 <span className="flex flex-wrap justify-between gap-2 border-t border-slate-100 pt-3 text-sm text-slate-600">
                     <span className="flex items-center gap-1"><Droplets size={16} /> {current.relative_humidity_2m}%</span>
-                    <span className="flex items-center gap-1"><Wind size={16} /> {current.wind_speed_10m} km/h</span>
+                    <span className="flex items-center gap-1"><Wind size={16} /> {fmt.wind(current.wind_speed_10m)}</span>
                 </span>
             </button>
             <button aria-label={`Remove ${city.name}`} onClick={() => onRemove(city)}

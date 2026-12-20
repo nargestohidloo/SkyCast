@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createElement } from "react";
 import { MapPin, RotateCw } from "lucide-react";
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import MainLayout from "@/components/layout/MainLayout";
 import { metrics, usePreferences, type Metric } from "@/hooks/usePreferences";
 import { getWeatherIcon } from "@/hooks/useWeather";
@@ -12,6 +13,7 @@ import WeatherMap from "./WeatherMap";
 import MapToolbar from "./MapToolbar";
 
 export default function MapsPage() {
+    const fmt = useWeatherFormat();
     const settings = usePreferences();
     const [selected, setSelected] = useState<City>();
     const [layer, setLayer] = useState<Metric>();
@@ -23,7 +25,10 @@ export default function MapsPage() {
     const metric = layer ?? settings.metric;
     const data = result?.city === city ? result.data : undefined;
     const current = data?.current;
-    const label = current ? current[metric] + metrics[metric].unit : result?.city === city ? "—" : "…";
+    const label = !current ? (result?.city === city ? "—" : "…")
+        : metric === "temperature_2m" ? fmt.temp(current.temperature_2m) + fmt.degree
+        : metric === "wind_speed_10m" ? fmt.wind(current.wind_speed_10m)
+        : current.relative_humidity_2m + "%";
 
     useEffect(() => {
         let active = true;
@@ -89,13 +94,13 @@ export default function MapsPage() {
                             <div className="rounded-2xl border border-slate-200 p-4">
                                 <h3 className="font-semibold">Current conditions</h3>
                                 <dl className="mt-3 grid grid-cols-2 gap-3 text-sm [&_dd]:text-right [&_dt]:text-slate-500">
-                                    <dt>Temperature</dt><dd>{current.temperature_2m}°C</dd>
-                                    <dt>Feels like</dt><dd>{current.apparent_temperature}°C</dd>
+                                    <dt>Temperature</dt><dd>{fmt.temp(current.temperature_2m)}{fmt.degree}</dd>
+                                    <dt>Feels like</dt><dd>{fmt.temp(current.apparent_temperature)}{fmt.degree}</dd>
                                     <dt>Humidity</dt><dd>{current.relative_humidity_2m}%</dd>
-                                    <dt>Wind</dt><dd>{current.wind_speed_10m} km/h</dd>
-                                    <dt>High / low</dt><dd>{data.daily.temperature_2m_max[0]}° / {data.daily.temperature_2m_min[0]}°</dd>
+                                    <dt>Wind</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
+                                    <dt>High / low</dt><dd>{fmt.temp(data.daily.temperature_2m_max[0])}° / {fmt.temp(data.daily.temperature_2m_min[0])}°</dd>
                                 </dl>
-                                <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">Local time · {current.time.replace("T", " ")}</p>
+                                <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">Local time · {current.time.slice(0, 10) + " " + fmt.time(current.time)}</p>
                             </div>
                         )}
                     </aside>

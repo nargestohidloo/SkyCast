@@ -1,21 +1,23 @@
 ﻿"use client";
 
 import { CloudRain, Download, Sun, ThermometerSnowflake, ThermometerSun } from "lucide-react";
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import MainLayout from "@/components/layout/MainLayout";
 import { useWeather } from "@/hooks/useWeather";
 import ReportChart, { dayLabel } from "./ReportChart";
 import StatCard from "./StatCard";
 
 export default function ReportsPage() {
+    const fmt = useWeatherFormat();
     const { daily, cityName, searchQuery, setSearchQuery, handleSearch, loading, error, retry } = useWeather(false);
 
     function download() {
         if (!daily) return;
         const rows = daily.time.map((date, i) => [
-            date, daily.temperature_2m_max[i], daily.temperature_2m_min[i],
-            daily.precipitation_sum?.[i], daily.uv_index_max[i], daily.sunrise[i], daily.sunset[i],
+            date, highs[i], lows[i],
+            rain[i], daily.uv_index_max[i], daily.sunrise[i], daily.sunset[i],
         ].join(","));
-        const csv = ["Date,High (C),Low (C),Precipitation (mm),Max UV,Sunrise,Sunset", ...rows].join("\r\n");
+        const csv = [`Date,High (${fmt.degree}),Low (${fmt.degree}),Precipitation (${fmt.depth}),Max UV,Sunrise,Sunset`, ...rows].join("\r\n");
         const link = document.createElement("a");
         link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
         link.download = `SkyCast-${cityName}-${daily.time[0]}.csv`;
@@ -23,9 +25,9 @@ export default function ReportsPage() {
         setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     }
 
-    const highs = daily?.temperature_2m_max ?? [];
-    const lows = daily?.temperature_2m_min ?? [];
-    const rain = daily?.precipitation_sum ?? [];
+    const highs = daily?.temperature_2m_max.map(fmt.temp) ?? [];
+    const lows = daily?.temperature_2m_min.map(fmt.temp) ?? [];
+    const rain = daily?.precipitation_sum?.map(fmt.rain) ?? [];
     const uv = daily?.uv_index_max ?? [];
     const high = Math.max(...highs);
     const low = Math.min(...lows);
@@ -48,9 +50,9 @@ export default function ReportsPage() {
                 {daily && (
                     <>
                         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-                            <StatCard title="Warmest" icon={ThermometerSun} value={high + "°C"} detail={dayLabel(daily.time[highs.indexOf(high)])} />
-                            <StatCard title="Coldest" icon={ThermometerSnowflake} value={low + "°C"} detail={dayLabel(daily.time[lows.indexOf(low)])} />
-                            <StatCard title="Precipitation" icon={CloudRain} value={rain.reduce((sum, n) => sum + n, 0).toFixed(1) + " mm"} detail="Seven-day total" />
+                            <StatCard title="Warmest" icon={ThermometerSun} value={high + fmt.degree} detail={dayLabel(daily.time[highs.indexOf(high)])} />
+                            <StatCard title="Coldest" icon={ThermometerSnowflake} value={low + fmt.degree} detail={dayLabel(daily.time[lows.indexOf(low)])} />
+                            <StatCard title="Precipitation" icon={CloudRain} value={rain.reduce((sum, n) => sum + n, 0).toFixed(2) + " " + fmt.depth} detail="Seven-day total" />
                             <StatCard title="Peak UV" icon={Sun} value={String(peak)} detail={dayLabel(daily.time[uv.indexOf(peak)])} />
                         </div>
                         <ReportChart daily={daily} />
@@ -64,8 +66,8 @@ export default function ReportsPage() {
                                     {daily.time.map((day, i) => (
                                         <tr key={day}>
                                             <th scope="row" className="text-left font-medium">{dayLabel(day)}</th>
-                                            <td>{highs[i]}°C</td><td>{lows[i]}°C</td><td>{rain[i]} mm</td><td>{uv[i]}</td>
-                                            <td>{daily.sunrise[i]?.split("T")[1] ?? "—"}</td><td>{daily.sunset[i]?.split("T")[1] ?? "—"}</td>
+                                            <td>{highs[i]}{fmt.degree}</td><td>{lows[i]}{fmt.degree}</td><td>{rain[i]} {fmt.depth}</td><td>{uv[i]}</td>
+                                            <td>{fmt.time(daily.sunrise[i])}</td><td>{fmt.time(daily.sunset[i])}</td>
                                         </tr>
                                     ))}
                                 </tbody>

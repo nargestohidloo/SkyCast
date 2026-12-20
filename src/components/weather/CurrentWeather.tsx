@@ -1,6 +1,7 @@
 ﻿
 "use client";
 import { MapPin, Wind, Droplets, Sunrise, Sunset, Search } from "lucide-react";
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import type { CurrentWeatherProps } from "@/types/types";
 
 export default function CurrentWeather({
@@ -35,6 +36,7 @@ export default function CurrentWeather({
     //         apparentTemperatures.reduce((sum, temp) => sum + temp, 0) /
     //         apparentTemperatures.length
     //     );
+    const fmt = useWeatherFormat();
     const isToday = selectedDay === 0;                                                                       
     const selectedDate = daily?.time[selectedDay];
 
@@ -82,14 +84,14 @@ export default function CurrentWeather({
 
 
     const MyData = [
-        { id: 1, name: "Wind", title: `${windSpeed} km/h`, des: `${windDirection}°`, icon: Wind },
+        { id: 1, name: "Wind", title: `${typeof windSpeed === "number" ? fmt.wind(windSpeed) : "--"}`, des: `${windDirection}°`, icon: Wind },
         { id: 2, name: "Humidity", title: `${humidity} %`, icon: Droplets },
-        { id: 3, name: "Sunrise", title: `${daily?.sunrise[selectedDay]?.split("T")[1]}`, icon: Sunrise },
-        { id: 4, name: "Sunset", title: `${daily?.sunset[selectedDay]?.split("T")[1]}`, icon: Sunset },
+        { id: 3, name: "Sunrise", title: `${fmt.time(daily?.sunrise[selectedDay])}`, icon: Sunrise },
+        { id: 4, name: "Sunset", title: `${fmt.time(daily?.sunset[selectedDay])}`, icon: Sunset },
     ];
 
     const time = daily?.time[selectedDay] ?
-        new Date(daily.time[selectedDay] + "T12:00").toLocaleDateString("en-US", {
+        new Date(daily.time[selectedDay] + "T12:00").toLocaleDateString(fmt.locale, {
             weekday: "short",
             day: "numeric",
             month: "short",
@@ -128,7 +130,7 @@ export default function CurrentWeather({
                         </h2>
 
                         <p className="mt-1 text-xs text-slate-400">
-                            {time}{!isToday && " · " + hourString + ":00 local"}
+                            {time}{!isToday && " · " + fmt.time(selectedTime) + " local"}
                         </p>
                     </div>
                 </div>
@@ -180,22 +182,22 @@ export default function CurrentWeather({
 
                 <div className="flex min-w-0 flex-col">
                     <h1 className="text-5xl leading-none tracking-tight text-slate-800 sm:text-6xl">
-                        {temperature}°C
+                        {typeof temperature === "number" ? fmt.temp(temperature) : "--"}{fmt.degree}
                     </h1>
 
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:gap-3 sm:text-sm">
                         <span>
-                            Feels like {feelsLike}°
+                            Feels like {typeof feelsLike === "number" ? fmt.temp(feelsLike) : "--"}°
                         </span>
 
                         <span className="text-slate-300">·</span>
 
                         <span>
-                            H: {daily.temperature_2m_max[selectedDay]}°
+                            H: {fmt.temp(daily.temperature_2m_max[selectedDay])}°
                         </span>
 
                         <span>
-                            L: {daily.temperature_2m_min[selectedDay]}°
+                            L: {fmt.temp(daily.temperature_2m_min[selectedDay])}°
                         </span>
                     </div>
                 </div>

@@ -1,6 +1,7 @@
 ﻿
 "use client";
 
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import type { DailyWeather } from "@/types/types";
 import { Droplets } from "lucide-react";
 
@@ -10,7 +11,8 @@ type PrecipitationLevelsProps = {
 
 export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps) {
 
-    const precipitation = daily?.precipitation_sum;
+    const fmt = useWeatherFormat();
+    const precipitation = daily?.precipitation_sum?.map(fmt.rain);
     const maxPrecipitation = Math.max(...(precipitation ?? [0]), 1);
 
     // const Mydata = [
@@ -24,10 +26,10 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
     // ];
     const Mydata = daily?.time.map((val, index) => ({
         id: index + 1,
-        day: new Date(val + "T12:00").toLocaleDateString("en-US", {
+        day: new Date(val + "T12:00").toLocaleDateString(fmt.locale, {
             weekday: "short",
         }),
-        precipitation: daily.precipitation_sum?.[index] ?? 0
+        precipitation: precipitation?.[index] ?? 0
     })) ?? [];
 
     return (
@@ -44,7 +46,7 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
                         Precipitation Levels
                     </h2>
                     <p className="text-[10px] text-slate-400 sm:text-xs">
-                        Weekly precipitation forecast (mm)
+                        Weekly precipitation forecast ({fmt.depth})
                     </p>
                 </div>
             </div>
@@ -71,7 +73,7 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
                             >
                                 {val.precipitation ?? 0}
                                 <span className="ml-0.5 hidden pl-0.5 text-[10px] text-slate-400 sm:inline">
-                                    mm
+                                    {fmt.depth}
                                 </span>
                             </div>
                         ))}

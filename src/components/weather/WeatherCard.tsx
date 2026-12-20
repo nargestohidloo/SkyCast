@@ -1,4 +1,5 @@
 ﻿
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import type { WeatherCardProps } from "@/types/types";
 import { CalendarDays, Sunrise, Sunset } from "lucide-react";
 
@@ -8,6 +9,7 @@ export default function WeatherCard({ daily, selectedDay }: WeatherCardProps) {
     // const MySunset = daily?.sunset?.[0]?.split("T")[1];
 
     // الان برای هر 7 روز
+    const fmt = useWeatherFormat();
     const MySunrise = daily?.sunrise?.[selectedDay]?.split("T")[1];
     const MySunset = daily?.sunset?.[selectedDay]?.split("T")[1];
 
@@ -18,7 +20,7 @@ export default function WeatherCard({ daily, selectedDay }: WeatherCardProps) {
                 <CalendarDays size={22} className="shrink-0 text-blue-700" />
                 <span className="text-base font-semibold text-blue-950">
                     {daily?.time?.[selectedDay] ?
-                        new Date(daily.time[selectedDay] + "T12:00").toLocaleDateString("en-US",
+                        new Date(daily.time[selectedDay] + "T12:00").toLocaleDateString(fmt.locale,
                             { weekday: "long" })
                         : "Today"}
                 </span>
@@ -40,7 +42,7 @@ export default function WeatherCard({ daily, selectedDay }: WeatherCardProps) {
                         </span>
 
                         <span className="text-base font-semibold text-blue-600 sm:text-lg">
-                            {MySunrise ?? "--:--"}
+                            {fmt.time(MySunrise)}
                         </span>
                     </div>
 
@@ -59,7 +61,7 @@ export default function WeatherCard({ daily, selectedDay }: WeatherCardProps) {
                         </span>
 
                         <span className="text-base font-semibold text-blue-600 sm:text-lg">
-                            {MySunset ?? "--:--"}
+                            {fmt.time(MySunset)}
                         </span>
                     </div>
 

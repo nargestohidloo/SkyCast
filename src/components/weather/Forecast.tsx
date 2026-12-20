@@ -1,6 +1,7 @@
 ﻿
 "use client";
 
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { ForecastProps } from "@/types/types";
 import { CalendarDays } from "lucide-react";
 import { useState } from "react";
@@ -12,19 +13,20 @@ export default function Forecast({
     setSelectedDay
 }: ForecastProps) {
 
+    const fmt = useWeatherFormat();
     const MyData = daily?.time.map((day, index) => {
         const date = new Date(day + "T12:00");
         return {
             id: index + 1,
-            name: date.toLocaleDateString("en-US", { weekday: "short" }),
-            date: date.toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
+            name: date.toLocaleDateString(fmt.locale, { weekday: "short" }),
+            date: date.toLocaleDateString(fmt.locale, { day: "numeric", month: "short" }),
             icon: DailyIcon?.[index],
             temperture: daily.temperature_2m_max[index],
             temp: daily.temperature_2m_min[index],
         };
     }) ?? [];
 
-    const [tempUnit, setTempUnit] = useState<"C" | "F">("C");
+    const [tempUnit, setTempUnit] = useState<"C" | "F">(fmt.degree === "°F" ? "F" : "C");
 
     function convertTemp(val: number | undefined) {
         if (val === undefined) return "--";

@@ -1,6 +1,7 @@
 ﻿
 "use client";
 
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import type { TempertureTrendsProps } from "@/types/types";
 
 import {
@@ -18,20 +19,18 @@ import { useState } from "react";
 
 export default function TempertureTrends({ hourly, daily }: TempertureTrendsProps) {
 
+    const fmt = useWeatherFormat();
     const chartData = hourly?.time.slice(0, 24).map((val, index) => ({
-        time: new Date(val).toLocaleTimeString("en-US", {
-            hour: "numeric",
-            hour12: true,
-        }),
-        temperature: hourly?.temperature_2m[index],
+        time: fmt.time(val),
+        temperature: fmt.temp(hourly.temperature_2m[index]),
     })) ?? [];
 
     const weekday = daily?.time.map((val, index) => {
         return {
-            time: new Date(val + "T12:00").toLocaleDateString("en-US", {
+            time: new Date(val + "T12:00").toLocaleDateString(fmt.locale, {
                 weekday: "short",
             }),
-            temperature: daily?.temperature_2m_max[index],
+            temperature: fmt.temp(daily.temperature_2m_max[index]),
         };
     }) ?? [];
 
@@ -147,7 +146,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                             }}
                             labelStyle={{ color: "#fff" }}
                             itemStyle={{ color: "#fff" }}
-                            formatter={(value) => [`${value}°C`, "Temperature"]}
+                            formatter={(value) => [`${value}${fmt.degree}`, "Temperature"]}
                         />
 
                         <Area
