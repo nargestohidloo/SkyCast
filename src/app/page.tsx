@@ -16,8 +16,10 @@ import {
 import { useWeather } from "@/hooks/useWeather";
 import { useState } from "react";
 import DashboardSkeleton from "@/components/weather/DashboardSkeleton";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function Page() {
+  const { text } = useLocale();
   // اجرای هوک و دریافت اطلاعات و توابع موردنیاز
 
   // روش دریافت اطلاعات از ابجکت 
@@ -55,10 +57,10 @@ export default function Page() {
       {error && (
         <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-4 text-sm">
           {error}
-          <button onClick={retry} className="font-medium text-blue-600">Reload weather</button>
+          <button onClick={retry} className="font-medium text-blue-600">{text("Reload weather", "بارگذاری مجدد")}</button>
         </div>
       )}
-      {loading && weather && <p role="status" className="mb-3 text-sm">Updating weather…</p>}
+      {loading && weather && <p role="status" className="mb-3 text-sm">{text("Updating weather…", "در حال به‌روزرسانی آب‌وهوا…")}</p>}
       {loading && !weather ? <DashboardSkeleton /> : weather && <div className="w-full min-w-0 space-y-4">
 
         {/* ردیف اول: وضعیت فعلی آب‌وهوا */}
@@ -132,7 +134,7 @@ export default function Page() {
           {/* کیفیت هوا */}
           <div className="h-full min-w-0">
             {!airQuality && !airLoading ? (
-              <div className="grid h-full min-h-32 place-items-center rounded-2xl bg-white p-5 text-sm">Air quality unavailable. <button className="text-blue-600" onClick={retry}>Retry</button></div>
+              <div className="grid h-full min-h-32 place-items-center rounded-2xl bg-white p-5 text-sm">{text("Air quality unavailable.", "اطلاعات کیفیت هوا در دسترس نیست.")} <button className="text-blue-600" onClick={retry}>{text("Retry", "تلاش دوباره")}</button></div>
             ) : <WeatherQuality
               daily={daily}
               airQuality={airQuality}
