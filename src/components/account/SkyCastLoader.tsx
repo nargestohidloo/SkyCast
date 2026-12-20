@@ -1,8 +1,11 @@
 "use client";
 
+import { useLocale } from "@/i18n/LocaleProvider";
+
 export default function SkyCastLoader() {
+  const { t } = useLocale();
   return (
-    <main className="sky-loader" role="status" aria-label="Loading SkyCast">
+    <main className="sky-loader" role="status" aria-label={t("preparingForecast")}>
       <div className="sky-loader-scene">
         <span className="sky-loader-orbit sky-loader-orbit-one" />
         <span className="sky-loader-orbit sky-loader-orbit-two" />
@@ -27,7 +30,7 @@ export default function SkyCastLoader() {
 
       <div className="sky-loader-brand">SKYCAST</div>
       <p className="sky-loader-message">
-        Preparing your forecast<span className="sky-loader-dots">...</span>
+        {t("preparingForecast")}<span className="sky-loader-dots">...</span>
       </p>
 
       <div className="sky-loader-track">
