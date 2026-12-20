@@ -21,8 +21,8 @@ export default function CityCard({ item, favorite, onSelectCity, onToggle, onRem
         <article className="relative rounded-2xl border border-[#cbdcf1] bg-[#f5f8fe] shadow-[0_8px_24px_rgba(41,76,122,0.10)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bbce5] hover:bg-white hover:shadow-[0_16px_34px_rgba(41,76,122,0.16)] dark:border-[#344b66] dark:bg-[#17283d] dark:hover:border-[#52739b] dark:hover:bg-[#1b3049]">
             <button onClick={() => onSelectCity(city)} className="block w-full rounded-2xl p-5 text-start">
                 <span className="block truncate pe-20 text-lg font-semibold">{city.name}</span>
-                <span className="block truncate pr-20 text-sm text-slate-500">{city.country}</span>
-                <span className="block text-xs text-slate-500">{current.time.slice(0, 10) + " " + fmt.time(current.time)} local</span>
+                <span className="block truncate pe-20 text-sm text-slate-500">{city.country}</span>
+                <span className="block text-xs text-slate-500">{current.time.slice(0, 10) + " " + fmt.time(current.time)} {t("local")}</span>
                 <span className="my-4 flex items-center justify-between gap-2">
                     <span>
                         <span className="block text-4xl font-medium tracking-tight">{Math.round(fmt.temp(current.temperature_2m))}{fmt.degree}</span>
@@ -33,7 +33,7 @@ export default function CityCard({ item, favorite, onSelectCity, onToggle, onRem
                             size: 44, strokeWidth: 1.6,
                             className: current.is_day ? "text-sky-600" : "text-indigo-500",
                         })}
-                        H {Math.round(fmt.temp(daily.temperature_2m_max[0]))}° · L {Math.round(fmt.temp(daily.temperature_2m_min[0]))}°
+                        {t("high")} {Math.round(fmt.temp(daily.temperature_2m_max[0]))}° · {t("low")} {Math.round(fmt.temp(daily.temperature_2m_min[0]))}°
                     </span>
                 </span>
                 <span className="flex flex-wrap justify-between gap-2 border-t border-slate-100 pt-3 text-sm text-slate-600">
