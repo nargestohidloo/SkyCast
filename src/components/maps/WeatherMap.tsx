@@ -135,7 +135,7 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
         <div className="relative isolate h-[48dvh] min-h-80 overflow-hidden rounded-2xl bg-slate-100 xl:h-[65dvh]">
             <div ref={container} className="h-full w-full" aria-label={t("weatherMapLabel")} />
             {map && <MapControls map={map} onHome={onHome} />}
-            {offline && <p role="status" className="absolute bottom-8 left-3 z-[500] rounded-lg bg-white p-2 text-xs shadow">{t("mapTilesUnavailable")} {t("searchCityAnyway")}</p>}
+            {offline && <p role="status" className="absolute bottom-8 start-3 z-[500] rounded-lg bg-white p-2 text-xs shadow">{t("mapTilesUnavailable")} {t("searchCityAnyway")}</p>}
         </div>
     );
 }
