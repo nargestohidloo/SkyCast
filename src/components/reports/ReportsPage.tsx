@@ -20,7 +20,7 @@ export default function ReportsPage() {
             date, highs[i], lows[i],
             rain[i], daily.uv_index_max[i], daily.sunrise[i], daily.sunset[i],
         ].join(","));
-        const csv = [`Date,High (${fmt.degree}),Low (${fmt.degree}),Precipitation (${fmt.depth}),Max UV,Sunrise,Sunset`, ...rows].join("\r\n");
+        const csv = [[t("date"), `${t("high")} (${fmt.degree})`, `${t("low")} (${fmt.degree})`, `${t("precipitation")} (${fmt.depth})`, t("uvMax"), t("sunrise"), t("sunset")].join(","), ...rows].join("\r\n");
         const link = document.createElement("a");
         link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
         link.download = `SkyCast-${cityName}-${daily.time[0]}.csv`;
