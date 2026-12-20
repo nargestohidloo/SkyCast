@@ -10,6 +10,7 @@ type LocaleContextValue = {
     locale: Locale;
     dir: "ltr" | "rtl";
     t: (key: MessageKey) => string;
+    text: (english: string, persian: string) => string;
 };
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -35,7 +36,12 @@ export default function LocaleProvider({ locale, children }: { locale: Locale; c
     }, [locale, dir, user?.id]);
 
     return (
-        <LocaleContext.Provider value={{ locale, dir, t: key => messages[key] }}>
+        <LocaleContext.Provider value={{
+            locale,
+            dir,
+            t: key => messages[key],
+            text: (english, persian) => locale === "fa" ? persian : english,
+        }}>
             <div lang={locale} dir={dir} className="contents">{children}</div>
         </LocaleContext.Provider>
     );
