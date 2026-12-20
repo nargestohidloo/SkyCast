@@ -1,6 +1,7 @@
 ﻿"use client";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { WeatherQualityProps } from "@/types/types";
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 
 import {
     Wind,
@@ -12,6 +13,7 @@ import {
 
 export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }: WeatherQualityProps) {
     const { text } = useLocale();
+    const fmt = useWeatherFormat();
     const selectedDate = daily?.time[selectedDay];
     const hourly = Myaqi?.european_aqi.filter((value, i): value is number =>
         value !== null && Myaqi.time[i].startsWith(selectedDate ?? "missing")
@@ -163,7 +165,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                         >
                             <div className="flex h-[62px] w-[62px] flex-col items-center justify-center rounded-full bg-white sm:h-[72px] sm:w-[72px]">
                                 <span className="text-2xl font-bold text-slate-800 sm:text-3xl">
-                                    {aqi}
+                                    {fmt.number(aqi, 0)}
                                 </span>
 
                                 <span className="text-[10px] font-semibold text-slate-500">
@@ -220,7 +222,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                         >
                             <div className="flex h-[62px] w-[62px] flex-col items-center justify-center rounded-full bg-white sm:h-[72px] sm:w-[72px]">
                                 <span className="text-2xl font-bold text-slate-800 sm:text-3xl">
-                                    {uv}
+                                    {fmt.number(uv, 0)}
                                 </span>
 
                                 <span className="text-[10px] font-semibold text-slate-500">
