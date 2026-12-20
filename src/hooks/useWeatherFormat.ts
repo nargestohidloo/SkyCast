@@ -1,12 +1,14 @@
 ﻿import { usePreferences } from "./usePreferences";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 // Keep API and cached values metric. Convert only for display.
 export function useWeatherFormat() {
-    const { units, clock, language } = usePreferences();
+    const { units, clock } = usePreferences();
+    const { locale: activeLocale } = useLocale();
     const imperial = units === "imperial";
     const degree = imperial ? "°F" : "°C";
     const depth = imperial ? "in" : "mm";
-    const locale = language === "fa" ? "fa-IR" : "en-US";
+    const locale = activeLocale === "fa" ? "fa-IR" : "en-US";
     const temp = (value: number) => imperial ? Number((value * 1.8 + 32).toFixed(1)) : value;
     const wind = (value: number) => imperial ? (value / 1.609344).toFixed(1) + " mph" : value + " km/h";
     const rain = (value: number) => imperial ? Number((value / 25.4).toFixed(2)) : value;
