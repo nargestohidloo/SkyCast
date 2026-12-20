@@ -16,7 +16,7 @@ export default function CityCard({ item, favorite, onSelectCity, onToggle, onRem
     const fmt = useWeatherFormat();
     const { city, current, daily } = item;
     return (
-        <article className="relative rounded-2xl border border-[#dce8f7] bg-gradient-to-br from-white via-[#f9fbff] to-[#edf4ff] shadow-[0_5px_20px_rgba(47,91,145,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_12px_28px_rgba(47,91,145,0.13)]">
+        <article className="relative rounded-2xl border border-[#cbdcf1] bg-[#f5f8fe] shadow-[0_8px_24px_rgba(41,76,122,0.10)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bbce5] hover:bg-white hover:shadow-[0_16px_34px_rgba(41,76,122,0.16)] dark:border-[#344b66] dark:bg-[#17283d] dark:hover:border-[#52739b] dark:hover:bg-[#1b3049]">
             <button onClick={() => onSelectCity(city)} className="block w-full rounded-2xl p-5 text-left">
                 <span className="block truncate pr-20 text-lg font-semibold">{city.name}</span>
                 <span className="block truncate pr-20 text-sm text-slate-500">{city.country}</span>
