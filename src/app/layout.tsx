@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={locale} dir={direction} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
-      <body className="min-h-screen antialiased"><AccountProvider>{children}</AccountProvider></body>
+      <body className="min-h-screen antialiased"><AccountProvider locale={locale}>{children}</AccountProvider></body>
     </html>
   );
 }
