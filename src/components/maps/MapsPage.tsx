@@ -171,7 +171,7 @@ export default function MapsPage() {
                         {current && data && (
                             <div className="rounded-2xl border border-slate-200 p-4">
                                 <h3 className="font-semibold">{t("currentConditions")}</h3>
-                                <dl className="mt-3 grid grid-cols-2 gap-3 text-sm [&_dd]:text-right [&_dt]:text-slate-500">
+                                <dl className="mt-3 grid grid-cols-2 gap-3 text-sm [&_dd]:text-end [&_dt]:text-slate-500">
                                     <dt>{t("temperature")}</dt><dd>{fmt.number(fmt.temp(current.temperature_2m))}{fmt.degree}</dd>
                                     <dt>{t("feelsLike")}</dt><dd>{fmt.number(fmt.temp(current.apparent_temperature))}{fmt.degree}</dd>
                                     <dt>{t("humidity")}</dt><dd>{fmt.number(current.relative_humidity_2m, 0)}%</dd>
