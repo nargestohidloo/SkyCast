@@ -12,7 +12,7 @@ export default async function NotFound() {
                 <p className="text-5xl font-semibold tracking-tight text-blue-600">{number}</p>
                 <h1 className="mt-4 text-2xl font-semibold">{fa ? "صفحه پیدا نشد" : "Page not found"}</h1>
                 <p className="mt-3 text-sm text-slate-500">{fa ? "صفحه‌ای که دنبالش هستی وجود نداره یا ممکنه جابه‌جا شده باشه." : "The page you’re looking for doesn’t exist or may have moved."}</p>
-                <Link href={`/${locale}` className="mt-7 inline-flex rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-700">{fa ? "بازگشت به SkyCast" : "Back to SkyCast"}</Link>
+                <Link href={`/${locale}`} className="mt-7 inline-flex rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-700">{fa ? "بازگشت به SkyCast" : "Back to SkyCast"}</Link>
             </section>
         </main>
     );
