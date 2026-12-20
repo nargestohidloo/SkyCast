@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { Heart, Trash2, Droplets, Wind } from "lucide-react";
 import { getWeatherIcon } from "@/hooks/useWeather";
 import type { City, CityWeatherData } from "@/types/types";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 interface CityCardProps {
     item: CityWeatherData;
@@ -14,17 +15,18 @@ interface CityCardProps {
 
 export default function CityCard({ item, favorite, onSelectCity, onToggle, onRemove }: CityCardProps) {
     const fmt = useWeatherFormat();
+    const { t } = useLocale();
     const { city, current, daily } = item;
     return (
         <article className="relative rounded-2xl border border-[#cbdcf1] bg-[#f5f8fe] shadow-[0_8px_24px_rgba(41,76,122,0.10)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bbce5] hover:bg-white hover:shadow-[0_16px_34px_rgba(41,76,122,0.16)] dark:border-[#344b66] dark:bg-[#17283d] dark:hover:border-[#52739b] dark:hover:bg-[#1b3049]">
-            <button onClick={() => onSelectCity(city)} className="block w-full rounded-2xl p-5 text-left">
-                <span className="block truncate pr-20 text-lg font-semibold">{city.name}</span>
+            <button onClick={() => onSelectCity(city)} className="block w-full rounded-2xl p-5 text-start">
+                <span className="block truncate pe-20 text-lg font-semibold">{city.name}</span>
                 <span className="block truncate pr-20 text-sm text-slate-500">{city.country}</span>
                 <span className="block text-xs text-slate-500">{current.time.slice(0, 10) + " " + fmt.time(current.time)} local</span>
                 <span className="my-4 flex items-center justify-between gap-2">
                     <span>
                         <span className="block text-4xl font-medium tracking-tight">{Math.round(fmt.temp(current.temperature_2m))}{fmt.degree}</span>
-                        <span className="text-xs text-slate-600">Feels like {Math.round(fmt.temp(current.apparent_temperature))}°</span>
+                        <span className="text-xs text-slate-600">{t("feelsLike")} {Math.round(fmt.temp(current.apparent_temperature))}°</span>
                     </span>
                     <span className="flex flex-col items-center gap-1 text-xs text-slate-600">
                         {createElement(getWeatherIcon(current.weather_code, current.is_day), {
@@ -39,12 +41,12 @@ export default function CityCard({ item, favorite, onSelectCity, onToggle, onRem
                     <span className="flex items-center gap-1"><Wind size={16} /> {fmt.wind(current.wind_speed_10m)}</span>
                 </span>
             </button>
-            <button aria-label={`Remove ${city.name}`} onClick={() => onRemove(city)}
-                className="absolute right-12 top-3 rounded-full p-2.5 text-slate-500 hover:text-rose-500">
+            <button aria-label={`${t("removeCity")} ${city.name}`} onClick={() => onRemove(city)}
+                className="absolute right-12 top-3 rtl:right-auto rtl:left-12 rounded-full p-2.5 text-slate-500 hover:text-rose-500">
                 <Trash2 size={17} />
             </button>
-            <button aria-label={`Favorite ${city.name}`} aria-pressed={favorite} onClick={() => onToggle(item)}
-                className="absolute right-3 top-3 rounded-full p-2.5 text-slate-400 hover:bg-rose-50 aria-pressed:text-rose-500">
+            <button aria-label={`${t("favoriteCity")} ${city.name}`} aria-pressed={favorite} onClick={() => onToggle(item)}
+                className="absolute right-3 top-3 rtl:right-auto rtl:left-3 rounded-full p-2.5 text-slate-400 hover:bg-rose-50 aria-pressed:text-rose-500">
                 <Heart size={20} fill={favorite ? "currentColor" : "none"} />
             </button>
         </article>
