@@ -9,7 +9,7 @@ export default function CitiesBanner({ onAddCity }: CitiesBannerProps) {
         <section className="relative isolate flex min-h-40 flex-wrap items-center justify-between gap-4 overflow-hidden rounded-2xl bg-blue-950 p-6 text-white sm:px-10">
             <Image src="/images/mountain.png" alt="" fill sizes="100vw"
                 className="-z-20 object-cover object-[center_78%]" />
-            <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#102954]/95 via-[#21487c]/40 to-transparent" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-r rtl:bg-linear-to-l from-[#102954]/95 via-[#21487c]/40 to-transparent" />
             <div>
                 <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("myCities")}</h1>
                 <p className="mt-2 text-sm text-blue-50">{t("citiesDescription")}</p>
