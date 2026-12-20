@@ -1,11 +1,15 @@
 "use client";
 
-import { useLocale } from "@/i18n/LocaleProvider";
+import { useEffect, useState } from "react";
 
 export default function SkyCastLoader() {
-  const { t } = useLocale();
+  const [locale, setLocale] = useState<"en" | "fa">("en");
+  useEffect(() => {
+    setLocale(document.documentElement.lang === "fa" ? "fa" : "en");
+  }, []);
+  const loadingText = locale === "fa" ? "در حال آماده‌سازی پیش‌بینی هوا" : "Preparing your forecast";
   return (
-    <main className="sky-loader" role="status" aria-label={t("preparingForecast")}>
+    <main className="sky-loader" role="status" aria-label={loadingText}>
       <div className="sky-loader-scene">
         <span className="sky-loader-orbit sky-loader-orbit-one" />
         <span className="sky-loader-orbit sky-loader-orbit-two" />
@@ -30,7 +34,7 @@ export default function SkyCastLoader() {
 
       <div className="sky-loader-brand">SKYCAST</div>
       <p className="sky-loader-message">
-        {t("preparingForecast")}<span className="sky-loader-dots">...</span>
+        {loadingText}<span className="sky-loader-dots">...</span>
       </p>
 
       <div className="sky-loader-track">
