@@ -6,6 +6,7 @@ import { getWeather } from "@/services/weather";
 import type { LocationProps, WeatherApiData } from "@/types/types";
 import { MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useLocale } from "@/i18n/LocaleProvider";
 import Link from "next/link";
 
 const cities = [
@@ -16,6 +17,7 @@ const cities = [
 ];
 
 export default function Location({ onSelectCity }: LocationProps) {
+    const { locale, text } = useLocale();
     const fmt = useWeatherFormat();
     const [weather, setWeather] = useState<(WeatherApiData | null)[]>([]);
 
@@ -41,10 +43,10 @@ export default function Location({ onSelectCity }: LocationProps) {
             <div className="mb-3 flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2">
                     <MapPin size={19} className="shrink-0 text-blue-600" />
-                    <h2 className="truncate text-sm font-semibold text-slate-900">Popular cities</h2>
+                    <h2 className="truncate text-sm font-semibold text-slate-900">{text("Popular cities", "شهرهای محبوب")}</h2>
                 </div>
-                <Link href="/cities" className="shrink-0 text-xs font-medium text-blue-500 transition hover:text-blue-700">
-                    View all
+                <Link href={`/${locale}/cities`} className="shrink-0 text-xs font-medium text-blue-500 transition hover:text-blue-700">
+                    {text("View all", "مشاهده همه")}
                 </Link>
             </div>
             <div className="flex min-w-0 flex-col">
@@ -64,7 +66,7 @@ export default function Location({ onSelectCity }: LocationProps) {
                                     {val.minTemp == null ? "--" : fmt.temp(val.minTemp)}°
                                 </span>
                                 <button type="button" onClick={() => onSelectCity && onSelectCity(val)} className="shrink-0 text-[10px] text-slate-400 transition hover:text-blue-500 sm:text-xs">
-                                    See more
+                                    {text("See more", "جزئیات بیشتر")}
                                 </button>
                             </div>
                         </div>
