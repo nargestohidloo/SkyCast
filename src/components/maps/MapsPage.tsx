@@ -5,7 +5,7 @@ import { createElement } from "react";
 import { MapPin, RotateCw } from "lucide-react";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import MainLayout from "@/components/layout/MainLayout";
-import { metrics, usePreferences, type Metric } from "@/hooks/usePreferences";
+import { usePreferences, type Metric } from "@/hooks/usePreferences";
 import { getWeatherIcon } from "@/hooks/useWeather";
 import { getWeather, searchCities } from "@/services/weather";
 import type { City, WeatherApiData } from "@/types/types";
@@ -15,7 +15,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function MapsPage() {
     const fmt = useWeatherFormat();
-    const { t, text } = useLocale();
+    const { t } = useLocale();
     const settings = usePreferences();
     const [selected, setSelected] = useState<City>();
     const [layer, setLayer] = useState<Metric>();
@@ -83,7 +83,7 @@ export default function MapsPage() {
         return () => {
             active = false;
         };
-    }, []);
+    }, [t]);
 
     const selectCity = useCallback((location: City) => {
         request.current++;
@@ -124,7 +124,7 @@ export default function MapsPage() {
                             <button
                                 key={`${location.id}-${location.latitude}-${location.longitude}-${index}`}
                                 onClick={() => selectCity(location)}
-                                className="rounded-xl border border-slate-200 bg-white p-3 text-left transition hover:border-blue-300 hover:bg-blue-50/50"
+                                className="rounded-xl border border-slate-200 bg-white p-3 text-start transition hover:border-blue-300 hover:bg-blue-50/50"
                             >
                                 <span className="block font-medium text-slate-800">{location.name}</span>
                                 <span className="mt-1 block text-xs text-slate-500">
@@ -178,7 +178,7 @@ export default function MapsPage() {
                                     <dt>{t("wind")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
                                     <dt>{t("high")} / {t("low")}</dt><dd>{fmt.number(fmt.temp(data.daily.temperature_2m_max[0]))}° / {fmt.number(fmt.temp(data.daily.temperature_2m_min[0]))}°</dd>
                                 </dl>
-                                <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">{t("localTime")} · {current.time.slice(0, 10) + " " + fmt.time(current.time)}</p>
+                                <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">{t("localTime")} · {new Date(current.time).toLocaleDateString(fmt.locale, { year: "numeric", month: "short", day: "numeric" }) + " " + fmt.time(current.time)}</p>
                             </div>
                         )}
                     </aside>
