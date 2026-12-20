@@ -113,7 +113,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
     const uvBadge =
         uv <= 2 ? text("No protection needed", "نیازی به محافظت نیست") :
             uv <= 5 ? text("SPF 30+ recommended", "استفاده از ضدآفتاب SPF 30+ توصیه می‌شود") :
-                uv <= 7 ? text("Use SPF 30+ and seek shade", "از SPF 30+ استفاده کنید و در سایه بمانید") :
+                uv <= 7 ? text("Use SPF 30+ and seek shade", "از SPF ۳۰+ استفاده کنید و در سایه بمانید") :
                     uv <= 10 ? text("Avoid midday sun", "از آفتاب ظهر دوری کنید") :
                         text("Avoid sun exposure", "در معرض آفتاب قرار نگیرید");
 
