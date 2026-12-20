@@ -25,7 +25,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         const timer = window.setTimeout(() => {
             setMinimumTimePassed(true);
-        }, 5000);
+        }, 2000);
 
         return () => window.clearTimeout(timer);
     }, []);
