@@ -1,6 +1,11 @@
-﻿export default function ReportsSkeleton() {
+﻿"use client";
+
+import { useLocale } from "@/i18n/LocaleProvider";
+
+export default function ReportsSkeleton() {
+    const { t } = useLocale();
     return (
-        <div className="space-y-4 animate-pulse" aria-label="Loading reports" role="status">
+        <div className="space-y-4 animate-pulse" aria-label={t("loadingReports")} role="status">
             <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="space-y-3">
                     <div className="h-7 w-48 rounded-lg bg-[var(--plot-line)]" />
