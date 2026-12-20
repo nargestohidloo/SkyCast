@@ -60,15 +60,15 @@ export default function ReportsPage() {
                         </div>
                         <ReportChart daily={daily} />
                         <div className="overflow-x-auto rounded-2xl bg-white p-4 shadow-sm">
-                            <table className="w-full whitespace-nowrap text-right text-sm tabular-nums [&_th]:p-3 [&_td]:p-3">
-                                <caption className="p-3 text-left text-lg font-semibold">{t("dailyBreakdown")}</caption>
+                            <table className="w-full whitespace-nowrap text-end text-sm tabular-nums [&_th]:p-3 [&_td]:p-3">
+                                <caption className="p-3 text-start text-lg font-semibold">{t("dailyBreakdown")}</caption>
                                 <thead className="bg-slate-50 text-slate-600">
-                                    <tr><th className="text-left">{t("date")}</th><th>{t("high")}</th><th>{t("low")}</th><th>{t("precipitation")}</th><th>{t("uvMax")}</th><th>{t("sunrise")}</th><th>{t("sunset")}</th></tr>
+                                    <tr><th className="text-start">{t("date")}</th><th>{t("high")}</th><th>{t("low")}</th><th>{t("precipitation")}</th><th>{t("uvMax")}</th><th>{t("sunrise")}</th><th>{t("sunset")}</th></tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100">
                                     {daily.time.map((day, i) => (
                                         <tr key={day}>
-                                            <th scope="row" className="text-left font-medium">{dayLabel(day, fmt.locale)}</th>
+                                            <th scope="row" className="text-start font-medium">{dayLabel(day, fmt.locale)}</th>
                                             <td>{fmt.number(highs[i], 1)}{fmt.degree}</td><td>{fmt.number(lows[i], 1)}{fmt.degree}</td><td>{fmt.number(rain[i], 2)} {fmt.depth}</td><td>{fmt.number(uv[i], 0)}</td>
                                             <td>{fmt.time(daily.sunrise[i])}</td><td>{fmt.time(daily.sunset[i])}</td>
                                         </tr>
