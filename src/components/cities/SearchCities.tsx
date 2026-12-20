@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, LoaderCircle, Plus, Search } from "lucide-react";
 import CitySkyline, { type Destination } from "./CitySkyline";
 import type { CityWeatherData } from "@/types/types";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 const destinations: [Destination, string][] = [
     ["Tehran", "Iran"], ["London", "United Kingdom"], ["Tokyo", "Japan"],
@@ -15,6 +16,7 @@ interface SearchCitiesProps {
 }
 
 export default function SearchCities({ onQuickAdd, favorites, onExplore }: SearchCitiesProps) {
+    const { t } = useLocale();
     const [query, setQuery] = useState("");
     const [message, setMessage] = useState("");
     const [pending, setPending] = useState("");
@@ -26,7 +28,7 @@ export default function SearchCities({ onQuickAdd, favorites, onExplore }: Searc
         try {
             setMessage(await onQuickAdd(name.trim()));
         } catch {
-            setMessage("Couldn’t add this city. Please try again.");
+            setMessage(t("cityAddFailed"));
         } finally {
             setPending("");
         }
@@ -36,15 +38,15 @@ export default function SearchCities({ onQuickAdd, favorites, onExplore }: Searc
         <section>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 className="text-xl font-semibold tracking-tight">Explore cities</h2>
-                    <p className="mt-1 text-sm text-slate-600">Select a city for weather or use + to save a favorite.</p>
+                    <h2 className="text-xl font-semibold tracking-tight">{t("exploreCities")}</h2>
+                    <p className="mt-1 text-sm text-slate-600">{t("exploreCitiesDescription")}</p>
                 </div>
                 <form onSubmit={event => { event.preventDefault(); add(query); }}
                     className="flex w-full items-center gap-2 rounded-xl border border-slate-200 bg-white p-1 pl-3 focus-within:border-blue-500 sm:w-60">
                     <Search size={16} className="shrink-0 text-slate-500" />
-                    <input value={query} onChange={event => setQuery(event.target.value)} aria-label="City to favorite"
-                        placeholder="Quick add a favorite" className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
-                    <button aria-label="Add to favorites" disabled={!!pending || !query.trim()}
+                    <input value={query} onChange={event => setQuery(event.target.value)} aria-label={t("cityToFavorite")}
+                        placeholder={t("quickAddFavorite")} className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
+                    <button aria-label={t("favoriteCity")} disabled={!!pending || !query.trim()}
                         className="rounded-lg bg-blue-600 p-2 text-white disabled:bg-blue-50 disabled:text-blue-600">
                         {pending ? <LoaderCircle size={18} className="animate-spin" /> : <Plus size={18} />}
                     </button>
@@ -68,7 +70,7 @@ export default function SearchCities({ onQuickAdd, favorites, onExplore }: Searc
                                 </span>
                             </button>
                             <button disabled={saved || !!pending} onClick={() => add(name)}
-                                aria-label={saved ? name + " in favorites" : "Favorite " + name}
+                                aria-label={saved ? name + " · " + t("favorites") : t("favoriteCity") + " " + name}
                                 className="absolute right-2 top-2 rounded-full bg-white/95 p-2 text-blue-700 shadow-sm hover:bg-blue-600 hover:text-white sm:top-auto sm:right-4 sm:bottom-5 sm:bg-blue-50 sm:p-2.5 sm:shadow-none">
                                 {saved ? <Check size={18} /> : pending === name ? <LoaderCircle className="animate-spin" size={18} /> : <Plus size={18} />}
                             </button>
