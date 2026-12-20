@@ -30,10 +30,10 @@ export default function ErrorPage({
                 {error.digest && <p className="mt-3 text-xs text-slate-400">{fa ? "شناسه خطا" : "Error reference"}: {error.digest}</p>}
                 <div className="mt-7 flex flex-wrap justify-center gap-3">
                     <button onClick={() => reset()} className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-700">
-                        Try again
+                        {fa ? "تلاش دوباره" : "Try again"}
                     </button>
                     <Link href={`/${locale}`} className="rounded-xl bg-slate-100 px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-200">
-                        Back to home
+                        {fa ? "بازگشت به خانه" : "Back to home"}
                     </Link>
                 </div>
             </section>
