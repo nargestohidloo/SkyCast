@@ -34,10 +34,10 @@ export default function Forecast({
         if (val === undefined) return "--";
 
         if (tempUnit === "C") {
-            return Math.round(val);
+            return fmt.number(Math.round(val), 0);
         }
 
-        return Math.round(val * 1.8 + 32);
+        return fmt.number(Math.round(val * 1.8 + 32), 0);
     }
 
     return (
