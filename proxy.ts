@@ -21,8 +21,10 @@ export function proxy(request: NextRequest) {
         return NextResponse.next({ request: { headers: requestHeaders } });
     }
 
+    const savedLocale = request.cookies.get("skycast.locale")?.value;
+    const redirectLocale = locales.find(locale => locale === savedLocale) ?? defaultLocale;
     const url = request.nextUrl.clone();
-    url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
+    url.pathname = `/${redirectLocale}${pathname === "/" ? "" : pathname}`;
     return NextResponse.redirect(url);
 }
 
