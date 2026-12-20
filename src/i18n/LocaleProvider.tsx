@@ -1,0 +1,39 @@
+"use client";
+
+import { createContext, useContext, useEffect, type ReactNode } from "react";
+import type { Locale } from "./routing";
+import { getMessages, type MessageKey } from "./messages";
+
+type LocaleContextValue = {
+    locale: Locale;
+    dir: "ltr" | "rtl";
+    t: (key: MessageKey) => string;
+};
+
+const LocaleContext = createContext<LocaleContextValue | null>(null);
+
+export default function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
+    const dir = locale === "fa" ? "rtl" : "ltr";
+    const messages = getMessages(locale);
+
+    useEffect(() => {
+        document.documentElement.lang = locale;
+        document.documentElement.dir = dir;
+    }, [locale, dir]);
+
+    return (
+        <LocaleContext.Provider value={{ locale, dir, t: key => messages[key] }}>
+            <div lang={locale} dir={dir} className="contents">
+                {children}
+            </div>
+        </LocaleContext.Provider>
+    );
+}
+
+export function useLocale() {
+    const context = useContext(LocaleContext);
+    if (!context) {
+        throw new Error("useLocale must be used inside LocaleProvider.");
+    }
+    return context;
+}
