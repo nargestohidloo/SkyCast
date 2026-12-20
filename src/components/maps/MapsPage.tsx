@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createElement } from "react";
@@ -26,7 +26,7 @@ export default function MapsPage() {
     const metric = layer ?? settings.metric;
     const data = result?.city === city ? result.data : undefined;
     const current = data?.current;
-    const label = !current ? (result?.city === city ? "—" : "…")
+    const label = !current ? (result?.city === city ? "â€”" : "â€¦")
         : metric === "temperature_2m" ? fmt.temp(current.temperature_2m) + fmt.degree
         : metric === "wind_speed_10m" ? fmt.wind(current.wind_speed_10m)
         : current.relative_humidity_2m + "%";
@@ -50,7 +50,7 @@ export default function MapsPage() {
     async function handleSearch() {
         if (!query.trim()) return;
         const id = ++request.current;
-        setMessage("Searching…");
+        setMessage("Searchingâ€¦");
         try {
             const matches = await searchCities(query.trim());
             if (id !== request.current) return;
@@ -82,7 +82,7 @@ export default function MapsPage() {
                             >
                                 <span className="block font-medium text-slate-800">{location.name}</span>
                                 <span className="mt-1 block text-xs text-slate-500">
-                                    {location.country || "Unknown country"} ? {location.latitude.toFixed(2)}, {location.longitude.toFixed(2)}
+                                    {location.country || "Unknown country"} · {location.latitude.toFixed(2)}, {location.longitude.toFixed(2)}
                                 </span>
                             </button>
                         ))}
@@ -98,7 +98,7 @@ export default function MapsPage() {
                                 <h2 className="flex-1 truncate text-lg font-semibold">{city.name}</h2>
                                 <button aria-label="Refresh weather" className="rounded-full bg-slate-100 p-2 text-slate-600 hover:bg-slate-200" onClick={() => selectCity({ ...city })}><RotateCw size={16} /></button>
                             </div>
-                            <p className="mt-1 text-xs text-slate-500">{city.country && city.country + " · "}{city.latitude.toFixed(2)}, {city.longitude.toFixed(2)}</p>
+                            <p className="mt-1 text-xs text-slate-500">{city.country && city.country + " آ· "}{city.latitude.toFixed(2)}, {city.longitude.toFixed(2)}</p>
                             {current ? (
                                 <div className="mt-7 flex items-end justify-between">
                                     <div>
@@ -107,7 +107,7 @@ export default function MapsPage() {
                                     </div>
                                     {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 46 })}
                                 </div>
-                            ) : <p className="mt-5 text-sm">{result?.city === city ? "Weather unavailable. Refresh to retry." : "Loading weather…"}</p>}
+                            ) : <p className="mt-5 text-sm">{result?.city === city ? "Weather unavailable. Refresh to retry." : "Loading weatherâ€¦"}</p>}
                         </div>
                         {current && data && (
                             <div className="rounded-2xl border border-slate-200 p-4">
@@ -117,9 +117,9 @@ export default function MapsPage() {
                                     <dt>Feels like</dt><dd>{fmt.temp(current.apparent_temperature)}{fmt.degree}</dd>
                                     <dt>Humidity</dt><dd>{current.relative_humidity_2m}%</dd>
                                     <dt>Wind</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
-                                    <dt>High / low</dt><dd>{fmt.temp(data.daily.temperature_2m_max[0])}° / {fmt.temp(data.daily.temperature_2m_min[0])}°</dd>
+                                    <dt>High / low</dt><dd>{fmt.temp(data.daily.temperature_2m_max[0])}آ° / {fmt.temp(data.daily.temperature_2m_min[0])}آ°</dd>
                                 </dl>
-                                <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">Local time · {current.time.slice(0, 10) + " " + fmt.time(current.time)}</p>
+                                <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">Local time آ· {current.time.slice(0, 10) + " " + fmt.time(current.time)}</p>
                             </div>
                         )}
                     </aside>
@@ -128,3 +128,4 @@ export default function MapsPage() {
         </MainLayout>
     );
 }
+
