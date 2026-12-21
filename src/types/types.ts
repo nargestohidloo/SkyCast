@@ -136,9 +136,8 @@ export interface TempertureTrendsProps {
 }
 
 export interface AirQuality {
-  european_aqi: number;
-  uv_index: number;
-
+  european_aqi: number | null;
+  uv_index: number | null;
 }
 
 export interface HourlyAQI {
