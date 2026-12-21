@@ -125,30 +125,46 @@ export default function PopularCityDetailsPage() {
                     </div>
                 ) : weather ? (
                     <>
-                        <section className="city-current-weather-card overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sky-100 p-5 shadow-sm sm:p-8">
-                            <div className="flex flex-wrap items-center justify-between gap-6">
+                        <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#10264a] p-6 text-white shadow-[0_24px_70px_-30px_rgba(30,64,175,0.55)] sm:p-9">
+                            <div className="pointer-events-none absolute -right-20 -top-24 -z-10 size-80 rounded-full bg-sky-400/20 blur-3xl" />
+                            <div className="pointer-events-none absolute -bottom-32 left-1/4 -z-10 size-72 rounded-full bg-indigo-500/25 blur-3xl" />
+                            <div className="flex flex-wrap items-start justify-between gap-6">
                                 <div>
-                                    <p className="text-sm font-semibold text-slate-500">{text("Current weather", "وضعیت فعلی هوا")}</p>
-                                    <div className="mt-3 flex items-center gap-4">
-                                        {createElement(getWeatherIcon(weather.current.weather_code, weather.current.is_day), { size: 54, strokeWidth: 1.5, className: "text-blue-500" })}
+                                    <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-sky-100 backdrop-blur">
+                                        <span className="size-1.5 animate-pulse rounded-full bg-emerald-300" />{text("Live weather", "آب‌وهوای لحظه‌ای")}
+                                    </div>
+                                    <p className="mt-6 text-sm font-semibold text-blue-100/75">{text("Current conditions", "وضعیت فعلی هوا")}</p>
+                                    <div className="mt-2 flex flex-wrap items-center gap-5">
+                                        <div className="rounded-3xl border border-white/10 bg-white/10 p-4 shadow-inner backdrop-blur-sm">
+                                            {createElement(getWeatherIcon(weather.current.weather_code, weather.current.is_day), { size: 62, strokeWidth: 1.4, className: "text-sky-200" })}
+                                        </div>
                                         <div>
-                                            <p className="text-5xl font-bold tracking-tight text-slate-900 tabular-nums">{fmt.number(fmt.temp(weather.current.temperature_2m))}{fmt.degree}</p>
-                                            <p className="mt-1 text-sm font-medium text-slate-600">{getCondition(weather.current.weather_code, text)}</p>
+                                            <p className="text-6xl font-black tracking-[-0.06em] tabular-nums sm:text-7xl">{fmt.number(fmt.temp(weather.current.temperature_2m))}{fmt.degree}</p>
+                                            <p className="mt-2 text-base font-semibold text-blue-100">{getCondition(weather.current.weather_code, text)}</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="city-current-weather-meta rounded-2xl border border-white/80 bg-white/70 p-4 text-sm text-slate-600">
-                                    <p>{text("Today’s high", "بیشینه امروز")}: <strong className="text-slate-900">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[0]))}{fmt.degree}</strong></p>
-                                    <p className="mt-2">{text("Today’s low", "کمینه امروز")}: <strong className="text-slate-900">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[0]))}{fmt.degree}</strong></p>
-                                    <p className="mt-2">{text("Local time", "ساعت محلی")}: <strong className="text-slate-900">{new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", timeZone: weather.timezone }).format(new Date())}</strong></p>
+                                <div className="min-w-52 rounded-2xl border border-white/10 bg-white/[0.08] p-4 shadow-lg backdrop-blur-md">
+                                    <p className="text-xs font-semibold uppercase tracking-wider text-blue-100/70">{text("Today at a glance", "نگاهی به امروز")}</p>
+                                    <div className="mt-4 flex items-center justify-between gap-5">
+                                        <div><p className="text-xs text-blue-100/65">{text("High", "بیشینه")}</p><p className="mt-1 text-xl font-bold">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[0]))}{fmt.degree}</p></div>
+                                        <div className="h-9 w-px bg-white/15" />
+                                        <div><p className="text-xs text-blue-100/65">{text("Low", "کمینه")}</p><p className="mt-1 text-xl font-bold">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[0]))}{fmt.degree}</p></div>
+                                    </div>
+                                    <div className="mt-4 border-t border-white/10 pt-3 text-xs text-blue-100/75">{text("Local time", "ساعت محلی")} <span className="float-right font-bold text-white">{new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", timeZone: weather.timezone }).format(new Date())}</span></div>
                                 </div>
+                            </div>
+                            <div className="mt-8 grid grid-cols-3 gap-2 border-t border-white/10 pt-5 text-center sm:max-w-md">
+                                <div><p className="text-[11px] text-blue-100/60">{text("Humidity", "رطوبت")}</p><p className="mt-1 text-sm font-bold">{fmt.number(weather.current.relative_humidity_2m, 0)}%</p></div>
+                                <div><p className="text-[11px] text-blue-100/60">{text("Wind", "باد")}</p><p className="mt-1 text-sm font-bold">{fmt.wind(weather.current.wind_speed_10m)}</p></div>
+                                <div><p className="text-[11px] text-blue-100/60">{text("Wind direction", "جهت باد")}</p><p className="mt-1 text-sm font-bold">{fmt.number(weather.current.wind_direction_10m, 0)}°</p></div>
                             </div>
                         </section>
 
                         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                             {metricCards.map(item => {
                                 const Icon = item.icon;
-                                return <article key={item.label} className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div className="flex items-center gap-2 text-xs text-slate-500"><Icon size={16} className="text-blue-500" />{item.label}</div><p className="mt-3 text-lg font-bold text-slate-900 tabular-nums">{item.value}</p></article>;
+                                return <article key={item.label} className="group rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900/80 dark:hover:border-blue-400/40"><div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400"><span className="rounded-xl bg-blue-50 p-2 text-blue-600 transition group-hover:bg-blue-100 dark:bg-blue-400/10 dark:text-blue-300 dark:group-hover:bg-blue-400/20"><Icon size={17} /></span>{item.label}</div><p className="mt-4 text-xl font-extrabold tracking-tight text-slate-900 tabular-nums dark:text-white">{item.value}</p></article>;
                             })}
                         </section>
 
