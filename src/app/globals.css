@@ -330,3 +330,84 @@ header form[role="search"] input[type="search"]:focus-visible {
     box-shadow: none !important;
     ring: none !important;
 }
+
+/* Complete dark palette for neutral utilities and status surfaces. */
+:root[data-theme="dark"] {
+  --color-gray-50: #17263b;
+  --color-gray-100: #20324a;
+  --color-gray-200: #344764;
+  --color-gray-300: #627895;
+  --color-gray-400: #91a7c3;
+  --color-gray-500: #adc0d9;
+  --color-gray-600: #bdcfe7;
+  --color-gray-700: #cfdef2;
+  --color-gray-800: #e0eafb;
+  --color-gray-900: #f0f5ff;
+  --color-amber-50: #382d1d;
+  --color-amber-100: #514027;
+  --color-amber-200: #72552d;
+  --color-amber-900: #ffe2ad;
+  --color-green-50: #17362f;
+  --color-green-100: #1d493d;
+  --color-green-600: #7de0b5;
+  --color-green-700: #9cebc8;
+  --color-lime-100: #35451f;
+  --color-lime-700: #c9e78a;
+  --color-yellow-100: #493d1d;
+  --color-yellow-700: #f4d47b;
+  --color-orange-100: #4a3020;
+  --color-orange-700: #ffc18b;
+  --color-red-100: #4b2630;
+  --color-red-200: #61303a;
+  --color-red-700: #ffabb7;
+  --color-red-800: #ffc0c8;
+  --color-purple-100: #382b50;
+  --color-purple-700: #d3b5ff;
+}
+
+/* Cards, navigation and form controls use the same dark surface system. */
+:root[data-theme="dark"] .bg-white,
+:root[data-theme="dark"] .bg-white\/90,
+:root[data-theme="dark"] .bg-white\/95,
+:root[data-theme="dark"] .bg-white\/80 {
+  background-color: #132137;
+}
+:root[data-theme="dark"] .bg-gray-50,
+:root[data-theme="dark"] .bg-gray-100 {
+  background-color: #17263b;
+}
+:root[data-theme="dark"] .border-gray-100,
+:root[data-theme="dark"] .border-gray-200 {
+  border-color: #344764;
+}
+:root[data-theme="dark"] .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #344764;
+}
+:root[data-theme="dark"] .bg-amber-50 {
+  background-color: #382d1d;
+  color: #ffe2ad;
+}
+:root[data-theme="dark"] .border-amber-200 {
+  border-color: #72552d;
+}
+:root[data-theme="dark"] .text-amber-900 {
+  color: #ffe2ad;
+}
+:root[data-theme="dark"] .bg-green-100,
+:root[data-theme="dark"] .bg-lime-100,
+:root[data-theme="dark"] .bg-yellow-100,
+:root[data-theme="dark"] .bg-orange-100,
+:root[data-theme="dark"] .bg-red-100,
+:root[data-theme="dark"] .bg-red-200,
+:root[data-theme="dark"] .bg-purple-100 {
+  border-color: transparent;
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  color: var(--ink);
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #91a7c3;
+}
