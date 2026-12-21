@@ -518,3 +518,24 @@ header form[role="search"] input[type="search"]:focus-visible {
 :root[data-theme="dark"] .city-sun-air-tile p.font-bold {
   color: #f0f5ff;
 }
+
+
+/* Home dashboard: keep sunrise and sunset cards readable in dark mode. */
+:root[data-theme="dark"] .sun-times-card {
+  background-color: #132137 !important;
+  border-color: #344764 !important;
+}
+:root[data-theme="dark"] .sun-times-tile {
+  background-color: #1b2b42 !important;
+  border-color: #344764 !important;
+}
+:root[data-theme="dark"] .sun-times-icon {
+  background-color: #49351f !important;
+  color: #ffc18b !important;
+}
+:root[data-theme="dark"] .sun-times-tile .text-blue-900 {
+  color: #cfdef2 !important;
+}
+:root[data-theme="dark"] .sun-times-tile .text-blue-600 {
+  color: #89bdff !important;
+}
