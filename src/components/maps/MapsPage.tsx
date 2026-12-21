@@ -124,12 +124,18 @@ export default function MapsPage() {
                             <button
                                 key={`${location.id}-${location.latitude}-${location.longitude}-${index}`}
                                 onClick={() => selectCity(location)}
-                                className="rounded-xl border border-slate-200 bg-white p-3 text-start transition hover:border-blue-300 hover:bg-blue-50/50"
+                                className="group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 text-start shadow-sm shadow-slate-200/40 transition duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md hover:shadow-blue-500/10 dark:border-slate-700 dark:bg-slate-900/90 dark:shadow-black/10 dark:hover:border-blue-400/50"
                             >
-                                <span className="block font-medium text-slate-800">{location.name}</span>
-                                <span className="mt-1 block text-xs text-slate-500">
-                                    {location.country || t("unknownCountry")} · {fmt.number(location.latitude, 2)}, {fmt.number(location.longitude, 2)}
+                                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-100 to-sky-50 text-blue-600 transition group-hover:from-blue-600 group-hover:to-sky-500 group-hover:text-white dark:from-blue-400/15 dark:to-sky-400/10 dark:text-blue-300 dark:group-hover:from-blue-500 dark:group-hover:to-sky-500 dark:group-hover:text-white">
+                                    <MapPin size={18} strokeWidth={2.1} />
                                 </span>
+                                <span className="min-w-0 flex-1">
+                                    <span className="block truncate font-semibold text-slate-800 dark:text-slate-100">{location.name}</span>
+                                    <span className="mt-1 block truncate text-xs text-slate-500 dark:text-slate-400">
+                                        {location.country || t("unknownCountry")} · {fmt.number(location.latitude, 2)}, {fmt.number(location.longitude, 2)}
+                                    </span>
+                                </span>
+                                <span className="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-blue-500 dark:text-slate-600">↗</span>
                             </button>
                         ))}
                     </div>
@@ -169,9 +175,12 @@ export default function MapsPage() {
 )}
                         </div>
                         {current && data && (
-                            <div className="rounded-2xl border border-slate-200 p-4">
-                                <h3 className="font-semibold">{t("currentConditions")}</h3>
-                                <dl className="mt-3 grid grid-cols-2 gap-3 text-sm [&_dd]:text-end [&_dt]:text-slate-500">
+                            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/30 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/10">
+                                <div className="flex items-center gap-2">
+                                    <span className="flex size-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><RotateCw size={15} /></span>
+                                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("currentConditions")}</h3>
+                                </div>
+                                <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm [&_dd]:text-end [&_dd]:font-semibold [&_dt]:text-slate-500 dark:[&_dd]:text-slate-100 dark:[&_dt]:text-slate-400">
                                     <dt>{t("temperature")}</dt><dd>{fmt.number(fmt.temp(current.temperature_2m))}{fmt.degree}</dd>
                                     <dt>{t("feelsLike")}</dt><dd>{fmt.number(fmt.temp(current.apparent_temperature))}{fmt.degree}</dd>
                                     <dt>{t("humidity")}</dt><dd>{fmt.number(current.relative_humidity_2m, 0)}%</dd>
