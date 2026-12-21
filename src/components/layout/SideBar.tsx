@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { House, Map, MapPin, ChartNoAxesCombined, Settings } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -19,10 +20,20 @@ export default function SideBar() {
     return (
         <div className="relative flex h-full w-full flex-col bg-white lg:min-h-full">
             <div className="hidden items-center justify-center lg:flex">
-                <div className="p-2">
-                    <span className="text-[18px] font-bold text-blue-900">SkyCast</span>
-                    <p className="text-[12px] text-blue-950">{t("tagline")}</p>
-                </div>
+                <Link href={`/${locale}`} className="flex items-center gap-2 p-3" aria-label="SkyCast home">
+                    <Image
+                        src="/images/sky.png"
+                        alt="SkyCast logo"
+                        width={42}
+                        height={42}
+                        priority
+                        className="h-[42px] w-[42px] shrink-0 object-contain"
+                    />
+                    <div className="flex flex-col">
+                        <span className="text-[18px] font-bold text-blue-900">SkyCast</span>
+                        <p className="text-[12px] text-blue-950">{t("tagline")}</p>
+                    </div>
+                </Link>
             </div>
             <nav className="flex h-full w-full items-center justify-around gap-1 lg:mt-5 lg:h-auto lg:flex-col lg:items-stretch lg:justify-start lg:gap-2">
                 {MyData.map((val) => {
