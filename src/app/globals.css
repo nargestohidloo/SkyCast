@@ -557,3 +557,12 @@ header form[role="search"] input[type="search"]:focus-visible {
 :root[data-theme="dark"] a[class~="dark:hover:ring-slate-700"]:hover {
   --tw-ring-color: #496582 !important;
 }
+
+
+/* Maps: force readable Current Conditions values in dark mode. */
+:root[data-theme="dark"] .maps-current-conditions dd {
+  color: #f0f5ff !important;
+}
+:root[data-theme="dark"] .maps-current-conditions dt {
+  color: #a9bfdc !important;
+}
