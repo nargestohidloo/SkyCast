@@ -144,26 +144,26 @@ export default function MapsPage() {
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
                     <aside aria-live="polite" className="maps-info-rail grid min-h-0 gap-3 xl:h-[65dvh] xl:grid-rows-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-                        <div className="maps-weather-card relative isolate flex min-h-0 flex-col justify-start overflow-hidden rounded-[20px] border border-[#dce6f1] bg-white p-3 text-[#172b46] sm:p-4 shadow-[0_8px_24px_rgba(33,62,99,0.06)] dark:border-[#30445e] dark:bg-[#17263a] dark:text-[#edf4ff] dark:shadow-black/20">
+                        <div className="maps-weather-card relative isolate flex min-h-0 flex-col justify-start overflow-hidden rounded-[20px] border border-[#dce6f1] bg-white p-2.5 text-[#172b46] sm:p-3 shadow-[0_8px_24px_rgba(33,62,99,0.06)] dark:border-[#30445e] dark:bg-[#17263a] dark:text-[#edf4ff] dark:shadow-black/20">
                             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 size-44 rounded-full bg-blue-400/10 blur-2xl dark:bg-blue-400/10" />
                             <div className="flex items-center gap-2.5">
-                                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-300">
+                                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-300">
                                     <MapPin size={17} strokeWidth={2.1} />
                                 </span>
                                 <div className="min-w-0 flex-1">
                                     <h2 className="truncate text-base font-semibold tracking-tight">{city.name}</h2>
-                                    <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{city.country && city.country + " · "}{fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}</p>
+                                    <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{city.country && city.country + " · "}{fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}</p>
                                 </div>
-                                <button aria-label={t("refreshWeather")} className="maps-refresh-button rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-blue-400/40 dark:hover:bg-blue-400/10 dark:hover:text-blue-300" onClick={() => selectCity({ ...city })}><RotateCw size={15} /></button>
+                                <button aria-label={t("refreshWeather")} className="maps-refresh-button rounded-xl border border-slate-200 bg-slate-50 p-1.5 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-blue-400/40 dark:hover:bg-blue-400/10 dark:hover:text-blue-300" onClick={() => selectCity({ ...city })}><RotateCw size={15} /></button>
                             </div>
                             {current ? (
-                                <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/80">
+                                <div className="mt-2.5 flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-2.5 py-2 dark:bg-slate-800/80">
                                     <div className="min-w-0">
                                         <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{metric === "temperature_2m" ? t("temperature") : metric === "relative_humidity_2m" ? t("humidity") : t("wind")}</p>
-                                        <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums text-slate-950 dark:text-white">{label}</p>
+                                        <p className="mt-0.5 text-2xl font-bold tracking-tight tabular-nums text-slate-950 dark:text-white">{label}</p>
                                     </div>
-                                    <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 via-sky-50 to-indigo-100 text-blue-600 ring-1 ring-blue-200/60 dark:from-blue-400/15 dark:via-sky-400/10 dark:to-indigo-400/15 dark:text-blue-300 dark:ring-blue-300/10">
-                                        {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 34, strokeWidth: 1.7 })}
+                                    <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 via-sky-50 to-indigo-100 text-blue-600 ring-1 ring-blue-200/60 dark:from-blue-400/15 dark:via-sky-400/10 dark:to-indigo-400/15 dark:text-blue-300 dark:ring-blue-300/10">
+                                        {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 30, strokeWidth: 1.7 })}
                                     </span>
                                 </div>
                             ) : result?.city === city ? (
