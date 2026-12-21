@@ -165,7 +165,7 @@ export default function MapsPage() {
                                         <p className="mt-0.5 text-[27px] font-bold leading-none tracking-tight tabular-nums text-[#172f50] dark:text-white">{label}</p>
                                     </div>
                                     <span className="flex size-[52px] shrink-0 items-center justify-center rounded-[15px] bg-gradient-to-br from-[#e4efff] via-[#eaf5ff] to-[#e9eaff] text-[#4779bc] ring-1 ring-blue-200/60 dark:from-blue-400/15 dark:via-sky-400/10 dark:to-indigo-400/15 dark:text-blue-200 dark:ring-blue-300/10">
-                                        {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 28, strokeWidth: 1.7 })}
+                                        {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 28, strokeWidth: 1.7, className: "text-[#4779bc] dark:!text-[#d9edff]", color: "currentColor", stroke: "currentColor" })}
                                     </span>
                                 </div>
                             ) : result?.city === city ? (
