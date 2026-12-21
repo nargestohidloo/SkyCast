@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { RefreshCw, CloudSun } from "lucide-react";
 import MainLayout from "@/components/layout/MainLayout";
 import {
   CurrentWeather,
@@ -17,7 +16,7 @@ import { useWeather } from "@/hooks/useWeather";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function Page() {
-  const { text, locale } = useLocale();
+  const { text } = useLocale();
   const {
     loading,
     error,
@@ -43,17 +42,6 @@ export default function Page() {
   const SelectedWeatherIcon =
     selectedDay === 0 ? WeatherIcon : DailyIcon?.[selectedDay];
 
-  const dateLabel = new Intl.DateTimeFormat(
-    locale === "fa" ? "fa-IR" : "en-US",
-    {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: timezone ?? "UTC",
-    },
-  ).format(new Date());
-
   return (
     <MainLayout
       searchQuery={searchQuery}
@@ -61,43 +49,6 @@ export default function Page() {
       handleSearch={handleSearch}
     >
       <div className="w-full min-w-0 space-y-5">
-        <section className="flex flex-col justify-between gap-4 rounded-2xl border border-white/80 bg-white/75 px-4 py-4 shadow-sm backdrop-blur-sm sm:flex-row sm:items-center sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-              <CloudSun size={24} strokeWidth={1.8} />
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">
-                SKYCAST
-              </p>
-              <h1 className="mt-1 text-lg font-bold text-slate-900 sm:text-xl">
-                {text("Your weather overview", "نمای کلی آب‌وهوای تو")}
-              </h1>
-              <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-                {cityName
-                  ? `${cityName} · ${dateLabel}`
-                  : dateLabel}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={retry}
-            disabled={loading}
-            aria-label={text("Refresh weather", "به‌روزرسانی آب‌وهوا")}
-            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-blue-100 bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-60 sm:self-center"
-          >
-            <RefreshCw
-              size={16}
-              className={loading ? "animate-spin" : ""}
-            />
-            {loading
-              ? text("Updating…", "در حال به‌روزرسانی…")
-              : text("Refresh weather", "به‌روزرسانی")}
-          </button>
-        </section>
-
         {error && (
           <div
             role="alert"
