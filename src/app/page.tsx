@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CloudSun } from "lucide-react";
 import MainLayout from "@/components/layout/MainLayout";
 import {
   CurrentWeather,
