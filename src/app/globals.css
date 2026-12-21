@@ -566,3 +566,64 @@ header form[role="search"] input[type="search"]:focus-visible {
 :root[data-theme="dark"] .maps-current-conditions dt {
   color: #a9bfdc !important;
 }
+
+
+/* Maps page: restrained editorial surfaces and consistent light/dark contrast. */
+.maps-page-shell {
+  transition: background-color .25s ease, border-color .25s ease;
+}
+.maps-weather-card,
+.maps-conditions-card {
+  transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.maps-current-conditions dt,
+.maps-current-conditions dd {
+  min-width: 0;
+}
+.maps-leaflet-frame .leaflet-container {
+  background: #e5edf6;
+  font-family: inherit;
+}
+.maps-leaflet-frame .leaflet-control-attribution {
+  margin: 0 10px 10px 0;
+  padding: 3px 7px;
+  border: 1px solid rgba(208,220,235,.8);
+  border-radius: 8px;
+  background: rgba(255,255,255,.88);
+  color: #60748e;
+  font-size: 10px;
+  backdrop-filter: blur(8px);
+}
+.maps-leaflet-frame .leaflet-control-attribution a {
+  color: #315f96;
+}
+.maps-leaflet-frame .leaflet-marker-icon {
+  filter: drop-shadow(0 3px 5px rgba(20,45,75,.22));
+}
+:root[data-theme="dark"] .maps-leaflet-frame .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(.88) contrast(.9) saturate(.72);
+}
+:root[data-theme="dark"] .maps-leaflet-frame .leaflet-container {
+  background: #15243a;
+}
+:root[data-theme="dark"] .maps-leaflet-frame .leaflet-control-attribution {
+  border-color: #3a506b;
+  background: rgba(23,40,62,.92);
+  color: #b7c8df;
+}
+:root[data-theme="dark"] .maps-leaflet-frame .leaflet-control-attribution a {
+  color: #9dc7fa;
+}
+:root[data-theme="dark"] .maps-leaflet-frame .leaflet-marker-icon {
+  filter: drop-shadow(0 3px 7px rgba(0,0,0,.42));
+}
+:root[data-theme="dark"] .maps-current-conditions dt {
+  color: #aebfd5 !important;
+}
+:root[data-theme="dark"] .maps-current-conditions dd {
+  color: #f1f5fc !important;
+}
+@media (max-width: 639px) {
+  .maps-toolbar { width: 100%; }
+  .maps-toolbar button { min-width: 0; padding-inline: 8px; }
+}
