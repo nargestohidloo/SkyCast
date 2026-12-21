@@ -33,7 +33,6 @@ export default function Page() {
     handleSearch,
     WeatherIcon,
     DailyIcon,
-    handleSelectCity,
     hourly,
     airQuality,
     timezone,
