@@ -97,19 +97,20 @@ export default function PopularCityDetailsPage() {
 
     return (
         <MainLayout>
-            <div className="mx-auto w-full max-w-6xl space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <Link href={`/${locale}/`} className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600">
-                            <ArrowLeft size={16} /> {text("Back to Home", "بازگشت به خانه")}
+            <div className="mx-auto w-full max-w-6xl space-y-6 pb-8">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="space-y-3">
+                        <Link href={`/${locale}/cities`} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-500 shadow-sm transition hover:border-blue-200 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-blue-400/40 dark:hover:text-blue-300">
+                            <ArrowLeft size={14} /> {text("All cities", "همه شهرها")}
                         </Link>
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">SKYCAST · {text("CITY WEATHER", "آب‌وهوای شهر")}</p>
-                        <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">{city.name}</h1>
-                        <p className="mt-1 text-sm text-slate-500">{city.country}</p>
+                        <div>
+                            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-blue-600 dark:text-blue-300">SKYCAST / CITY INSIGHT</p>
+                            <h1 className="mt-1 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl dark:text-white">{city.name}</h1>
+                            <p className="mt-1 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400"><span className="inline-block size-1.5 rounded-full bg-blue-500" />{city.country}</p>
+                        </div>
                     </div>
-                    <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50 disabled:opacity-60">
-                        <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
-                        {text("Refresh", "به‌روزرسانی")}
+                    <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-600 hover:shadow-md disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-400/40 dark:hover:text-blue-300">
+                        <RefreshCw size={16} className={loading ? "animate-spin" : ""} /> {text("Refresh weather", "به‌روزرسانی هوا")}
                     </button>
                 </div>
 
