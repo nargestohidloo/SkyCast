@@ -109,7 +109,7 @@ export default function PopularCityDetailsPage() {
                     <div className="grid min-h-64 place-items-center rounded-2xl border border-slate-100 bg-white text-sm text-slate-500">{text("Loading live weather…", "در حال دریافت آب‌وهوای زنده…")}</div>
                 ) : weather ? (
                     <>
-                        <section className="overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sky-100 p-5 shadow-sm sm:p-8">
+                        <section className="city-current-weather-card overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sky-100 p-5 shadow-sm sm:p-8">
                             <div className="flex flex-wrap items-center justify-between gap-6">
                                 <div>
                                     <p className="text-sm font-semibold text-slate-500">{text("Current weather", "وضعیت فعلی هوا")}</p>
@@ -121,7 +121,7 @@ export default function PopularCityDetailsPage() {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="rounded-2xl border border-white/80 bg-white/70 p-4 text-sm text-slate-600">
+                                <div className="city-current-weather-meta rounded-2xl border border-white/80 bg-white/70 p-4 text-sm text-slate-600">
                                     <p>{text("Today’s high", "بیشینه امروز")}: <strong className="text-slate-900">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[0]))}{fmt.degree}</strong></p>
                                     <p className="mt-2">{text("Today’s low", "کمینه امروز")}: <strong className="text-slate-900">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[0]))}{fmt.degree}</strong></p>
                                     <p className="mt-2">{text("Local time", "ساعت محلی")}: <strong className="text-slate-900">{new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", timeZone: weather.timezone }).format(new Date())}</strong></p>
