@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { createElement, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, Cloud, Droplets, Gauge, RefreshCw, Sunrise, Sunset, Thermometer, Wind } from "lucide-react";
+import { ArrowLeft, Droplets, Gauge, RefreshCw, Sunrise, Sunset, Thermometer, Wind } from "lucide-react";
 import MainLayout from "@/components/layout/MainLayout";
 import { getAirQuality, getWeather } from "@/services/weather";
 import { getWeatherIcon } from "@/hooks/useWeather";
@@ -62,9 +62,8 @@ export default function PopularCityDetailsPage() {
         setLoading(false);
     }, [city, text]);
 
-    useEffect(() => { void load(); }, [load]);
+    useEffect(() => {\n        const timer = setTimeout(() => { void load(); }, 0);\n        return () => clearTimeout(timer);\n    }, [load]);
 
-    const WeatherIcon = weather ? getWeatherIcon(weather.current.weather_code, weather.current.is_day) : Cloud;
     const metricCards = weather ? [
         { label: text("Feels like", "دمای حسی"), value: `${fmt.number(fmt.temp(weather.current.apparent_temperature))}${fmt.degree}`, icon: Thermometer },
         { label: text("Humidity", "رطوبت"), value: `${fmt.number(weather.current.relative_humidity_2m, 0)}%`, icon: Droplets },
@@ -112,7 +111,7 @@ export default function PopularCityDetailsPage() {
                                 <div>
                                     <p className="text-sm font-semibold text-slate-500">{text("Current weather", "وضعیت فعلی هوا")}</p>
                                     <div className="mt-3 flex items-center gap-4">
-                                        <WeatherIcon size={54} strokeWidth={1.5} className="text-blue-500" />
+                                        {createElement(getWeatherIcon(weather.current.weather_code, weather.current.is_day), { size: 54, strokeWidth: 1.5, className: "text-blue-500" })}
                                         <div>
                                             <p className="text-5xl font-bold tracking-tight text-slate-900 tabular-nums">{fmt.number(fmt.temp(weather.current.temperature_2m))}{fmt.degree}</p>
                                             <p className="mt-1 text-sm font-medium text-slate-600">{getCondition(weather.current.weather_code, text)}</p>
