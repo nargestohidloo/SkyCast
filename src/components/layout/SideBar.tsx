@@ -18,41 +18,62 @@ export default function SideBar() {
     const pathname = usePathname();
 
     return (
-        <div className="relative flex h-full w-full flex-col bg-white lg:min-h-full">
-            <div className="hidden items-center justify-center lg:flex">
-                <Link href={`/${locale}`} className="flex items-center gap-2 p-3" aria-label="SkyCast home">
-                    <Image
-                        src="/images/sky.png"
-                        alt="SkyCast logo"
-                        width={42}
-                        height={42}
-                        priority
-                        className="h-[42px] w-[42px] shrink-0 object-contain"
-                    />
-                    <div className="flex flex-col">
-                        <span className="text-[18px] font-bold text-blue-900">SkyCast</span>
-                        <p className="text-[12px] text-blue-950">{t("tagline")}</p>
-                    </div>
+        <div className="relative flex h-full w-full flex-col rounded-2xl bg-white px-3 py-4 dark:bg-slate-900 lg:min-h-full lg:px-3 lg:py-5">
+            <div className="hidden lg:block">
+                <Link
+                    href={`/${locale}`}
+                    aria-label="SkyCast home"
+                    className="flex items-center gap-3 rounded-2xl px-3 py-4 transition-colors duration-200 hover:bg-blue-50/70 dark:hover:bg-slate-800 dark:hover:ring-1 dark:hover:ring-slate-700"
+                >
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-slate-800">
+                        <Image
+                            src="/images/sky.png"
+                            alt="SkyCast logo"
+                            width={44}
+                            height={44}
+                            priority
+                            className="h-11 w-11 object-contain"
+                        />
+                    </span>
+                    <span className="flex min-w-0 flex-col gap-1">
+                        <span className="text-[19px] font-bold leading-tight tracking-tight text-blue-950 dark:text-slate-100">SkyCast</span>
+                        <span className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{t("tagline")}</span>
+                    </span>
                 </Link>
+                <div className="mx-3 mb-5 mt-2 h-px bg-slate-100 dark:bg-slate-800" />
             </div>
-            <nav className="flex h-full w-full items-center justify-around gap-1 lg:mt-5 lg:h-auto lg:flex-col lg:items-stretch lg:justify-start lg:gap-2">
+
+            <nav className="flex h-full w-full items-center justify-around gap-1 lg:h-auto lg:flex-col lg:items-stretch lg:justify-start lg:gap-2">
                 {MyData.map((val) => {
                     const Icon = val.icon;
                     const isActive = pathname === val.href;
                     return (
-                        <Link key={val.id} href={val.href} aria-label={val.name}
+                        <Link
+                            key={val.id}
+                            href={val.href}
+                            aria-label={val.name}
                             aria-current={isActive ? "page" : undefined}
-                            className={`flex h-12 flex-1 flex-col items-center justify-center gap-1 rounded-xl transition-colors lg:h-12 lg:flex-row lg:flex-none lg:justify-start lg:gap-3 lg:p-4 ${
-                                isActive ? "bg-blue-100 text-blue-900" : "bg-white text-gray-600 hover:bg-blue-100/30"
-                            }`}>
-                            <Icon size={20} />
+                            className={`group flex h-12 flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-transparent px-2 transition-all duration-200 lg:h-[50px] lg:flex-row lg:flex-none lg:justify-start lg:gap-3 lg:px-4 ${
+                                isActive
+                                    ? "bg-blue-100 font-semibold text-blue-900 shadow-sm dark:border-blue-400/20 dark:bg-blue-500/20 dark:text-blue-200 dark:shadow-none"
+                                    : "bg-transparent text-slate-600 hover:border-blue-100 hover:bg-blue-50 hover:text-blue-800 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-700/80 dark:hover:text-white"
+                            }`}
+                        >
+                            <Icon
+                                size={20}
+                                strokeWidth={isActive ? 2.3 : 1.9}
+                                className={isActive ? "" : "transition-colors group-hover:text-current"}
+                            />
                             <span className="text-[10px] sm:text-[11px] lg:text-[14px]">{val.name}</span>
                         </Link>
                     );
                 })}
             </nav>
-            <div className="absolute bottom-10 left-0 hidden flex-col text-blue-950 ltr:lg:pl-5 rtl:lg:right-0 rtl:lg:left-auto rtl:lg:pr-5 lg:[@media(min-height:550px)]:flex lg:text-[12px]">
-                <span>{t("betterDays")}</span><span>{t("startWith")}</span><span>{t("betterWeather")}</span>
+
+            <div className="absolute bottom-8 left-0 hidden flex-col gap-1 text-[12px] leading-relaxed text-slate-500 ltr:lg:pl-7 rtl:lg:right-0 rtl:lg:left-auto rtl:lg:pr-7 dark:text-slate-400 lg:[@media(min-height:550px)]:flex">
+                <span>{t("betterDays")}</span>
+                <span>{t("startWith")}</span>
+                <span>{t("betterWeather")}</span>
             </div>
         </div>
     );
