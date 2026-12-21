@@ -5,6 +5,43 @@ import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { CurrentWeatherProps } from "@/types/types";
 
+function getWeatherDescription(
+    code: number,
+    text: (english: string, persian: string) => string,
+) {
+    switch (code) {
+        case 0: return text("Clear sky", "آسمان صاف");
+        case 1: return text("Mainly clear", "عمدتاً صاف");
+        case 2: return text("Partly cloudy", "نیمه‌ابری");
+        case 3: return text("Overcast", "ابری");
+        case 45:
+        case 48: return text("Foggy", "مه‌آلود");
+        case 51:
+        case 53:
+        case 55: return text("Drizzle", "نم‌نم باران");
+        case 56:
+        case 57: return text("Freezing drizzle", "باران ریز یخ‌زننده");
+        case 61:
+        case 63:
+        case 65: return text("Rain", "بارانی");
+        case 66:
+        case 67: return text("Freezing rain", "باران یخ‌زننده");
+        case 71:
+        case 73:
+        case 75:
+        case 77: return text("Snow", "برفی");
+        case 80:
+        case 81:
+        case 82: return text("Rain showers", "رگبار باران");
+        case 85:
+        case 86: return text("Snow showers", "رگبار برف");
+        case 95:
+        case 96:
+        case 99: return text("Thunderstorm", "رعدوبرق");
+        default: return text("Weather conditions", "وضعیت آب‌وهوا");
+    }
+}
+
 export default function CurrentWeather({
     weather,
     daily,
@@ -38,9 +75,14 @@ export default function CurrentWeather({
     //         apparentTemperatures.length
     //     );
     const fmt = useWeatherFormat();
-    const { t } = useLocale();
+    const { t, text } = useLocale();
     const isToday = selectedDay === 0;                                                                       
     const selectedDate = daily?.time[selectedDay];
+
+    const weatherCode = isToday ? weather?.weather_code : daily?.weather_code[selectedDay];
+    const condition = typeof weatherCode === "number"
+        ? getWeatherDescription(weatherCode, text)
+        : text("Weather conditions unavailable", "وضعیت آب‌وهوا در دسترس نیست");
 
     // 1. ساختن تاریخ و زمان فعلی
     const now = new Date();
@@ -218,6 +260,10 @@ export default function CurrentWeather({
                     <h1 className="text-5xl leading-none tracking-tight text-slate-800 sm:text-6xl">
                         {typeof temperature === "number" ? fmt.number(fmt.temp(temperature)) : "--"}{fmt.degree}
                     </h1>
+
+                    <p className="mt-2 text-sm font-semibold text-slate-600 sm:text-base">
+                        {condition}
+                    </p>
 
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:gap-3 sm:text-sm">
                         <span>
