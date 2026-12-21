@@ -37,15 +37,15 @@ export default function PopularCityDetailsPage() {
     const { locale, text } = useLocale();
     const fmt = useWeatherFormat();
     const city = useMemo(() => {
-        const popularCity = cities[params.cityId as keyof typeof cities];
-        if (popularCity) return popularCity;
         const name = searchParams.get("name");
         const country = searchParams.get("country");
         const latitude = Number(searchParams.get("lat"));
         const longitude = Number(searchParams.get("lon"));
-        if (!name || !country || !Number.isFinite(latitude) || !Number.isFinite(longitude)) return undefined;
-        return { name, country, latitude, longitude };
-    }, [params.cityId, searchParams]);
+        if (name && Number.isFinite(latitude) && Number.isFinite(longitude)) {
+            return { name, country: country || text("Unknown country", "کشور نامشخص"), latitude, longitude };
+        }
+        return cities[params.cityId as keyof typeof cities];
+    }, [params.cityId, searchParams, text]);
     const [weather, setWeather] = useState<WeatherApiData | null>(null);
     const [air, setAir] = useState<AirQuality | null>(null);
     const [loading, setLoading] = useState(true);
