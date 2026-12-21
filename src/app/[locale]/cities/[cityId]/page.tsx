@@ -62,7 +62,10 @@ export default function PopularCityDetailsPage() {
         setLoading(false);
     }, [city, text]);
 
-    useEffect(() => {\n        const timer = setTimeout(() => { void load(); }, 0);\n        return () => clearTimeout(timer);\n    }, [load]);
+    useEffect(() => {
+        const timer = setTimeout(() => { void load(); }, 0);
+        return () => clearTimeout(timer);
+    }, [load]);
 
     const metricCards = weather ? [
         { label: text("Feels like", "دمای حسی"), value: `${fmt.number(fmt.temp(weather.current.apparent_temperature))}${fmt.degree}`, icon: Thermometer },
