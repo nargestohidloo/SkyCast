@@ -193,7 +193,7 @@ export default function MapsPage() {
                                     <dt>{t("wind")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
                                     <dt>{t("high")} / {t("low")}</dt><dd>{fmt.number(fmt.temp(data.daily.temperature_2m_max[0]))}° / {fmt.number(fmt.temp(data.daily.temperature_2m_min[0]))}°</dd>
                                 </dl>
-                                <p className="mt-2 border-t border-[#e7edf4] pt-2 text-[11px] sm:mt-3 sm:text-xs text-[#71839a] dark:border-[#2a3e57] dark:text-[#aebfd5]">{t("localTime")} · {new Date(current.time).toLocaleDateString(fmt.locale, { year: "numeric", month: "short", day: "numeric" }) + " " + fmt.time(current.time)}</p>
+                                
                             </div>
                         )}
                     </aside>
