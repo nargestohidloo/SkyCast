@@ -539,3 +539,21 @@ header form[role="search"] input[type="search"]:focus-visible {
 :root[data-theme="dark"] .sun-times-tile .text-blue-600 {
   color: #89bdff !important;
 }
+
+
+/* Sidebar hover colors must not inherit the inverted slate palette in dark mode. */
+:root[data-theme="dark"] .dark\\:hover\\:bg-slate-700\\/80:hover {
+  background-color: #263d5a !important;
+}
+:root[data-theme="dark"] .dark\\:hover\\:border-slate-600:hover {
+  border-color: #496582 !important;
+}
+:root[data-theme="dark"] .dark\\:hover\\:text-white:hover {
+  color: #ffffff !important;
+}
+:root[data-theme="dark"] .dark\\:hover\\:bg-slate-800:hover {
+  background-color: #263d5a !important;
+}
+:root[data-theme="dark"] .dark\\:hover\\:ring-slate-700:hover {
+  --tw-ring-color: #496582 !important;
+}
