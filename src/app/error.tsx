@@ -1,7 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+
+const subscribeToLocale = () => () => {};
+const getLocaleSnapshot = (): "en" | "fa" =>
+    document.documentElement.lang === "fa" ? "fa" : "en";
+const getServerLocaleSnapshot = (): "en" => "en";
 
 export default function ErrorPage({
     error,
@@ -10,10 +15,11 @@ export default function ErrorPage({
     error: Error & { digest?: string };
     reset: () => void;
 }) {
-    const [locale, setLocale] = useState<"en" | "fa">("en");
-    useEffect(() => {
-        setLocale(document.documentElement.lang === "fa" ? "fa" : "en");
-    }, []);
+    const locale = useSyncExternalStore(
+        subscribeToLocale,
+        getLocaleSnapshot,
+        getServerLocaleSnapshot,
+    );
     const fa = locale === "fa";
     useEffect(() => {
         console.error("SkyCast route error:", error);
