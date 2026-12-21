@@ -109,11 +109,11 @@ export default function MapsPage() {
 
     return (
         <MainLayout searchQuery={query} setSearchQuery={setQuery} handleSearch={handleSearch}>
-            <div className="rounded-3xl bg-gradient-to-br from-[#f7faff] via-[#edf4ff] to-[#e4efff] p-3 font-sans text-[var(--ink)] shadow-sm sm:p-5 dark:text-slate-100 dark:from-[#14243a] dark:via-[#172b45] dark:to-[#1c3554] [&_button]:cursor-pointer">
-                <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="maps-page-shell rounded-[28px] border border-[#d9e5f3] bg-[#f5f8fc] p-3 font-sans text-[#182b45] shadow-[0_18px_50px_rgba(37,66,103,0.07)] sm:p-5 lg:p-6 dark:border-[#2b405b] dark:bg-[#101c2d] dark:text-[#e8f0fc] [&_button]:cursor-pointer">
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#dce6f1] pb-5 dark:border-[#2b405b]">
                     <div>
-                        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">{t("weatherMap")}</h1>
-                        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("searchOrSelectMap")}</p>
+                        <div className="flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-2xl border border-[#d8e5f4] bg-white text-[#426b9e] shadow-sm dark:border-[#344b68] dark:bg-[#1a2a40] dark:text-[#a8c9f4]"><MapPin size={20} strokeWidth={1.8} /></span><div><h1 className="text-2xl font-semibold tracking-tight text-[#172b46] dark:text-[#f0f5ff]">{t("weatherMap")}</h1><p className="mt-1 text-sm text-[#687b94] dark:text-[#a9bbd3]">{t("searchOrSelectMap")}</p></div></div>
+                        
                     </div>
                     <MapToolbar metric={metric} onChange={setLayer} />
                 </div>
@@ -140,11 +140,11 @@ export default function MapsPage() {
                         ))}
                     </div>
                 )}
-                <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
+                <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_310px]">
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
-                    <aside aria-live="polite" className="space-y-4">
-                        <div className="relative isolate overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 text-slate-900 shadow-sm shadow-slate-200/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:shadow-black/10">
+                    <aside aria-live="polite" className="maps-info-rail space-y-4">
+                        <div className="maps-weather-card relative isolate overflow-hidden rounded-[22px] border border-[#dce6f1] bg-white p-5 text-[#172b46] shadow-[0_8px_24px_rgba(33,62,99,0.06)] dark:border-[#30445e] dark:bg-[#17263a] dark:text-[#edf4ff] dark:shadow-black/20">
                             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 size-44 rounded-full bg-blue-400/10 blur-2xl dark:bg-blue-400/10" />
                             <div className="flex items-center gap-2.5">
                                 <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-300">
@@ -181,19 +181,19 @@ export default function MapsPage() {
                             )}
                         </div>
                         {current && data && (
-                            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/30 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/10">
+                            <div className="maps-conditions-card rounded-[22px] border border-[#dce6f1] bg-white p-5 shadow-[0_8px_24px_rgba(33,62,99,0.05)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
                                 <div className="flex items-center gap-2">
-                                    <span className="flex size-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><RotateCw size={15} /></span>
+                                    <span className="flex size-9 items-center justify-center rounded-xl border border-[#e1e9f2] bg-[#f4f7fb] text-[#587493] dark:border-[#344a65] dark:bg-[#20334c] dark:text-[#b6c9e2]"><RotateCw size={16} /></span>
                                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("currentConditions")}</h3>
                                 </div>
-                                <dl className="maps-current-conditions mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm [&_dd]:text-end [&_dd]:font-semibold [&_dd]:text-slate-900 [&_dt]:text-slate-500 dark:[&_dd]:!text-slate-100 dark:[&_dt]:text-slate-400">
+                                <dl className="maps-current-conditions mt-4 grid grid-cols-2 gap-x-3 gap-y-0 text-sm [&_dt]:border-b [&_dt]:border-[#edf1f6] [&_dt]:py-3 [&_dd]:border-b [&_dd]:border-[#edf1f6] [&_dd]:py-3 [&_dd]:text-end [&_dd]:font-semibold [&_dd]:tabular-nums [&_dd]:text-[#1b3555] [&_dt]:text-[#71839a] dark:[&_dt]:border-[#2a3e57] dark:[&_dd]:border-[#2a3e57] dark:[&_dd]:!text-[#f1f5fc] dark:[&_dt]:!text-[#aebfd5]">
                                     <dt>{t("temperature")}</dt><dd>{fmt.number(fmt.temp(current.temperature_2m))}{fmt.degree}</dd>
                                     <dt>{t("feelsLike")}</dt><dd>{fmt.number(fmt.temp(current.apparent_temperature))}{fmt.degree}</dd>
                                     <dt>{t("humidity")}</dt><dd>{fmt.number(current.relative_humidity_2m, 0)}%</dd>
                                     <dt>{t("wind")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
                                     <dt>{t("high")} / {t("low")}</dt><dd>{fmt.number(fmt.temp(data.daily.temperature_2m_max[0]))}° / {fmt.number(fmt.temp(data.daily.temperature_2m_min[0]))}°</dd>
                                 </dl>
-                                <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">{t("localTime")} · {new Date(current.time).toLocaleDateString(fmt.locale, { year: "numeric", month: "short", day: "numeric" }) + " " + fmt.time(current.time)}</p>
+                                <p className="mt-4 border-t border-[#e7edf4] pt-3 text-xs text-[#71839a] dark:border-[#2a3e57] dark:text-[#aebfd5]">{t("localTime")} · {new Date(current.time).toLocaleDateString(fmt.locale, { year: "numeric", month: "short", day: "numeric" }) + " " + fmt.time(current.time)}</p>
                             </div>
                         )}
                     </aside>
