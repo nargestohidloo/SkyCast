@@ -1,6 +1,5 @@
 "use client";
 
-import { usePreferences } from "@/hooks/usePreferences";
 import Link from "next/link";
 import { useState } from "react";
 import { LogOut } from "lucide-react";
@@ -11,7 +10,6 @@ import { useLocale } from "@/i18n/LocaleProvider";
 export default function AccountControls() {
     const user = useAccount();
     const { locale, t } = useLocale();
-    const fa = locale === "fa";
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState(false);
 
