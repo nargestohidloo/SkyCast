@@ -186,7 +186,7 @@ export default function MapsPage() {
                                     <span className="flex size-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><RotateCw size={15} /></span>
                                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("currentConditions")}</h3>
                                 </div>
-                                <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm [&_dd]:text-end [&_dd]:font-semibold [&_dt]:text-slate-500 dark:[&_dd]:text-slate-100 dark:[&_dt]:text-slate-400">
+                                <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm [&_dd]:text-end [&_dd]:font-semibold [&_dd]:text-slate-900 [&_dt]:text-slate-500 dark:[&_dd]:!text-slate-100 dark:[&_dt]:text-slate-400">
                                     <dt>{t("temperature")}</dt><dd>{fmt.number(fmt.temp(current.temperature_2m))}{fmt.degree}</dd>
                                     <dt>{t("feelsLike")}</dt><dd>{fmt.number(fmt.temp(current.apparent_temperature))}{fmt.degree}</dd>
                                     <dt>{t("humidity")}</dt><dd>{fmt.number(current.relative_humidity_2m, 0)}%</dd>
