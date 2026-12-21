@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { MapPin, X } from "lucide-react";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { getWeatherIcon } from "@/hooks/useWeather";
@@ -16,7 +17,7 @@ interface CitySearchModalProps {
 
 export default function CitySearchModal({ query, onClose, onViewed }: CitySearchModalProps) {
     const fmt = useWeatherFormat();
-    const { t } = useLocale();
+    const { t, locale } = useLocale();
     const dialog = useRef<HTMLDialogElement>(null);
     const [result, setResult] = useState<(CityWeatherData & {
         WeatherIcon: ReturnType<typeof getWeatherIcon>;
@@ -107,6 +108,14 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
                         <p className="text-sm text-slate-600">{message}</p>
                     )}
                 </div>
+                {result && (
+                    <Link
+                        href={`/${locale}/cities/${result.city.id}?name=${encodeURIComponent(result.city.name)}&country=${encodeURIComponent(result.city.country)}&lat=${result.city.latitude}&lon=${result.city.longitude}`}
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                    >
+                        {t("seeMore")}
+                    </Link>
+                )}
             </div>
         </dialog>
     );
