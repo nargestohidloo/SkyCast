@@ -132,10 +132,10 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
     }, [map, city, label]);
 
     return (
-        <div className="relative isolate h-[48dvh] min-h-80 overflow-hidden rounded-2xl bg-slate-100 xl:h-[65dvh]">
+        <div className="maps-leaflet-frame relative isolate h-[48dvh] min-h-80 overflow-hidden rounded-[24px] border border-[#d5e0ed] bg-[#e5edf6] shadow-[0_12px_30px_rgba(31,58,91,0.10)] xl:h-[65dvh] dark:border-[#30445e] dark:bg-[#15243a] dark:shadow-black/30">
             <div ref={container} className="h-full w-full" aria-label={t("weatherMapLabel")} />
             {map && <MapControls map={map} onHome={onHome} />}
-            {offline && <p role="status" className="absolute bottom-8 start-3 z-[500] rounded-lg bg-white p-2 text-xs shadow">{t("mapTilesUnavailable")} {t("searchCityAnyway")}</p>}
+            {offline && <p role="status" className="maps-offline-note absolute bottom-4 start-4 z-[500] rounded-xl border border-[#dce6f1] bg-white/95 px-3 py-2.5 text-xs font-medium text-[#526983] shadow-lg backdrop-blur-md dark:border-[#3a506b] dark:bg-[#17283e]/95 dark:text-[#d5e2f4]">{t("mapTilesUnavailable")} {t("searchCityAnyway")}</p>}
         </div>
     );
 }
