@@ -23,7 +23,7 @@ export default function SideBar() {
                 <Link
                     href={`/${locale}`}
                     aria-label="SkyCast home"
-                    className="flex items-center gap-3 rounded-2xl px-3 py-4 transition-colors hover:bg-blue-50/70 dark:hover:bg-slate-800/70"
+                    className="flex items-center gap-3 rounded-2xl px-3 py-4 transition-colors duration-200 hover:bg-blue-50/70 dark:hover:bg-slate-800 dark:hover:ring-1 dark:hover:ring-slate-700"
                 >
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-slate-800">
                         <Image
@@ -53,12 +53,17 @@ export default function SideBar() {
                             href={val.href}
                             aria-label={val.name}
                             aria-current={isActive ? "page" : undefined}
-                            className={`flex h-12 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-2 transition-all duration-200 lg:h-[50px] lg:flex-row lg:flex-none lg:justify-start lg:gap-3 lg:px-4 ${isActive
-                                ? "bg-blue-100 font-semibold text-blue-900 shadow-sm dark:bg-blue-500/15 dark:text-blue-300 dark:shadow-none"
-                                : "bg-transparent text-slate-600 hover:bg-blue-50 dark:text-slate-300 dark:hover:bg-slate-800"
+                            className={`group flex h-12 flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-transparent px-2 transition-all duration-200 lg:h-[50px] lg:flex-row lg:flex-none lg:justify-start lg:gap-3 lg:px-4 ${
+                                isActive
+                                    ? "bg-blue-100 font-semibold text-blue-900 shadow-sm dark:border-blue-400/20 dark:bg-blue-500/20 dark:text-blue-200 dark:shadow-none"
+                                    : "bg-transparent text-slate-600 hover:border-blue-100 hover:bg-blue-50 hover:text-blue-800 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-700/80 dark:hover:text-white"
                             }`}
                         >
-                            <Icon size={20} strokeWidth={isActive ? 2.3 : 1.9} />
+                            <Icon
+                                size={20}
+                                strokeWidth={isActive ? 2.3 : 1.9}
+                                className={isActive ? "" : "transition-colors group-hover:text-current"}
+                            />
                             <span className="text-[10px] sm:text-[11px] lg:text-[14px]">{val.name}</span>
                         </Link>
                     );
