@@ -144,7 +144,7 @@ export default function MapsPage() {
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
                     <aside aria-live="polite" className="maps-info-rail grid min-h-0 gap-3 xl:h-[65dvh] xl:grid-rows-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-                        <div className="maps-weather-card relative isolate flex min-h-0 flex-col justify-center overflow-hidden rounded-[20px] border border-[#dce6f1] bg-white p-4 text-[#172b46] shadow-[0_8px_24px_rgba(33,62,99,0.06)] dark:border-[#30445e] dark:bg-[#17263a] dark:text-[#edf4ff] dark:shadow-black/20">
+                        <div className="maps-weather-card relative isolate flex min-h-0 flex-col justify-start overflow-hidden rounded-[20px] border border-[#dce6f1] bg-white p-3 text-[#172b46] sm:p-4 shadow-[0_8px_24px_rgba(33,62,99,0.06)] dark:border-[#30445e] dark:bg-[#17263a] dark:text-[#edf4ff] dark:shadow-black/20">
                             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 size-44 rounded-full bg-blue-400/10 blur-2xl dark:bg-blue-400/10" />
                             <div className="flex items-center gap-2.5">
                                 <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-300">
@@ -157,7 +157,7 @@ export default function MapsPage() {
                                 <button aria-label={t("refreshWeather")} className="maps-refresh-button rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-blue-400/40 dark:hover:bg-blue-400/10 dark:hover:text-blue-300" onClick={() => selectCity({ ...city })}><RotateCw size={15} /></button>
                             </div>
                             {current ? (
-                                <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/80">
+                                <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/80">
                                     <div className="min-w-0">
                                         <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{metric === "temperature_2m" ? t("temperature") : metric === "relative_humidity_2m" ? t("humidity") : t("wind")}</p>
                                         <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums text-slate-950 dark:text-white">{label}</p>
@@ -181,7 +181,7 @@ export default function MapsPage() {
                             )}
                         </div>
                         {current && data && (
-                            <div className="maps-conditions-card flex min-h-0 flex-col justify-center overflow-hidden rounded-[20px] border border-[#dce6f1] bg-white p-4 shadow-[0_8px_24px_rgba(33,62,99,0.05)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
+                            <div className="maps-conditions-card flex min-h-0 flex-col justify-start rounded-[20px] border border-[#dce6f1] bg-white p-3 shadow-[0_8px_24px_rgba(33,62,99,0.05)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
                                 <div className="flex items-center gap-2">
                                     <span className="flex size-9 items-center justify-center rounded-xl border border-[#e1e9f2] bg-[#f4f7fb] text-[#587493] dark:border-[#344a65] dark:bg-[#20334c] dark:text-[#b6c9e2]"><RotateCw size={16} /></span>
                                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("currentConditions")}</h3>
@@ -193,7 +193,7 @@ export default function MapsPage() {
                                     <dt>{t("wind")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
                                     <dt>{t("high")} / {t("low")}</dt><dd>{fmt.number(fmt.temp(data.daily.temperature_2m_max[0]))}° / {fmt.number(fmt.temp(data.daily.temperature_2m_min[0]))}°</dd>
                                 </dl>
-                                <p className="mt-3 border-t border-[#e7edf4] pt-2 text-xs text-[#71839a] dark:border-[#2a3e57] dark:text-[#aebfd5]">{t("localTime")} · {new Date(current.time).toLocaleDateString(fmt.locale, { year: "numeric", month: "short", day: "numeric" }) + " " + fmt.time(current.time)}</p>
+                                <p className="mt-2 border-t border-[#e7edf4] pt-2 text-[11px] sm:mt-3 sm:text-xs text-[#71839a] dark:border-[#2a3e57] dark:text-[#aebfd5]">{t("localTime")} · {new Date(current.time).toLocaleDateString(fmt.locale, { year: "numeric", month: "short", day: "numeric" }) + " " + fmt.time(current.time)}</p>
                             </div>
                         )}
                     </aside>
