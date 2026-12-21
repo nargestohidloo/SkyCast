@@ -140,7 +140,7 @@ export default function PopularCityDetailsPage() {
                                 {weather.daily.time.map((date, index) => {
                                     const Icon = getWeatherIcon(weather.daily.weather_code[index], 1);
                                     const label = index === 0 ? text("Today", "امروز") : new Date(date + "T12:00:00").toLocaleDateString(fmt.locale, { weekday: "short", timeZone: weather.timezone });
-                                    return <article key={date} className="rounded-xl bg-slate-50 p-3 text-center"><p className="text-xs font-semibold text-slate-500">{label}</p><Icon size={24} className="mx-auto my-3 text-blue-500" /><p className="text-sm font-bold text-slate-800">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[index]))}°</p><p className="mt-1 text-xs text-slate-400">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[index]))}°</p><p className="mt-2 text-[10px] text-slate-500">{fmt.number(weather.daily.precipitation_sum[index])} {fmt.depth}</p></article>;
+                                    return <article key={date} className="rounded-xl bg-slate-50 p-3 text-center"><p className="text-xs font-semibold text-slate-500">{label}</p><Icon size={24} className="mx-auto my-3 text-blue-500" /><p className="text-sm font-bold text-slate-800">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[index]))}°</p><p className="mt-1 text-xs text-slate-400">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[index]))}°</p><p className="mt-2 text-[10px] text-slate-500">{fmt.number(weather.daily.precipitation_sum?.[index] ?? 0)} {fmt.depth}</p></article>;
                                 })}
                             </div>
                         </section>
