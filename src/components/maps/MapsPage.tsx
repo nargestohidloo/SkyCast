@@ -143,8 +143,8 @@ export default function MapsPage() {
                 <div className="grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_310px]">
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
-                    <aside aria-live="polite" className="maps-info-rail flex min-h-0 flex-col gap-3 xl:h-[65dvh]">
-                        <div className="maps-weather-card relative isolate flex min-h-0 flex-1 flex-col justify-center overflow-hidden rounded-[20px] border border-[#dce6f1] bg-white p-4 text-[#172b46] shadow-[0_8px_24px_rgba(33,62,99,0.06)] dark:border-[#30445e] dark:bg-[#17263a] dark:text-[#edf4ff] dark:shadow-black/20">
+                    <aside aria-live="polite" className="maps-info-rail grid min-h-0 gap-3 xl:h-[65dvh] xl:grid-rows-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+                        <div className="maps-weather-card relative isolate flex min-h-0 flex-col justify-center overflow-hidden rounded-[20px] border border-[#dce6f1] bg-white p-4 text-[#172b46] shadow-[0_8px_24px_rgba(33,62,99,0.06)] dark:border-[#30445e] dark:bg-[#17263a] dark:text-[#edf4ff] dark:shadow-black/20">
                             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 size-44 rounded-full bg-blue-400/10 blur-2xl dark:bg-blue-400/10" />
                             <div className="flex items-center gap-2.5">
                                 <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-300">
@@ -181,7 +181,7 @@ export default function MapsPage() {
                             )}
                         </div>
                         {current && data && (
-                            <div className="maps-conditions-card flex min-h-0 flex-1 flex-col justify-center rounded-[20px] border border-[#dce6f1] bg-white p-4 shadow-[0_8px_24px_rgba(33,62,99,0.05)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
+                            <div className="maps-conditions-card flex min-h-0 flex-col justify-center overflow-hidden rounded-[20px] border border-[#dce6f1] bg-white p-4 shadow-[0_8px_24px_rgba(33,62,99,0.05)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
                                 <div className="flex items-center gap-2">
                                     <span className="flex size-9 items-center justify-center rounded-xl border border-[#e1e9f2] bg-[#f4f7fb] text-[#587493] dark:border-[#344a65] dark:bg-[#20334c] dark:text-[#b6c9e2]"><RotateCw size={16} /></span>
                                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("currentConditions")}</h3>
