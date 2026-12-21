@@ -501,3 +501,20 @@ header form[role="search"] input[type="search"]:focus-visible {
 :root[data-theme="dark"] .city-current-weather-card .city-current-weather-meta strong {
   color: #f2f7ff;
 }
+
+
+/* City details: keep Sun & air surfaces dark in dark theme. */
+:root[data-theme="dark"] .city-sun-air-card {
+  background-color: #132137 !important;
+  border-color: #344764 !important;
+}
+:root[data-theme="dark"] .city-sun-air-tile {
+  background-color: #1b2b42 !important;
+  color: #e0eafb;
+}
+:root[data-theme="dark"] .city-sun-air-tile p {
+  color: #bdcfe7;
+}
+:root[data-theme="dark"] .city-sun-air-tile p.font-bold {
+  color: #f0f5ff;
+}
