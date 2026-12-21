@@ -51,9 +51,9 @@ export default function WeatherCard({ daily, selectedDay }: WeatherCardProps) {
                 </div>
 
                 {/* Sunset */}
-                <div className="flex h-[76px] items-center gap-3 rounded-2xl border border-blue-50 bg-white px-3 shadow-sm sm:gap-4 sm:px-4">
+                <div className="sun-times-tile flex h-[76px] items-center gap-3 rounded-2xl border border-blue-50 bg-white px-3 shadow-sm sm:gap-4 sm:px-4">
 
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-500 sm:h-12 sm:w-12">
+                    <div className="sun-times-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-500 sm:h-12 sm:w-12">
                         <Sunset size={26} />
                     </div>
 
