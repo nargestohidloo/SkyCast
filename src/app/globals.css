@@ -411,3 +411,77 @@ header form[role="search"] input[type="search"]:focus-visible {
 :root[data-theme="dark"] textarea::placeholder {
   color: #91a7c3;
 }
+
+
+/* Dark-mode consistency pass: cover the slate utility surfaces used across pages. */
+:root[data-theme="dark"] {
+  --color-slate-50: #17263b;
+  --color-slate-100: #20324a;
+  --color-slate-200: #344764;
+  --color-slate-300: #627895;
+  --color-slate-400: #91a7c3;
+  --color-slate-500: #adc0d9;
+  --color-slate-600: #bdcfe7;
+  --color-slate-700: #cfdef2;
+  --color-slate-800: #e0eafb;
+  --color-slate-900: #f0f5ff;
+  --color-blue-50: #192f4c;
+  --color-blue-100: #244364;
+  --color-blue-200: #32507a;
+  --color-indigo-50: #252b4b;
+  --color-indigo-100: #303b61;
+  --color-indigo-200: #40517b;
+}
+
+:root[data-theme="dark"] :is(
+  .bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/70, .bg-slate-100,
+  .bg-blue-50, .bg-blue-50\/50, .bg-blue-50\/70, .bg-indigo-50,
+  .bg-gray-50, .bg-gray-100
+) {
+  background-color: #17263b;
+}
+:root[data-theme="dark"] :is(
+  .border-slate-50, .border-slate-100, .border-slate-200, .border-blue-100,
+  .border-blue-200, .border-gray-100, .border-gray-200
+) {
+  border-color: #344764;
+}
+:root[data-theme="dark"] :is(
+  .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+  .divide-slate-200 > :not([hidden]) ~ :not([hidden])
+) {
+  border-color: #344764;
+}
+:root[data-theme="dark"] :is(.text-slate-300, .text-slate-400) {
+  color: #91a7c3;
+}
+:root[data-theme="dark"] :is(.text-slate-500, .text-slate-600) {
+  color: #bdcfe7;
+}
+:root[data-theme="dark"] :is(.text-slate-700, .text-slate-800, .text-slate-900) {
+  color: #e0eafb;
+}
+:root[data-theme="dark"] :is(.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl) {
+  --tw-shadow-color: rgb(0 0 0 / 0.22);
+}
+:root[data-theme="dark"] .bg-gradient-to-br.from-slate-50,
+:root[data-theme="dark"] .bg-gradient-to-b.from-slate-50 {
+  --tw-gradient-from: #17263b var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(23 38 59 / 0) var(--tw-gradient-to-position);
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background-color: #17263b;
+  border-color: #344764;
+}
+:root[data-theme="dark"] input[type="checkbox"],
+:root[data-theme="dark"] input[type="radio"] {
+  accent-color: #60a5fa;
+}
+:root[data-theme="dark"] [role="dialog"],
+:root[data-theme="dark"] dialog {
+  background-color: #132137;
+  border-color: #344764;
+  color: #e0eafb;
+}
