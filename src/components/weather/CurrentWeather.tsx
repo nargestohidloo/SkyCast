@@ -77,7 +77,7 @@ export default function CurrentWeather({
     //         apparentTemperatures.length
     //     );
     const fmt = useWeatherFormat();
-    const { t, text } = useLocale();
+    const { t, text, locale } = useLocale();
     const isToday = selectedDay === 0;                                                                       
     const selectedDate = daily?.time[selectedDay];
 
