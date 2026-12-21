@@ -7,6 +7,7 @@ import { getAirQuality, getWeather, searchCities } from "@/services/weather";
 import type { AirQuality, HourlyAQI, MyCity, WeatherApiData } from "../types/types";
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Moon, Sun, } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 // انتخاب آیکون متناسب با وضعیت آب‌وهوا
 export function getWeatherIcon(code: number, isDay?: number): LucideIcon {
@@ -61,6 +62,7 @@ export function getWeatherIcon(code: number, isDay?: number): LucideIcon {
 }
 
 export function useWeather(includeAir = true) {
+    const { t } = useLocale();
     const userId = useAccount()?.id;
     const [city, setCity] = useState<MyCity>();
     const [data, setData] = useState<WeatherApiData>();
@@ -80,11 +82,15 @@ export function useWeather(includeAir = true) {
         const id = ++request.current;
         setLoading(true);
         setError("");
+        setAir(undefined);
+        setAirLoading(includeAir);
+        const airId = ++airRequest.current;
         try {
             const location = typeof target === "string" ? (await searchCities(target))[0] : target;
             if (request.current !== id) return;
             if (!location) {
-                setError("City not found. Try a different name.");
+                setError(t("cityNotFoundError"));
+                setAirLoading(false);
                 return;
             }
             const weather = await getWeather(location.latitude, location.longitude);
@@ -92,21 +98,23 @@ export function useWeather(includeAir = true) {
             setCity(location);
             setData(weather);
             setIsCityModalOpen(false);
-            setAir(undefined);
             if (includeAir) {
-                const airId = ++airRequest.current;
-                setAirLoading(true);
                 getAirQuality(location.latitude, location.longitude)
                     .then(result => { if (airRequest.current === airId) setAir(result); })
                     .catch(() => { if (airRequest.current === airId) setAir(undefined); })
                     .finally(() => { if (airRequest.current === airId) setAirLoading(false); });
+            } else {
+                setAirLoading(false);
             }
         } catch {
-            if (request.current === id) setError("Weather unavailable. Check your connection and try again.");
+            if (request.current === id) {
+                setError(t("weatherRequestFailed"));
+                setAirLoading(false);
+            }
         } finally {
             if (request.current === id) setLoading(false);
         }
-    }, [includeAir]);
+    }, [includeAir, t]);
 
     useEffect(() => {
         const timer = setTimeout(() => load(readPreferences(userId).home), 0);

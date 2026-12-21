@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Map as LeafletMap } from "leaflet";
 import type { City } from "@/types/types";
 import MapControls from "./MapControls";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 interface WeatherMapProps {
     city: City;
@@ -14,6 +15,7 @@ interface WeatherMapProps {
 }
 
 export default function WeatherMap({ city, label, zoom, onSelect, onHome }: WeatherMapProps) {
+    const { t } = useLocale();
     const container = useRef<HTMLDivElement>(null);
     const [map, setMap] = useState<LeafletMap>();
     const [offline, setOffline] = useState(false);
@@ -44,7 +46,7 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
                         `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=10&addressdetails=1`
                     );
 
-                    if (!response.ok) throw new Error("Location lookup failed");
+                    if (!response.ok) throw new Error(t("noMatchingLocation"));
 
                     const result = await response.json();
                     if (cancelled || id !== lookupId) return;
@@ -57,7 +59,7 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
                         address.municipality ||
                         address.county ||
                         address.state ||
-                        "Unknown location";
+                        t("unknownLocation");
 
                     onSelect({
                         id: 0,
@@ -70,7 +72,7 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
                     if (!cancelled && id === lookupId) {
                         onSelect({
                             id: 0,
-                            name: "Selected location",
+                            name: t("selectedLocation"),
                             country: "",
                             latitude: lat,
                             longitude: lng
@@ -88,7 +90,7 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
             observer?.disconnect();
             instance?.remove();
         };
-    }, [onSelect]);
+    }, [onSelect, t]);
 
     useEffect(() => {
         if (!map) return;
@@ -131,9 +133,9 @@ export default function WeatherMap({ city, label, zoom, onSelect, onHome }: Weat
 
     return (
         <div className="relative isolate h-[48dvh] min-h-80 overflow-hidden rounded-2xl bg-slate-100 xl:h-[65dvh]">
-            <div ref={container} className="h-full w-full" aria-label="Weather map" />
+            <div ref={container} className="h-full w-full" aria-label={t("weatherMapLabel")} />
             {map && <MapControls map={map} onHome={onHome} />}
-            {offline && <p role="status" className="absolute bottom-8 left-3 z-[500] rounded-lg bg-white p-2 text-xs shadow">Map tiles unavailable. You can still search for a city.</p>}
+            {offline && <p role="status" className="absolute bottom-8 start-3 z-[500] rounded-lg bg-white p-2 text-xs shadow">{t("mapTilesUnavailable")} {t("searchCityAnyway")}</p>}
         </div>
     );
 }

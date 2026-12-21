@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { MapPin, X } from "lucide-react";
@@ -6,6 +6,7 @@ import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { getWeatherIcon } from "@/hooks/useWeather";
 import { getWeather, searchCities } from "@/services/weather";
 import type { City, CityWeatherData } from "@/types/types";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 interface CitySearchModalProps {
     query: string | City;
@@ -15,11 +16,12 @@ interface CitySearchModalProps {
 
 export default function CitySearchModal({ query, onClose, onViewed }: CitySearchModalProps) {
     const fmt = useWeatherFormat();
+    const { t } = useLocale();
     const dialog = useRef<HTMLDialogElement>(null);
     const [result, setResult] = useState<(CityWeatherData & {
         WeatherIcon: ReturnType<typeof getWeatherIcon>;
     }) | null>(null);
-    const [message, setMessage] = useState("Searching…");
+    const [message, setMessage] = useState(t("searching"));
 
     useEffect(() => {
         const modal = dialog.current;
@@ -38,7 +40,7 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
                     city = query;
                 }
                 if (!city) {
-                    setMessage("No matching location found. Try another name.");
+                    setMessage(t("noMatchingLocation"));
                     return;
                 }
 
@@ -48,7 +50,7 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
                 setResult({ ...weather, city, WeatherIcon: getWeatherIcon(weather_code, is_day) });
                 onViewed(city);
             } catch {
-                if (!closed) setMessage("Couldn’t load weather. Please try again.");
+                if (!closed) setMessage(t("weatherLoadFailed"));
             }
         }
 
@@ -57,7 +59,7 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
             closed = true;
             modal?.close();
         };
-    }, [query, onViewed]);
+    }, [query, onViewed, t]);
 
     const current = result?.current;
 
@@ -77,7 +79,7 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
                     <h2 id="location-title" className="flex-1 wrap-anywhere text-lg font-semibold">
                         {result?.city.name ?? (typeof query === "string" ? query : query.name)}
                     </h2>
-                    <button onClick={onClose} aria-label="Close" className="rounded-full p-2 hover:bg-blue-50">
+                    <button onClick={onClose} aria-label={t("close")} className="rounded-full p-2 hover:bg-blue-50">
                         <X size={20} />
                     </button>
                 </div>
@@ -88,17 +90,17 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
                             <div className="flex items-center justify-between gap-3 rounded-2xl bg-linear-to-br from-blue-700 to-sky-500 p-5 text-white">
                                 <div>
                                     <p className="text-sm text-blue-50">{result.city.country}</p>
-                                    <p className="text-4xl font-semibold">{fmt.temp(current.temperature_2m)}{fmt.degree}</p>
-                                    <p className="text-sm">Feels like {fmt.temp(current.apparent_temperature)}{fmt.degree}</p>
+                                    <p className="text-4xl font-semibold">{fmt.number(fmt.temp(current.temperature_2m))}{fmt.degree}</p>
+                                    <p className="text-sm">{t("feelsLike")} {fmt.number(fmt.temp(current.apparent_temperature))}{fmt.degree}</p>
                                 </div>
                                 <result.WeatherIcon size={56} strokeWidth={1.5} />
                             </div>
-                            <dl className="mt-4 grid grid-cols-2 gap-3 wrap-anywhere text-sm [&_dt]:text-slate-500 [&_dd]:text-right">
-                                <dt>Humidity</dt><dd>{current.relative_humidity_2m}%</dd>
-                                <dt>Wind speed</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
-                                <dt>Time zone</dt><dd>{result.timezone}</dd>
-                                <dt>Coordinates</dt>
-                                <dd>{result.city.latitude.toFixed(2)}, {result.city.longitude.toFixed(2)}</dd>
+                            <dl className="mt-4 grid grid-cols-2 gap-3 wrap-anywhere text-sm [&_dt]:text-slate-500 [&_dd]:text-end">
+                                <dt>{t("humidity")}</dt><dd>{fmt.number(current.relative_humidity_2m, 0)}%</dd>
+                                <dt>{t("windSpeed")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
+                                <dt>{t("timeZone")}</dt><dd>{result.timezone}</dd>
+                                <dt>{t("coordinates")}</dt>
+                                <dd>{fmt.number(result.city.latitude, 2)}, {fmt.number(result.city.longitude, 2)}</dd>
                             </dl>
                         </>
                     ) : (

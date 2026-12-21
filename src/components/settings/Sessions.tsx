@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import { Monitor, Smartphone } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { Notice, Panel, Row, secondary, useSettings } from "./Shared";
 
 export type Login = { device: string; signedIn: number };
@@ -11,14 +12,15 @@ export async function getLogins(): Promise<Login[]> {
     return response.json();
 }
 
-function deviceName(agent: string) {
+function deviceName(agent: string, unknownLabel: string) {
     const os = agent.match(/Android|iPhone|iPad|Windows|Macintosh|Linux/)?.[0];
     const browser = agent.includes("Edg/") ? "Edge" : agent.match(/Chrome|Firefox|Safari/)?.[0];
-    return [browser, os].filter(Boolean).join(" · ") || "Unknown device";
+    return [browser, os].filter(Boolean).join(" · ") || unknownLabel;
 }
 
 export default function Sessions() {
     const { t, fa, settings } = useSettings();
+    const { locale } = useLocale();
     const { data } = authClient.useSession();
     const [sessions, setSessions] = useState<(typeof authClient.$Infer.Session.session)[]>([]);
     const [logins, setLogins] = useState<Login[]>([]);
@@ -45,7 +47,7 @@ export default function Sessions() {
         try {
             const result = token ? await authClient.revokeSession({ token }) : await authClient.revokeSessions();
             if (result.error) throw new Error();
-            if (!token) window.location.replace("/account?mode=login");
+            if (!token) window.location.replace(`/${locale}/account?mode=login`);
             else setRevision(n => n + 1);
         } catch { setFailed(true); }
         finally { setBusy(false); }
@@ -59,7 +61,7 @@ export default function Sessions() {
         <>
             <Panel title={t("Active devices", "دستگاه‌های فعال")} description={t("Each entry is a signed-in browser session.", "هر ردیف یک نشست مرورگر است.")}>
                 {sessions.map(session => (
-                    <Row key={session.id} title={deviceName(session.userAgent || "")} text={date(session.createdAt)}>
+                    <Row key={session.id} title={deviceName(session.userAgent || "", t("Unknown device", "دستگاه نامشخص"))} text={date(session.createdAt)}>
                         {session.id === currentId ? <span className="text-sm text-blue-600">{t("This device", "این دستگاه")}</span> :
                             <button className={secondary} disabled={busy} onClick={() => revoke(session.token)}>{t("Sign out", "خروج")}</button>}
                     </Row>
@@ -72,7 +74,7 @@ export default function Sessions() {
                 <ul className="max-h-60 divide-y divide-slate-100 overflow-auto">
                     {logins.map(({ device, signedIn }, i) => <li key={i} className="flex flex-wrap items-center gap-2 py-3 text-sm">
                         {/Android|iPhone|iPad/.test(device) ? <Smartphone size={17} /> : <Monitor size={17} />}
-                        {deviceName(device)}<span className="ms-auto text-xs text-slate-500">{date(signedIn)}</span>
+                        {deviceName(device, t("Unknown device", "دستگاه نامشخص"))}<span className="ms-auto text-xs text-slate-500">{date(signedIn)}</span>
                     </li>)}
                 </ul>
             </Panel>

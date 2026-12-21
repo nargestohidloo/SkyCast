@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { storageKey, useAccount } from "@/components/account/AccountProvider";
@@ -9,6 +9,7 @@ import SearchCities from "./SearchCities";
 import AddCityModal from "./AddCityModal";
 import type { City, CityWeatherData } from "@/types/types";
 import { getWeather, searchCities } from "@/services/weather";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 interface CitiesPageProps {
     recentCities: City[];
@@ -20,6 +21,7 @@ function uniqueCities(items: CityWeatherData[]) {
 }
 
 export default function CitiesPage({ recentCities, onSelectCity }: CitiesPageProps) {
+    const { t } = useLocale();
     const userId = useAccount()?.id;
     const savedKey = storageKey("cities", userId);
     const favoritesKey = storageKey("cities2", userId);
@@ -78,7 +80,7 @@ export default function CitiesPage({ recentCities, onSelectCity }: CitiesPagePro
     }
 
     function removeCity(city: City) {
-        if (!window.confirm(`Remove ${city.name} from saved cities and favorites?`)) return;
+        if (!window.confirm(t("removeCityConfirm").replace("{city}", city.name))) return;
         setCities(previous => previous.filter(entry => entry.city.id !== city.id));
         setFavorites(previous => previous.filter(entry => entry.city.id !== city.id));
     }
@@ -92,18 +94,18 @@ export default function CitiesPage({ recentCities, onSelectCity }: CitiesPagePro
 
     async function quickAdd(name: string) {
         const [city] = await searchCities(name);
-        if (!city) return "No city found. Try another name.";
+        if (!city) return t("noCityFound");
         const weather = await getWeather(city.latitude, city.longitude);
         const item = { ...weather, city };
         handleAddCity(item);
         setFavorites(previous => uniqueCities([...previous, item]));
-        return city.name + " saved to favorites.";
+        return t("savedCityNotice").replace("{city}", city.name);
     }
 
     return (
         <div className="space-y-6 font-sans text-[var(--ink)] sm:space-y-7 [&_button:enabled]:cursor-pointer">
             <CitiesBanner onAddCity={setIsOpen} />
-            {storageError && <p role="alert">Browser storage unavailable. Changes are temporary.</p>}
+            {storageError && <p role="alert">{t("browserStorageUnavailable")}</p>}
             <RecentlyCities cities={recentCities} onSelectCity={onSelectCity} />
             <CityList onRemove={removeCity} data={cities} favorites={favorites}
                 onToggle={toggleFavorite} onSelectCity={onSelectCity} />

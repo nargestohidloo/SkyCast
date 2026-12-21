@@ -3,6 +3,7 @@
 
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import type { DailyWeather } from "@/types/types";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { Droplets } from "lucide-react";
 
 type PrecipitationLevelsProps = {
@@ -10,6 +11,7 @@ type PrecipitationLevelsProps = {
 };
 
 export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps) {
+    const { text } = useLocale();
 
     const fmt = useWeatherFormat();
     const precipitation = daily?.precipitation_sum?.map(fmt.rain);
@@ -43,10 +45,10 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
 
                 <div className="min-w-0">
                     <h2 className="text-sm font-semibold text-slate-800 sm:text-base">
-                        Precipitation Levels
+                        {text("Precipitation Levels", "میزان بارش")}
                     </h2>
                     <p className="text-[10px] text-slate-400 sm:text-xs">
-                        Weekly precipitation forecast ({fmt.depth})
+                        {text("Weekly precipitation forecast", "پیش‌بینی بارش هفتگی")} ({fmt.depth})
                     </p>
                 </div>
             </div>
@@ -57,7 +59,7 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
                 {/* Percentage Labels */}
                 <div className="mb-5 flex h-35 shrink-0 flex-col justify-between text-[9px] text-slate-500 sm:text-[10px]">
                     {[1, .75, .5, .25, 0].map(factor => (
-                        <span key={factor}>{Number((maxPrecipitation * factor).toFixed(2))}</span>
+                        <span key={factor}>{fmt.number(Number((maxPrecipitation * factor).toFixed(2)), 2)}</span>
                     ))}
                 </div>
 
@@ -71,7 +73,7 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
                                 key={val.id}
                                 className="flex min-w-0 flex-1 justify-center text-[9px] font-semibold text-slate-600 sm:text-[10px]"
                             >
-                                {val.precipitation ?? 0}
+                                {fmt.number(val.precipitation ?? 0, 2)}
                                 <span className="ml-0.5 hidden pl-0.5 text-[10px] text-slate-400 sm:inline">
                                     {fmt.depth}
                                 </span>

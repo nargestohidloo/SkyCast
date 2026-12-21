@@ -5,6 +5,7 @@ import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { ForecastProps } from "@/types/types";
 import { CalendarDays } from "lucide-react";
 import { useState } from "react";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function Forecast({
     daily,
@@ -14,6 +15,7 @@ export default function Forecast({
 }: ForecastProps) {
 
     const fmt = useWeatherFormat();
+    const { t } = useLocale();
     const MyData = daily?.time.map((day, index) => {
         const date = new Date(day + "T12:00");
         return {
@@ -32,10 +34,10 @@ export default function Forecast({
         if (val === undefined) return "--";
 
         if (tempUnit === "C") {
-            return Math.round(val);
+            return fmt.number(Math.round(val), 0);
         }
 
-        return Math.round(val * 1.8 + 32);
+        return fmt.number(Math.round(val * 1.8 + 32), 0);
     }
 
     return (
@@ -51,10 +53,10 @@ export default function Forecast({
 
                     <div className="min-w-0">
                         <h2 className="text-base font-bold text-slate-800">
-                            7-Day Forecast
+                            {t("sevenDayForecast")}
                         </h2>
                         <p className="mt-1 text-xs text-slate-400">
-                            Daily weather overview
+                            {t("dailyWeatherOverview")}
                         </p>
                     </div>
                 </div>

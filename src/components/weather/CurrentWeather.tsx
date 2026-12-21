@@ -2,6 +2,7 @@
 "use client";
 import { MapPin, Wind, Droplets, Sunrise, Sunset, Search, CloudSun } from "lucide-react";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
+import { useLocale } from "@/i18n/LocaleProvider";
 import type { CurrentWeatherProps } from "@/types/types";
 
 export default function CurrentWeather({
@@ -37,6 +38,7 @@ export default function CurrentWeather({
     //         apparentTemperatures.length
     //     );
     const fmt = useWeatherFormat();
+    const { t } = useLocale();
     const isToday = selectedDay === 0;                                                                       
     const selectedDate = daily?.time[selectedDay];
 
@@ -67,27 +69,35 @@ export default function CurrentWeather({
 
     const windSpeed = isToday
         ? weather?.wind_speed_10m ?? "--"
-        : hourly?.wind_speed_10m[selectedIndex] ?? "--";
+        : selectedIndex >= 0
+            ? hourly?.wind_speed_10m[selectedIndex] ?? "--"
+            : "--";
 
     const windDirection = isToday
         ? weather?.wind_direction_10m ?? "--"
-        : hourly?.wind_direction_10m[selectedIndex] ?? "--";
+        : selectedIndex >= 0
+            ? hourly?.wind_direction_10m[selectedIndex] ?? "--"
+            : "--";
 
     const humidity = isToday
         ? weather?.relative_humidity_2m ?? "--"
-        : hourly?.relative_humidity_2m[selectedIndex] ?? "--";
+        : selectedIndex >= 0
+            ? hourly?.relative_humidity_2m[selectedIndex] ?? "--"
+            : "--";
 
     const temperature = isToday
         ? weather?.temperature_2m ?? "--"
-        : hourly?.temperature_2m[selectedIndex] ?? "--";
+        : selectedIndex >= 0
+            ? hourly?.temperature_2m[selectedIndex] ?? "--"
+            : "--";
 
 
 
     const MyData = [
-        { id: 1, name: "Wind", title: `${typeof windSpeed === "number" ? fmt.wind(windSpeed) : "--"}`, des: `${windDirection}°`, icon: Wind },
-        { id: 2, name: "Humidity", title: `${humidity} %`, icon: Droplets },
-        { id: 3, name: "Sunrise", title: `${fmt.time(daily?.sunrise[selectedDay])}`, icon: Sunrise },
-        { id: 4, name: "Sunset", title: `${fmt.time(daily?.sunset[selectedDay])}`, icon: Sunset },
+        { id: 1, name: t("wind"), title: `${typeof windSpeed === "number" ? fmt.wind(windSpeed) : "--"}`, des: `${typeof windDirection === "number" ? fmt.number(windDirection, 0) : windDirection}°`, icon: Wind },
+        { id: 2, name: t("humidity"), title: `${typeof humidity === "number" ? fmt.number(humidity, 0) : humidity} %`, icon: Droplets },
+        { id: 3, name: t("sunrise"), title: `${fmt.time(daily?.sunrise[selectedDay])}`, icon: Sunrise },
+        { id: 4, name: t("sunset"), title: `${fmt.time(daily?.sunset[selectedDay])}`, icon: Sunset },
     ];
 
     const time = daily?.time[selectedDay] ?
@@ -121,10 +131,10 @@ export default function CurrentWeather({
                     </div>
 
                     <h3 className="text-base font-semibold tracking-wide text-slate-800">
-                        Preparing your forecast
+                        {t("preparingForecast")}
                     </h3>
                     <p className="mt-2 text-xs text-slate-500">
-                        Fetching live weather data...
+                        {t("fetchingWeather")}
                     </p>
 
                     <div className="mt-6 h-1.5 w-48 overflow-hidden rounded-full bg-blue-100">
@@ -154,7 +164,7 @@ export default function CurrentWeather({
                         </h2>
 
                         <p className="mt-1 text-xs text-slate-400">
-                            {time}{!isToday && " · " + fmt.time(selectedTime) + " local"}
+                            {time}{!isToday && " · " + fmt.time(selectedTime) + " " + t("localTime")}
                         </p>
                     </div>
                 </div>
@@ -164,28 +174,28 @@ export default function CurrentWeather({
                     className="flex shrink-0 items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-2 text-[11px] text-blue-600 transition hover:bg-blue-100 sm:px-4 sm:text-xs"
                 >
                     <MapPin size={15} />
-                    Change city
+                    {t("changeCity")}
                 </button>
 
                 {isCityModalOpen && (
-                    <div className="absolute right-4 top-[75px] z-20 flex w-[calc(100%-2rem)] items-center gap-2 rounded-xl border border-slate-100 bg-white p-2 text-[12px] shadow-lg sm:right-6 sm:w-auto">
+                    <div className="absolute end-4 top-[75px] z-20 flex w-[calc(100%-2rem)] items-center gap-2 rounded-xl border border-slate-100 bg-white p-2 text-[12px] shadow-lg sm:end-6 sm:w-auto">
                         <input
                             className="min-w-0 flex-1 outline-none"
                             value={searchQuery}
                             type="text"
-                            aria-label="Change city"
+                            aria-label={t("changeCity")}
                             onKeyDown={event => {
                                 if (event.key === "Enter") handleSearch?.();
                                 if (event.key === "Escape") setIsCityModalOpen?.(false);
                             }}
                             onChange={(e) => setSearchQuery?.(e.target.value)}
-                            placeholder="Search city..."
+                            placeholder={t("searchCity")}
                         />
 
                         <button
                             onClick={handleSearch}
                             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:shadow-md active:scale-90"
-                            aria-label="Search"
+                            aria-label={t("search")}
                         >
                             <Search size={16} strokeWidth={2.2} />
                         </button>
@@ -206,22 +216,22 @@ export default function CurrentWeather({
 
                 <div className="flex min-w-0 flex-col">
                     <h1 className="text-5xl leading-none tracking-tight text-slate-800 sm:text-6xl">
-                        {typeof temperature === "number" ? fmt.temp(temperature) : "--"}{fmt.degree}
+                        {typeof temperature === "number" ? fmt.number(fmt.temp(temperature)) : "--"}{fmt.degree}
                     </h1>
 
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:gap-3 sm:text-sm">
                         <span>
-                            Feels like {typeof feelsLike === "number" ? fmt.temp(feelsLike) : "--"}°
+                            {t("feelsLike")} {typeof feelsLike === "number" ? fmt.number(fmt.temp(feelsLike)) : "--"}°
                         </span>
 
                         <span className="text-slate-300">·</span>
 
                         <span>
-                            H: {fmt.temp(daily.temperature_2m_max[selectedDay])}°
+                            {t("high")}: {fmt.number(fmt.temp(daily.temperature_2m_max[selectedDay]))}°
                         </span>
 
                         <span>
-                            L: {fmt.temp(daily.temperature_2m_min[selectedDay])}°
+                            {t("low")}: {fmt.number(fmt.temp(daily.temperature_2m_min[selectedDay]))}°
                         </span>
                     </div>
                 </div>

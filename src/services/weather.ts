@@ -1,43 +1,162 @@
-import type { City } from "@/types/types";
+import type {
+    AirQuality,
+    City,
+    HourlyAQI,
+    WeatherApiData,
+} from "@/types/types";
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null;
+}
+
+function isNumberArray(value: unknown): value is number[] {
+    return Array.isArray(value) && value.every(item => typeof item === "number" && Number.isFinite(item));
+}
+
+function isStringArray(value: unknown): value is string[] {
+    return Array.isArray(value) && value.every(item => typeof item === "string");
+}
+
+function isNullableNumberArray(value: unknown): value is (number | null)[] {
+    return Array.isArray(value) && value.every(item =>
+        item === null || (typeof item === "number" && Number.isFinite(item))
+    );
+}
+
+function validateCoordinates(latitude: number, longitude: number) {
+    if (
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude) ||
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180
+    ) {
+        throw new Error("Invalid geographic coordinates");
+    }
+}
 
 export async function searchCities(city: string): Promise<City[]> {
+    const query = city.trim();
+    if (!query) return [];
+
     const response = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&language=en&format=json`
-    );
-    if (!response.ok) {
-        throw new Error("Failed to search cities");
-    }
-    const data = await response.json();
-    return data.results ?? [];
-}
-
-
-
-export async function getWeather(latitude: number, longitude: number) {
-    const response = await fetch(
-        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,precipitation_sum,uv_index_max&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m&forecast_days=7&timezone=auto`
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=en&format=json`,
+        { signal: AbortSignal.timeout(15000) }
     );
 
     if (!response.ok) {
-        throw new Error("Failed to fetch weather data");
+        throw new Error(`City search failed (${response.status})`);
     }
 
-    const data = await response.json();
-    return data;
-}
+    const payload: unknown = await response.json();
+    if (!isRecord(payload) || !Array.isArray(payload.results)) return [];
 
-export async function getAirQuality(latitude: number, longitude: number) {
-    const response = await fetch(
-        `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=european_aqi,uv_index&timezone=auto&hourly=european_aqi&forecast_days=7`
+    return payload.results.filter((result): result is City =>
+        isRecord(result) &&
+        Number.isInteger(result.id) &&
+        typeof result.name === "string" &&
+        typeof result.country === "string" &&
+        typeof result.latitude === "number" &&
+        Number.isFinite(result.latitude) &&
+        typeof result.longitude === "number" &&
+        Number.isFinite(result.longitude)
     );
-    if (!response.ok) {
-        throw new Error("Failed to fetch air quality data");
-    }
-    const data = await response.json();
-    return data;
-
 }
 
+export async function getWeather(latitude: number, longitude: number): Promise<WeatherApiData> {
+    validateCoordinates(latitude, longitude);
 
+    const params = new URLSearchParams({
+        latitude: String(latitude),
+        longitude: String(longitude),
+        current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m",
+        daily: "weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,precipitation_sum,uv_index_max",
+        hourly: "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m",
+        forecast_days: "7",
+        timezone: "auto",
+    });
 
+    const response = await fetch(
+        `https://api.open-meteo.com/v1/forecast?${params.toString()}`,
+        { signal: AbortSignal.timeout(15000) }
+    );
 
+    if (!response.ok) {
+        throw new Error(`Weather request failed (${response.status})`);
+    }
+
+    const payload: unknown = await response.json();
+    if (
+        !isRecord(payload) ||
+        !isRecord(payload.current) ||
+        !isRecord(payload.daily) ||
+        !isRecord(payload.hourly) ||
+        typeof payload.timezone !== "string" ||
+        typeof payload.current.time !== "string" ||
+        !Number.isFinite(payload.current.temperature_2m) ||
+        !Number.isFinite(payload.current.relative_humidity_2m) ||
+        !Number.isFinite(payload.current.apparent_temperature) ||
+        !Number.isFinite(payload.current.is_day) ||
+        !Number.isFinite(payload.current.weather_code) ||
+        !Number.isFinite(payload.current.wind_speed_10m) ||
+        !Number.isFinite(payload.current.wind_direction_10m) ||
+        !isStringArray(payload.daily.time) ||
+        !isNumberArray(payload.daily.weather_code) ||
+        !isNumberArray(payload.daily.temperature_2m_max) ||
+        !isNumberArray(payload.daily.temperature_2m_min) ||
+        !isNumberArray(payload.daily.apparent_temperature_max) ||
+        !isNumberArray(payload.daily.apparent_temperature_min) ||
+        !isStringArray(payload.daily.sunrise) ||
+        !isStringArray(payload.daily.sunset) ||
+        !isNumberArray(payload.daily.precipitation_sum) ||
+        !isNumberArray(payload.daily.uv_index_max) ||
+        !isStringArray(payload.hourly.time) ||
+        !isNumberArray(payload.hourly.temperature_2m) ||
+        !isNumberArray(payload.hourly.apparent_temperature) ||
+        !isNumberArray(payload.hourly.relative_humidity_2m) ||
+        !isNumberArray(payload.hourly.wind_speed_10m) ||
+        !isNumberArray(payload.hourly.wind_direction_10m)
+    ) {
+        throw new Error("Weather API returned an invalid response");
+    }
+
+    return payload as unknown as WeatherApiData;
+}
+
+export async function getAirQuality(latitude: number, longitude: number): Promise<{ current: AirQuality; hourly: HourlyAQI }> {
+    validateCoordinates(latitude, longitude);
+
+    const params = new URLSearchParams({
+        latitude: String(latitude),
+        longitude: String(longitude),
+        current: "european_aqi,uv_index",
+        timezone: "auto",
+        hourly: "european_aqi",
+        forecast_days: "7",
+    });
+
+    const response = await fetch(
+        `https://air-quality-api.open-meteo.com/v1/air-quality?${params.toString()}`,
+        { signal: AbortSignal.timeout(15000) }
+    );
+
+    if (!response.ok) {
+        throw new Error(`Air quality request failed (${response.status})`);
+    }
+
+    const payload: unknown = await response.json();
+    if (
+        !isRecord(payload) ||
+        !isRecord(payload.current) ||
+        !isRecord(payload.hourly) ||
+        typeof payload.current.european_aqi !== "number" ||
+        typeof payload.current.uv_index !== "number" ||
+        !isStringArray(payload.hourly.time) ||
+        !isNullableNumberArray(payload.hourly.european_aqi)
+    ) {
+        throw new Error("Air quality API returned an invalid response");
+    }
+
+    return payload as unknown as { current: AirQuality; hourly: HourlyAQI };
+}

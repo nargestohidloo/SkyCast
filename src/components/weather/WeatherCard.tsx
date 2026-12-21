@@ -1,9 +1,11 @@
 ﻿
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import type { WeatherCardProps } from "@/types/types";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { CalendarDays, Sunrise, Sunset } from "lucide-react";
 
 export default function WeatherCard({ daily, selectedDay }: WeatherCardProps) {
+    const { text } = useLocale();
     // قبلا برای همون روز 
     // const MySunrise = daily?.sunrise?.[0]?.split("T")[1];
     // const MySunset = daily?.sunset?.[0]?.split("T")[1];
@@ -22,7 +24,7 @@ export default function WeatherCard({ daily, selectedDay }: WeatherCardProps) {
                     {daily?.time?.[selectedDay] ?
                         new Date(daily.time[selectedDay] + "T12:00").toLocaleDateString(fmt.locale,
                             { weekday: "long" })
-                        : "Today"}
+                        : text("Today", "امروز")}
                 </span>
             </div>
 
@@ -38,7 +40,7 @@ export default function WeatherCard({ daily, selectedDay }: WeatherCardProps) {
 
                     <div className="flex min-w-0 flex-col gap-1">
                         <span className="text-sm text-blue-900">
-                            Sunrise
+                            {text("Sunrise", "طلوع آفتاب")}
                         </span>
 
                         <span className="text-base font-semibold text-blue-600 sm:text-lg">
@@ -57,7 +59,7 @@ export default function WeatherCard({ daily, selectedDay }: WeatherCardProps) {
 
                     <div className="flex min-w-0 flex-col gap-1">
                         <span className="text-sm text-blue-900">
-                            Sunset
+                            {text("Sunset", "غروب آفتاب")}
                         </span>
 
                         <span className="text-base font-semibold text-blue-600 sm:text-lg">

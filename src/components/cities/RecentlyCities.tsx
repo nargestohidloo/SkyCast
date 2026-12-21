@@ -1,5 +1,6 @@
-﻿import { Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import type { City } from "@/types/types";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 interface RecentlyCitiesProps {
     cities: City[];
@@ -7,11 +8,12 @@ interface RecentlyCitiesProps {
 }
 
 export default function RecentlyCities({ cities, onSelectCity }: RecentlyCitiesProps) {
+    const { t } = useLocale();
     if (!cities.length) return null;
     return (
         <section className="flex flex-wrap items-center gap-2">
-            <h2 className="mr-2 flex items-center gap-2 text-sm font-medium text-slate-600">
-                <Clock size={16} /> Recently viewed
+            <h2 className="me-2 flex items-center gap-2 text-sm font-medium text-slate-600">
+                <Clock size={16} /> {t("recentlyViewed")}
             </h2>
             {cities.map(city => (
                 <button key={city.id} onClick={() => onSelectCity(city)}

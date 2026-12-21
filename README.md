@@ -4,7 +4,7 @@
 
 Explore real-time weather conditions, forecasts, air quality, and weather insights through a clean and responsive interface.
 
-🌐 **[Live Demo – SkyCast](https://sky-cast-me-192a.vercel.app/)**
+🌐 **[Live Demo – SkyCast](https://sky-cast-swart-rho.vercel.app/)**
 
 ## ✨ Features
 
@@ -42,11 +42,13 @@ Navigate to the project directory:
 cd SkyCast
 ```
 
-Install dependencies:
+Use Node.js 24 and install the locked dependencies:
 
 ```bash
-npm install
+npm ci
 ```
+
+For local account features, copy `.env.example` to `.env.local` and set a unique `BETTER_AUTH_SECRET` (at least 32 characters). See [ACCOUNTS.md](./ACCOUNTS.md) for storage and deployment requirements.
 
 Start the development server:
 

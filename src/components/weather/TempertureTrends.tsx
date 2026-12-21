@@ -15,9 +15,11 @@ import {
 } from "recharts";
 
 import { Thermometer } from "lucide-react";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { useState } from "react";
 
 export default function TempertureTrends({ hourly, daily }: TempertureTrendsProps) {
+    const { text } = useLocale();
 
     const fmt = useWeatherFormat();
     const chartData = hourly?.time.slice(0, 24).map((val, index) => ({
@@ -48,7 +50,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                     <Thermometer size={23} className="shrink-0 text-blue-800 sm:h-[25px] sm:w-[25px]" />
 
                     <h2 className="text-base font-semibold text-blue-950 sm:text-lg">
-                        Temperature Trend
+                        {text("Temperature Trend", "روند دما")}
                     </h2>
                 </div>
 
@@ -64,7 +66,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                         }`}
                         onClick={() => setSelectedPeriod("today")}
                     >
-                        Today
+                        {text("Today", "امروز")}
                     </button>
 
                     <button
@@ -76,7 +78,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                         }`}
                         onClick={() => setSelectedPeriod("7days")}
                     >
-                        7 Days
+                        {text("7 Days", "۷ روز")}
                     </button>
 
                 </div>
@@ -133,7 +135,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                             tick={{ fontSize: 10, fill: "var(--plot-label)" }}
                             axisLine={false}
                             tickLine={false}
-                            tickFormatter={(value) => `${value}°`}
+                            tickFormatter={(value) => `${fmt.number(Number(value), 0)}°`}
                             width={35}
                         />
 
@@ -146,7 +148,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
                             }}
                             labelStyle={{ color: "#fff" }}
                             itemStyle={{ color: "#fff" }}
-                            formatter={(value) => [`${value}${fmt.degree}`, "Temperature"]}
+                            formatter={(value) => [`${typeof value === "number" ? fmt.number(value) : value}${fmt.degree}`, text("Temperature", "دما")]}
                         />
 
                         <Area

@@ -1,6 +1,6 @@
 ﻿import Image from "next/image";
 import { useState, type FormEvent } from "react";
-import { Camera, Check, Mail, UserRound } from "lucide-react";
+import { Camera, Check, UserRound } from "lucide-react";
 import AccountControls from "@/components/account/AccountControls";
 import { authClient } from "@/lib/auth-client";
 import { field, Notice, Panel, primary, secondary, useSettings } from "./Shared";
@@ -20,7 +20,6 @@ export default function Profile() {
     const { user, settings, change, t, notice, setNotice } = useSettings();
     const [image, setImage] = useState(user?.image ?? null);
     const [busy, setBusy] = useState(false);
-    const [emailNotice, setEmailNotice] = useState("");
 
     async function save(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -39,26 +38,6 @@ export default function Profile() {
         } finally { setBusy(false); }
     }
 
-    async function updateEmail(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        const form = event.currentTarget;
-        const values = new FormData(form);
-        const newEmail = String(values.get("email")).trim().toLowerCase();
-        setBusy(true);
-        try {
-            const result = await authClient.changeEmail({ newEmail }, {
-                headers: { authorization: "Confirm " + encodeURIComponent(String(values.get("password"))) },
-            });
-            if (result.error || (await authClient.getSession()).data?.user.email !== newEmail) throw new Error();
-            setEmailNotice(t("Sign-in email changed.", "ایمیل ورود تغییر کرد."));
-            window.location.reload();
-        } catch {
-            setEmailNotice(t("Check your password and choose an unused email.", "رمز را بررسی و ایمیل دیگری انتخاب کنید."));
-        } finally {
-            form.reset();
-            setBusy(false);
-        }
-    }
 
     return (
         <>
@@ -103,7 +82,7 @@ export default function Profile() {
                     <div className="grid gap-4 text-sm font-medium sm:grid-cols-2">
                         <label>{t("Full name", "نام و نام خانوادگی")}<input name="name" required maxLength={40} autoComplete="name" defaultValue={settings.name} className={field} /></label>
                         {user && <>
-                            <label>{t("Username", "نام کاربری")}<input dir="ltr" name="username" required={!!user.username} pattern="[a-zA-Z0-9_.]{3,30}" title="3–30 letters, numbers, dots or underscores" maxLength={30} defaultValue={user.username ?? ""} placeholder="skywatcher" className={field} /></label>
+                            <label>{t("Username", "نام کاربری")}<input dir="ltr" name="username" required={!!user.username} pattern="[a-zA-Z0-9_.]{3,30}" title={t("3–30 letters, numbers, dots or underscores", "۳ تا ۳۰ حرف، عدد، نقطه یا زیرخط")} maxLength={30} defaultValue={user.username ?? ""} placeholder="skywatcher" className={field} /></label>
                             <label>{t("Phone number", "شماره تلفن")}<input dir="ltr" type="tel" name="phone" autoComplete="tel" pattern="[+]?[0-9]{7,15}" defaultValue={user.phone ?? ""} placeholder="+989123456789" className={field} /></label>
                             <label>{t("Sign-in email", "ایمیل ورود")}<input dir="ltr" disabled value={user.email} className={field} /></label>
                         </>}
@@ -114,16 +93,6 @@ export default function Profile() {
                     </div>
                 </form>
             </Panel>
-            {user && <Panel title={t("Change email", "تغییر ایمیل")} description={t("This replaces your sign-in email immediately. Email ownership is not verified.", "ایمیل ورود فوراً تغییر می‌کند. مالکیت ایمیل بررسی نمی‌شود.")}>
-                <form onSubmit={updateEmail} className="space-y-4">
-                    <div className="grid gap-4 text-sm sm:grid-cols-2">
-                        <label>{t("New email", "ایمیل جدید")}<input className={field} type="email" name="email" dir="ltr" required /></label>
-                        <label>{t("Current password", "رمز فعلی")}<input className={field} type="password" autoComplete="current-password" name="password" maxLength={128} required /></label>
-                    </div>
-                    <Notice>{emailNotice}</Notice>
-                    <button className={secondary} disabled={busy}><Mail size={16} />{t("Update email", "تغییر ایمیل")}</button>
-                </form>
-            </Panel>}
         </>
     );
 }
