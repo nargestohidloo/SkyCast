@@ -16,7 +16,7 @@ type LocaleContextValue = {
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export default function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
-    const dir = locale === "fa" ? "rtl" : "ltr";
+    const dir: "ltr" | "rtl" = locale === "fa" ? "rtl" : "ltr";
     const messages = getMessages(locale);
     const user = useAccount();
     const t = useCallback((key: MessageKey) => messages[key], [messages]);
