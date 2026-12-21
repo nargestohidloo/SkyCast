@@ -109,15 +109,15 @@ export default function MapsPage() {
 
     return (
         <MainLayout searchQuery={query} setSearchQuery={setQuery} handleSearch={handleSearch}>
-            <div className="rounded-3xl bg-gradient-to-br from-[#f7faff] via-[#edf4ff] to-[#e4efff] p-3 font-sans text-[var(--ink)] shadow-sm sm:p-5 dark:from-[#14243a] dark:via-[#172b45] dark:to-[#1c3554] [&_button]:cursor-pointer">
+            <div className="rounded-3xl bg-gradient-to-br from-[#f7faff] via-[#edf4ff] to-[#e4efff] p-3 font-sans text-[var(--ink)] shadow-sm sm:p-5 dark:text-slate-100 dark:from-[#14243a] dark:via-[#172b45] dark:to-[#1c3554] [&_button]:cursor-pointer">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl font-semibold tracking-tight">{t("weatherMap")}</h1>
-                        <p className="mt-1 text-sm text-slate-600">{t("searchOrSelectMap")}</p>
+                        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">{t("weatherMap")}</h1>
+                        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("searchOrSelectMap")}</p>
                     </div>
                     <MapToolbar metric={metric} onChange={setLayer} />
                 </div>
-                <p role="status" className="mb-3 text-sm text-blue-700 empty:hidden">{message}</p>
+                <p role="status" className="mb-3 text-sm text-blue-700 empty:hidden dark:text-blue-300">{message}</p>
                 {searchResults.length > 0 && (
                     <div className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                         {searchResults.map((location, index) => (
@@ -193,7 +193,7 @@ export default function MapsPage() {
                                     <dt>{t("wind")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
                                     <dt>{t("high")} / {t("low")}</dt><dd>{fmt.number(fmt.temp(data.daily.temperature_2m_max[0]))}° / {fmt.number(fmt.temp(data.daily.temperature_2m_min[0]))}°</dd>
                                 </dl>
-                                <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">{t("localTime")} · {new Date(current.time).toLocaleDateString(fmt.locale, { year: "numeric", month: "short", day: "numeric" }) + " " + fmt.time(current.time)}</p>
+                                <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">{t("localTime")} · {new Date(current.time).toLocaleDateString(fmt.locale, { year: "numeric", month: "short", day: "numeric" }) + " " + fmt.time(current.time)}</p>
                             </div>
                         )}
                     </aside>
