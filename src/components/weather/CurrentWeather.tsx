@@ -1,6 +1,7 @@
 
 "use client";
 import { MapPin, Wind, Droplets, Sunrise, Sunset, Search, CloudSun } from "lucide-react";
+import Link from "next/link";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { CurrentWeatherProps } from "@/types/types";
@@ -54,7 +55,8 @@ export default function CurrentWeather({
     handleSearch,
     WeatherIcon,
     hourly,
-    timezone
+    timezone,
+    city
 }: CurrentWeatherProps) {
 
     // میانگین : 
@@ -75,7 +77,7 @@ export default function CurrentWeather({
     //         apparentTemperatures.length
     //     );
     const fmt = useWeatherFormat();
-    const { t, text } = useLocale();
+    const { t, text, locale } = useLocale();
     const isToday = selectedDay === 0;                                                                       
     const selectedDate = daily?.time[selectedDay];
 
@@ -282,6 +284,14 @@ export default function CurrentWeather({
                     </div>
                 </div>
             </div>
+
+            {city && (
+                <div className="relative z-10 px-5 pb-4 sm:px-8">
+                    <Link href={`/${locale}/cities/${city.id}?name=${encodeURIComponent(city.name)}&country=${encodeURIComponent(city.country ?? "")}&lat=${city.latitude}&lon=${city.longitude}`} className="inline-flex items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100">
+                        {t("seeMore")}
+                    </Link>
+                </div>
+            )}
 
             {/* Weather Details */}
             <div className="relative z-10 mt-auto grid grid-cols-2 gap-y-4 border-t border-slate-200/80 bg-slate-50/70 px-2 py-4 sm:grid-cols-4 sm:gap-y-0 sm:px-3 sm:py-3">

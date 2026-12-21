@@ -26,6 +26,7 @@ export default function Page() {
     weather,
     daily,
     cityName,
+    city,
     isCityModalOpen,
     setIsCityModalOpen,
     searchQuery,
@@ -92,6 +93,7 @@ export default function Page() {
                   weather={weather}
                   daily={daily}
                   cityName={cityName}
+                  city={city}
                   isCityModalOpen={isCityModalOpen}
                   setIsCityModalOpen={setIsCityModalOpen}
                   searchQuery={searchQuery}

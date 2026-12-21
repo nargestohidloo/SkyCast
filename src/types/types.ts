@@ -55,6 +55,7 @@ export interface CurrentWeatherProps {
   selectedDay: number;
   hourly: HourlyWeather | null;
   timezone: string | null;
+  city?: MyCity | undefined;
 }
 
 export type WeatherIconProps = {
@@ -89,6 +90,7 @@ export type WeatherData = {
 export type MyCity = {
   id: number;
   name: string;
+  country?: string;
   latitude: number;
   longitude: number;
   maxTemp?: number;

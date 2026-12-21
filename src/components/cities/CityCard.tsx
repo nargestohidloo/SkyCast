@@ -1,5 +1,6 @@
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { createElement } from "react";
+import Link from "next/link";
 import { Heart, Trash2, Droplets, Wind } from "lucide-react";
 import { getWeatherIcon } from "@/hooks/useWeather";
 import type { City, CityWeatherData } from "@/types/types";
@@ -15,7 +16,7 @@ interface CityCardProps {
 
 export default function CityCard({ item, favorite, onSelectCity, onToggle, onRemove }: CityCardProps) {
     const fmt = useWeatherFormat();
-    const { t } = useLocale();
+    const { t, locale } = useLocale();
     const { city, current, daily } = item;
     return (
         <article className="relative rounded-2xl border border-[#cbdcf1] bg-[#f5f8fe] shadow-[0_8px_24px_rgba(41,76,122,0.10)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bbce5] hover:bg-white hover:shadow-[0_16px_34px_rgba(41,76,122,0.16)] dark:border-[#344b66] dark:bg-[#17283d] dark:hover:border-[#52739b] dark:hover:bg-[#1b3049]">
@@ -41,6 +42,11 @@ export default function CityCard({ item, favorite, onSelectCity, onToggle, onRem
                     <span className="flex items-center gap-1"><Wind size={16} /> {fmt.wind(current.wind_speed_10m)}</span>
                 </span>
             </button>
+            <div className="px-5 pb-4">
+                <Link href={`/${locale}/cities/${city.id}?name=${encodeURIComponent(city.name)}&country=${encodeURIComponent(city.country)}&lat=${city.latitude}&lon=${city.longitude}`} className="flex w-full items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-sm font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100 dark:border-[#3d5878] dark:bg-[#203a57] dark:text-blue-200 dark:hover:bg-[#294968]">
+                    {t("seeMore")}
+                </Link>
+            </div>
             <button aria-label={`${t("removeCity")} ${city.name}`} onClick={() => onRemove(city)}
                 className="absolute right-12 top-3 rtl:right-auto rtl:left-12 rounded-full p-2.5 text-slate-500 hover:text-rose-500">
                 <Trash2 size={17} />

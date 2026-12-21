@@ -131,6 +131,7 @@ export function useWeather(includeAir = true) {
         weather, daily, loading, error, airLoading,
         retry: () => load(lastTarget.current ?? city ?? readPreferences(userId).home),
         cityName: city?.name,
+        city,
         hourly: data?.hourly ?? null,
         timezone: data?.timezone ?? null,
         airQuality: air?.current ?? null,
