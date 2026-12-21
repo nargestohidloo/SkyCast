@@ -148,7 +148,7 @@ export default function MapsPage() {
                             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 size-44 rounded-full bg-sky-400/15 blur-2xl dark:bg-blue-400/15" />
                             <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-8 -z-10 size-36 rounded-full bg-indigo-400/10 blur-2xl dark:bg-indigo-400/10" />
                             <div className="flex items-center gap-3">
-                                <span className="flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#e7f1ff] to-[#dceaff] text-[#3569aa] ring-1 ring-blue-200/70 dark:from-blue-400/20 dark:to-indigo-400/15 dark:text-[#a9ceff] dark:ring-blue-300/15">
+                                <span className="flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#e7f1ff] to-[#dceaff] !text-[#3569aa] ring-1 ring-blue-200/70 dark:from-blue-400/20 dark:to-indigo-400/15 dark:!text-[#c7e2ff] dark:ring-blue-300/15 [&_svg]:!text-current">
                                     <MapPin size={19} strokeWidth={2} />
                                 </span>
                                 <div className="min-w-0 flex-1">
