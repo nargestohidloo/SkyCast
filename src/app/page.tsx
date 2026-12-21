@@ -169,7 +169,7 @@ export default function Page() {
               </div>
 
               <div className="h-full min-w-0">
-                <Location onSelectCity={handleSelectCity} />
+                <Location />
               </div>
 
               <div className="h-full min-w-0">
