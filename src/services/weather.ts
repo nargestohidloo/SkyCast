@@ -150,8 +150,8 @@ export async function getAirQuality(latitude: number, longitude: number): Promis
         !isRecord(payload) ||
         !isRecord(payload.current) ||
         !isRecord(payload.hourly) ||
-        typeof payload.current.european_aqi !== "number" ||
-        typeof payload.current.uv_index !== "number" ||
+        !(payload.current.european_aqi === null || (typeof payload.current.european_aqi === "number" && Number.isFinite(payload.current.european_aqi))) ||
+        !(payload.current.uv_index === null || (typeof payload.current.uv_index === "number" && Number.isFinite(payload.current.uv_index))) ||
         !isStringArray(payload.hourly.time) ||
         !isNullableNumberArray(payload.hourly.european_aqi)
     ) {

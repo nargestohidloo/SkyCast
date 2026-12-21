@@ -330,3 +330,191 @@ header form[role="search"] input[type="search"]:focus-visible {
     box-shadow: none !important;
     ring: none !important;
 }
+
+/* Complete dark palette for neutral utilities and status surfaces. */
+:root[data-theme="dark"] {
+  --color-gray-50: #17263b;
+  --color-gray-100: #20324a;
+  --color-gray-200: #344764;
+  --color-gray-300: #627895;
+  --color-gray-400: #91a7c3;
+  --color-gray-500: #adc0d9;
+  --color-gray-600: #bdcfe7;
+  --color-gray-700: #cfdef2;
+  --color-gray-800: #e0eafb;
+  --color-gray-900: #f0f5ff;
+  --color-amber-50: #382d1d;
+  --color-amber-100: #514027;
+  --color-amber-200: #72552d;
+  --color-amber-900: #ffe2ad;
+  --color-green-50: #17362f;
+  --color-green-100: #1d493d;
+  --color-green-600: #7de0b5;
+  --color-green-700: #9cebc8;
+  --color-lime-100: #35451f;
+  --color-lime-700: #c9e78a;
+  --color-yellow-100: #493d1d;
+  --color-yellow-700: #f4d47b;
+  --color-orange-100: #4a3020;
+  --color-orange-700: #ffc18b;
+  --color-red-100: #4b2630;
+  --color-red-200: #61303a;
+  --color-red-700: #ffabb7;
+  --color-red-800: #ffc0c8;
+  --color-purple-100: #382b50;
+  --color-purple-700: #d3b5ff;
+}
+
+/* Cards, navigation and form controls use the same dark surface system. */
+:root[data-theme="dark"] .bg-white,
+:root[data-theme="dark"] .bg-white\/90,
+:root[data-theme="dark"] .bg-white\/95,
+:root[data-theme="dark"] .bg-white\/80 {
+  background-color: #132137;
+}
+:root[data-theme="dark"] .bg-gray-50,
+:root[data-theme="dark"] .bg-gray-100 {
+  background-color: #17263b;
+}
+:root[data-theme="dark"] .border-gray-100,
+:root[data-theme="dark"] .border-gray-200 {
+  border-color: #344764;
+}
+:root[data-theme="dark"] .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #344764;
+}
+:root[data-theme="dark"] .bg-amber-50 {
+  background-color: #382d1d;
+  color: #ffe2ad;
+}
+:root[data-theme="dark"] .border-amber-200 {
+  border-color: #72552d;
+}
+:root[data-theme="dark"] .text-amber-900 {
+  color: #ffe2ad;
+}
+:root[data-theme="dark"] .bg-green-100,
+:root[data-theme="dark"] .bg-lime-100,
+:root[data-theme="dark"] .bg-yellow-100,
+:root[data-theme="dark"] .bg-orange-100,
+:root[data-theme="dark"] .bg-red-100,
+:root[data-theme="dark"] .bg-red-200,
+:root[data-theme="dark"] .bg-purple-100 {
+  border-color: transparent;
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  color: var(--ink);
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #91a7c3;
+}
+
+
+/* Dark-mode consistency pass: cover the slate utility surfaces used across pages. */
+:root[data-theme="dark"] {
+  --color-slate-50: #17263b;
+  --color-slate-100: #20324a;
+  --color-slate-200: #344764;
+  --color-slate-300: #627895;
+  --color-slate-400: #91a7c3;
+  --color-slate-500: #adc0d9;
+  --color-slate-600: #bdcfe7;
+  --color-slate-700: #cfdef2;
+  --color-slate-800: #e0eafb;
+  --color-slate-900: #f0f5ff;
+  --color-blue-50: #192f4c;
+  --color-blue-100: #244364;
+  --color-blue-200: #32507a;
+  --color-indigo-50: #252b4b;
+  --color-indigo-100: #303b61;
+  --color-indigo-200: #40517b;
+}
+
+:root[data-theme="dark"] :is(
+  .bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/70, .bg-slate-100,
+  .bg-blue-50, .bg-blue-50\/50, .bg-blue-50\/70, .bg-indigo-50,
+  .bg-gray-50, .bg-gray-100
+) {
+  background-color: #17263b;
+}
+:root[data-theme="dark"] :is(
+  .border-slate-50, .border-slate-100, .border-slate-200, .border-blue-100,
+  .border-blue-200, .border-gray-100, .border-gray-200
+) {
+  border-color: #344764;
+}
+:root[data-theme="dark"] :is(
+  .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+  .divide-slate-200 > :not([hidden]) ~ :not([hidden])
+) {
+  border-color: #344764;
+}
+:root[data-theme="dark"] :is(.text-slate-300, .text-slate-400) {
+  color: #91a7c3;
+}
+:root[data-theme="dark"] :is(.text-slate-500, .text-slate-600) {
+  color: #bdcfe7;
+}
+:root[data-theme="dark"] :is(.text-slate-700, .text-slate-800, .text-slate-900) {
+  color: #e0eafb;
+}
+:root[data-theme="dark"] :is(.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl) {
+  --tw-shadow-color: rgb(0 0 0 / 0.22);
+}
+:root[data-theme="dark"] .bg-gradient-to-br.from-slate-50,
+:root[data-theme="dark"] .bg-gradient-to-b.from-slate-50 {
+  --tw-gradient-from: #17263b var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(23 38 59 / 0) var(--tw-gradient-to-position);
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background-color: #17263b;
+  border-color: #344764;
+}
+:root[data-theme="dark"] input[type="checkbox"],
+:root[data-theme="dark"] input[type="radio"] {
+  accent-color: #60a5fa;
+}
+:root[data-theme="dark"] [role="dialog"],
+:root[data-theme="dark"] dialog {
+  background-color: #132137;
+  border-color: #344764;
+  color: #e0eafb;
+}
+
+
+/* City details: dedicated dark palette for the Current Weather hero card. */
+:root[data-theme="dark"] .city-current-weather-card {
+  border-color: #365273;
+  background-image: linear-gradient(135deg, #142944 0%, #172f4a 52%, #1b3a55 100%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+:root[data-theme="dark"] .city-current-weather-card .city-current-weather-meta {
+  border-color: #3b5877;
+  background-color: rgb(29 53 80 / 0.88);
+  color: #c4d5eb;
+}
+:root[data-theme="dark"] .city-current-weather-card .city-current-weather-meta strong {
+  color: #f2f7ff;
+}
+
+
+/* City details: keep Sun & air surfaces dark in dark theme. */
+:root[data-theme="dark"] .city-sun-air-card {
+  background-color: #132137 !important;
+  border-color: #344764 !important;
+}
+:root[data-theme="dark"] .city-sun-air-tile {
+  background-color: #1b2b42 !important;
+  color: #e0eafb;
+}
+:root[data-theme="dark"] .city-sun-air-tile p {
+  color: #bdcfe7;
+}
+:root[data-theme="dark"] .city-sun-air-tile p.font-bold {
+  color: #f0f5ff;
+}
