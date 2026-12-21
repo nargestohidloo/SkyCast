@@ -1,5 +1,7 @@
 ﻿"use client";
+import { useLocale } from "@/i18n/LocaleProvider";
 import type { WeatherQualityProps } from "@/types/types";
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 
 import {
     Wind,
@@ -10,6 +12,8 @@ import {
 } from "lucide-react"
 
 export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }: WeatherQualityProps) {
+    const { text } = useLocale();
+    const fmt = useWeatherFormat();
     const selectedDate = daily?.time[selectedDay];
     const hourly = Myaqi?.european_aqi.filter((value, i): value is number =>
         value !== null && Myaqi.time[i].startsWith(selectedDate ?? "missing")
@@ -20,7 +24,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
     if (aqi == null || uv == null) {
         return (
             <div className="grid h-full min-h-36 place-items-center rounded-2xl bg-white p-5 text-sm text-slate-500">
-                {airQuality ? "No air quality forecast for this day." : "Loading air quality…"}
+                {airQuality ? text("No air quality forecast for this day.", "پیش‌بینی کیفیت هوا برای این روز موجود نیست.") : text("Loading air quality…", "در حال بارگذاری کیفیت هوا…")}
             </div>
         );
     }
@@ -31,34 +35,34 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
 
 
     const uvState =
-        uv <= 2 ? "Low" :
-            uv <= 5 ? "Moderate" :
-                uv <= 7 ? "High" :
-                    uv <= 10 ? "Very High" :
-                        "Extreme";
+        uv <= 2 ? text("Low", "کم") :
+            uv <= 5 ? text("Moderate", "متوسط") :
+                uv <= 7 ? text("High", "زیاد") :
+                    uv <= 10 ? text("Very High", "خیلی زیاد") :
+                        text("Extreme", "بسیار شدید");
 
     const aqiStatus =
-        aqi <= 20 ? "Good" :
-            aqi <= 40 ? "Fair" :
-                aqi <= 60 ? "Moderate" :
-                    aqi <= 80 ? "Poor" :
-                        aqi <= 100 ? "Very Poor" :
-                            "Extremely Poor";
+        aqi <= 20 ? text("Good", "خوب") :
+            aqi <= 40 ? text("Fair", "قابل قبول") :
+                aqi <= 60 ? text("Moderate", "متوسط") :
+                    aqi <= 80 ? text("Poor", "نامطلوب") :
+                        aqi <= 100 ? text("Very Poor", "خیلی نامطلوب") :
+                            text("Extremely Poor", "بسیار نامطلوب");
 
     const aqiDescription =
-        aqi <= 20 ? "Air quality is good." :
-            aqi <= 40 ? "Air quality is acceptable." :
-                aqi <= 60 ? "Sensitive people should be cautious." :
-                    aqi <= 80 ? "Health effects may occur." :
-                        aqi <= 100 ? "Health alert: limit outdoor activity." :
-                            "Avoid outdoor activities if possible.";
+        aqi <= 20 ? text("Air quality is good.", "کیفیت هوا خوب است.") :
+            aqi <= 40 ? text("Air quality is acceptable.", "کیفیت هوا قابل قبول است.") :
+                aqi <= 60 ? text("Sensitive people should be cautious.", "افراد حساس بهتر است احتیاط کنند.") :
+                    aqi <= 80 ? text("Health effects may occur.", "ممکن است اثرات نامطلوبی بر سلامتی داشته باشد.") :
+                        aqi <= 100 ? text("Health alert: limit outdoor activity.", "هشدار سلامتی: فعالیت در فضای باز را محدود کنید.") :
+                            text("Avoid outdoor activities if possible.", "در صورت امکان از فعالیت در فضای باز خودداری کنید.");
 
     const uvDescription =
-        uv <= 2 ? "No special sun protection needed." :
-            uv <= 5 ? "Use sunscreen if outdoors." :
-                uv <= 7 ? "Protection is needed outdoors." :
-                    uv <= 10 ? "Extra protection is essential." :
-                        "Avoid direct sunlight if possible.";
+        uv <= 2 ? text("No special sun protection needed.", "نیازی به محافظت ویژه در برابر آفتاب نیست.") :
+            uv <= 5 ? text("Use sunscreen if outdoors.", "در فضای باز از ضدآفتاب استفاده کنید.") :
+                uv <= 7 ? text("Protection is needed outdoors.", "در فضای باز به محافظت در برابر آفتاب نیاز دارید.") :
+                    uv <= 10 ? text("Extra protection is essential.", "محافظت بیشتر ضروری است.") :
+                        text("Avoid direct sunlight if possible.", "در صورت امکان از تابش مستقیم آفتاب دوری کنید.");
 
     const aqiColor =
         aqi <= 20 ? "text-green-600" :
@@ -91,12 +95,12 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                         "#7e22ce";
 
     const aqiBadge =
-        aqi <= 20 ? "No health risk" :
-            aqi <= 40 ? "Acceptable air quality" :
-                aqi <= 60 ? "Sensitive groups: Be cautious" :
-                    aqi <= 80 ? "Limit outdoor activity" :
-                        aqi <= 100 ? "Health alert" :
-                            "Avoid outdoor activity";
+        aqi <= 20 ? text("No health risk", "بدون خطر برای سلامتی") :
+            aqi <= 40 ? text("Acceptable air quality", "کیفیت هوای قابل قبول") :
+                aqi <= 60 ? text("Sensitive groups: Be cautious", "گروه‌های حساس احتیاط کنند") :
+                    aqi <= 80 ? text("Limit outdoor activity", "فعالیت در فضای باز را محدود کنید") :
+                        aqi <= 100 ? text("Health alert", "هشدار سلامتی") :
+                            text("Avoid outdoor activity", "از فعالیت در فضای باز خودداری کنید");
 
     const aqiBadgeColor =
         aqi <= 20 ? "bg-green-100 text-green-700" :
@@ -107,11 +111,11 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                             "bg-red-200 text-red-800";
 
     const uvBadge =
-        uv <= 2 ? "No protection needed" :
-            uv <= 5 ? "SPF 30+ recommended" :
-                uv <= 7 ? "Use SPF 30+ and seek shade" :
-                    uv <= 10 ? "Avoid midday sun" :
-                        "Avoid sun exposure";
+        uv <= 2 ? text("No protection needed", "نیازی به محافظت نیست") :
+            uv <= 5 ? text("SPF 30+ recommended", "استفاده از ضدآفتاب SPF 30+ توصیه می‌شود") :
+                uv <= 7 ? text("Use SPF 30+ and seek shade", "از SPF ۳۰+ استفاده کنید و در سایه بمانید") :
+                    uv <= 10 ? text("Avoid midday sun", "از آفتاب ظهر دوری کنید") :
+                        text("Avoid sun exposure", "در معرض آفتاب قرار نگیرید");
 
     const uvBadgeColor =
         uv <= 2 ? "bg-green-100 text-green-700" :
@@ -130,7 +134,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                 </div>
 
                 <h2 className="text-sm font-bold text-slate-800 sm:text-base">
-                    Air Quality & UV Index
+                    {text("Air Quality & UV Index", "کیفیت هوا و شاخص فرابنفش")}
                 </h2>
             </div>
 
@@ -146,7 +150,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                         </div>
 
                         <span className="text-xs font-bold text-slate-800">
-                            Air Quality
+                            {text("Air Quality", "کیفیت هوا")}
                         </span>
                     </div>
 
@@ -161,7 +165,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                         >
                             <div className="flex h-[62px] w-[62px] flex-col items-center justify-center rounded-full bg-white sm:h-[72px] sm:w-[72px]">
                                 <span className="text-2xl font-bold text-slate-800 sm:text-3xl">
-                                    {aqi}
+                                    {fmt.number(aqi, 0)}
                                 </span>
 
                                 <span className="text-[10px] font-semibold text-slate-500">
@@ -203,7 +207,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                         </div>
 
                         <span className="text-xs font-bold text-slate-800">
-                            UV Index
+                            {text("UV Index", "شاخص فرابنفش")}
                         </span>
                     </div>
 
@@ -218,7 +222,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                         >
                             <div className="flex h-[62px] w-[62px] flex-col items-center justify-center rounded-full bg-white sm:h-[72px] sm:w-[72px]">
                                 <span className="text-2xl font-bold text-slate-800 sm:text-3xl">
-                                    {uv}
+                                    {fmt.number(uv, 0)}
                                 </span>
 
                                 <span className="text-[10px] font-semibold text-slate-500">

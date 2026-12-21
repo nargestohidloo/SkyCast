@@ -1,6 +1,8 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import CityCard from "./CityCard";
 import type { City, CityWeatherData } from "@/types/types";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 
 interface CityListProps {
     data: CityWeatherData[];
@@ -11,20 +13,22 @@ interface CityListProps {
 }
 
 export default function CityList({ data, favorites, onSelectCity, onToggle, onRemove }: CityListProps) {
+    const { t } = useLocale();
+    const fmt = useWeatherFormat();
     const [onlyFavorites, setOnlyFavorites] = useState(false);
     if (!data.length) return null;
 
     const showFavorites = onlyFavorites && favorites.length > 0;
     return (
-        <section aria-label="Saved cities">
+        <section aria-label={t("savedCities")}>
             <div className="mb-4 flex gap-6 border-b border-blue-200 text-sm font-medium text-slate-600">
                 <button aria-pressed={!showFavorites} onClick={() => setOnlyFavorites(false)}
                     className="border-b-2 border-transparent pb-3 aria-pressed:border-blue-600 aria-pressed:text-blue-700">
-                    All cities ({data.length})
+                    {t("allCities")} ({fmt.number(data.length, 0)})
                 </button>
                 <button aria-pressed={showFavorites} disabled={!favorites.length} onClick={() => setOnlyFavorites(true)}
                     className="border-b-2 border-transparent pb-3 aria-pressed:border-blue-600 aria-pressed:text-blue-700 disabled:opacity-60">
-                    Favorites ({favorites.length})
+                    {t("favorites")} ({fmt.number(favorites.length, 0)})
                 </button>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

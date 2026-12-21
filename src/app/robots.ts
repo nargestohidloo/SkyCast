@@ -5,7 +5,15 @@ export default function robots(): MetadataRoute.Robots {
         rules: {
             userAgent: "*",
             allow: "/",
-            disallow: ["/account", "/settings", "/api/"],
+            disallow: [
+                "/account",
+                "/settings",
+                "/en/account",
+                "/fa/account",
+                "/en/settings",
+                "/fa/settings",
+                "/api/",
+            ],
         },
     };
 }
