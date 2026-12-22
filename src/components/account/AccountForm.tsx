@@ -98,23 +98,38 @@ export default function AccountForm({ login }: { login: boolean }) {
                         <>
                             <h1 className="text-2xl font-semibold tracking-tight">{login ? t("welcomeBack") : t("createYourAccount")}</h1>
                             <p className="mt-2 text-sm text-slate-500">{login ? t("signInToSkyCast") : t("localBrowserStorage")}</p>
-                            <form onSubmit={submit} className="mt-6 space-y-4 text-sm [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-slate-200 [&_input]:bg-slate-50 [&_input]:p-3 [&_label]:block [&_label]:space-y-1.5">
-                                {!login && <label><span>{t("displayName")}</span><input name="name" autoComplete="name" required maxLength={40} /></label>}
-                                <label><span>{t("email")}</span><input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-                                <div>
-                                    <label htmlFor="password">{t("password")}</label>
-                                    <div className="relative mt-1.5">
-                                        <input id="password" name="password" type={visible ? "text" : "password"} required
-                                            minLength={12} maxLength={128} autoComplete={login ? "current-password" : "new-password"} style={{ paddingInlineEnd: 48 }} />
-                                        <button type="button" aria-label={visible ? t("hidePassword") : t("showPassword")} onClick={() => setVisible(!visible)}
-                                            className="absolute inset-y-0 end-0 px-3 text-slate-500">
-                                            {visible ? <EyeOff size={18} /> : <Eye size={18} />}
-                                        </button>
+                            <form onSubmit={submit} className="mt-7 space-y-5 text-sm">
+                                {!login && (
+                                    <div className="relative">
+                                        <input id="display-name" name="name" type="text" placeholder=" " autoComplete="name" required maxLength={40}
+                                            className="peer h-14 w-full rounded-xl border border-slate-300 bg-white px-3 pb-2 pt-6 text-sm text-slate-900 outline-none transition placeholder:text-transparent hover:border-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-[#3b506b] dark:bg-[#192b43] dark:text-[#edf4ff] dark:hover:border-[#526b8c] dark:focus:border-blue-400 dark:focus:ring-blue-400/15" />
+                                        <label htmlFor="display-name" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 transition-all peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-blue-600 peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-xs dark:text-[#9aadc7] dark:peer-focus:text-blue-300"> {t("displayName")} </label>
                                     </div>
-                                    {!login && <p className="mt-1 text-xs text-slate-500">{t("useAtLeastCharacters")}</p>}
+                                )}
+                                <div className="relative">
+                                    <input id="account-email" name="email" type="email" placeholder=" " autoComplete="email" required maxLength={254}
+                                        className="peer h-14 w-full rounded-xl border border-slate-300 bg-white px-3 pb-2 pt-6 text-sm text-slate-900 outline-none transition placeholder:text-transparent hover:border-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-[#3b506b] dark:bg-[#192b43] dark:text-[#edf4ff] dark:hover:border-[#526b8c] dark:focus:border-blue-400 dark:focus:ring-blue-400/15" />
+                                    <label htmlFor="account-email" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 transition-all peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-blue-600 peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-xs dark:text-[#9aadc7] dark:peer-focus:text-blue-300">{t("email")}</label>
                                 </div>
-                                {!login && <label><span>{t("confirmPassword")}</span><input name="confirm" type={visible ? "text" : "password"} autoComplete="new-password" required maxLength={128} /></label>}
-                                {error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-rose-700">{error}</p>}
+                                <div className="relative">
+                                    <input id="password" name="password" type={visible ? "text" : "password"} placeholder=" " required
+                                        minLength={12} maxLength={128} autoComplete={login ? "current-password" : "new-password"}
+                                        className="peer h-14 w-full rounded-xl border border-slate-300 bg-white px-3 pb-2 pt-6 pe-12 text-sm text-slate-900 outline-none transition placeholder:text-transparent hover:border-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-[#3b506b] dark:bg-[#192b43] dark:text-[#edf4ff] dark:hover:border-[#526b8c] dark:focus:border-blue-400 dark:focus:ring-blue-400/15" />
+                                    <label htmlFor="password" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 transition-all peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-blue-600 peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-xs dark:text-[#9aadc7] dark:peer-focus:text-blue-300">{t("password")}</label>
+                                    <button type="button" aria-label={visible ? t("hidePassword") : t("showPassword")} onClick={() => setVisible(!visible)}
+                                        className="absolute inset-y-0 end-0 flex items-center px-4 text-slate-500 transition hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 dark:text-[#a9bad1] dark:hover:text-white">
+                                        {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+                                    </button>
+                                </div>
+                                {!login && <p className="-mt-3 text-xs text-slate-500 dark:text-[#9aadc7]">{t("useAtLeastCharacters")}</p>}
+                                {!login && (
+                                    <div className="relative">
+                                        <input id="confirm-password" name="confirm" type={visible ? "text" : "password"} placeholder=" " autoComplete="new-password" required maxLength={128}
+                                            className="peer h-14 w-full rounded-xl border border-slate-300 bg-white px-3 pb-2 pt-6 text-sm text-slate-900 outline-none transition placeholder:text-transparent hover:border-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-[#3b506b] dark:bg-[#192b43] dark:text-[#edf4ff] dark:hover:border-[#526b8c] dark:focus:border-blue-400 dark:focus:ring-blue-400/15" />
+                                        <label htmlFor="confirm-password" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 transition-all peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-blue-600 peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-xs dark:text-[#9aadc7] dark:peer-focus:text-blue-300">{t("confirmPassword")}</label>
+                                    </div>
+                                )}
+                            {error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-rose-700">{error}</p>}
                                 <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
                                     {busy ? <><LoaderCircle className="animate-spin" size={18} /> {t("pleaseWait")}</> : <>{login ? t("signIn") : t("createAccount")} {login && <ArrowRight className="rtl:rotate-180" size={17} />}</>}
                                 </button>
