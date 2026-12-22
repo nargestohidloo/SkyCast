@@ -149,14 +149,14 @@ export default function AboutPage() {
                         <div className="space-y-3.5 text-sm leading-7 text-slate-600 dark:text-slate-300">
                             <p>
                                 {text(
-                                    "I'm a front-end developer who loves turning ideas into clean, modern and easy-to-use web experiences. I'm always curious to learn new things, try out new technologies and find better ways to build things.",
-                                    "من توسعه‌دهنده فرانت‌اند هستم و از تبدیل ایده‌ها به تجربه‌های وب مدرن، مرتب و راحت برای استفاده لذت می‌برم. همیشه دوست دارم چیزهای جدید یاد بگیرم، تکنولوژی‌های تازه رو امتحان کنم و راه‌های بهتری برای ساخت محصولات پیدا کنم."
+                                    "I'm a front-end developer, and what I enjoy most is building interfaces that look great and work well. I like turning ideas into real things, trying out new tools and always having something new to learn.",
+                                    "من یه توسعه‌دهنده فرانت‌اند هستم و بیشتر از همه از ساختن رابط‌های کاربری جذاب و کاربردی لذت می‌برم. دوست دارم ایده‌ها رو به چیزی واقعی تبدیل کنم، با ابزارهای جدید کار کنم و همیشه چیز تازه‌ای برای یاد گرفتن داشته باشم."
                                 )}
                             </p>
                             <p>
                                 {text(
-                                    "I mainly work with React, Next.js, TypeScript and Tailwind CSS. I enjoy building responsive interfaces, creating reusable components and paying attention to the little details that make a product feel right.",
-                                    "بیشتر با React، Next.js، TypeScript و Tailwind CSS کار می‌کنم. از ساخت رابط‌های واکنش‌گرا، کامپوننت‌های قابل استفاده مجدد و توجه به جزئیات کوچیکی که باعث می‌شن یه محصول حس خوبی داشته باشه، لذت می‌برم."
+                                    "I spend most of my time working with React, Next.js, TypeScript and Tailwind CSS. I care about building things that aren't just good-looking, but also fast, responsive and easy to use.",
+                                    "بیشتر وقتم رو با React، Next.js، TypeScript و Tailwind CSS می‌گذرونم. برام مهمه چیزی که می‌سازم فقط ظاهر خوبی نداشته باشه؛ سریع، واکنش‌گرا و راحت برای استفاده هم باشه."
                                 )}
                             </p>
                         </div>
