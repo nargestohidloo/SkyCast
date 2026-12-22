@@ -49,7 +49,7 @@ export default function SettingPage() {
             >
                 <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[240px_minmax(0,1fr)] xl:gap-4">
                     <aside className="min-w-0 lg:sticky lg:top-5">
-                        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:flex lg:min-h-[420px] lg:flex-col">
                             <div className="hidden border-b border-slate-100 px-4 py-3 dark:border-slate-800 lg:block">
                                 <p className="text-[11px] font-semibold tracking-wider text-slate-400">
                                     {t("SETTINGS", "تنظیمات")}
@@ -58,7 +58,7 @@ export default function SettingPage() {
 
                             <nav
                                 aria-label={t("Settings categories", "دسته‌های تنظیمات")}
-                                className="flex gap-1 overflow-x-auto p-2 lg:flex-col"
+                                className="flex gap-1 overflow-x-auto p-2 lg:flex-1 lg:flex-col lg:gap-2"
                             >
                                 {sections.map(({ id, label, fa: persian, icon: Icon }) => {
                                     const selected = page === id;
@@ -70,7 +70,7 @@ export default function SettingPage() {
                                             aria-current={selected ? "page" : undefined}
                                             onClick={() => setPage(id)}
                                             className={`
-                                                flex min-h-10 shrink-0 items-center gap-2.5
+                                                flex min-h-11 shrink-0 items-center gap-2.5
                                                 rounded-xl px-3 py-2 text-sm transition-colors
                                                 lg:w-full
                                                 ${selected
@@ -87,7 +87,7 @@ export default function SettingPage() {
                                 })}
                             </nav>
 
-                            <div className="hidden border-t border-slate-100 p-2.5 dark:border-slate-800 lg:block">
+                            <div className="hidden border-t border-slate-100 p-2.5 dark:border-slate-800 lg:mt-auto lg:block">
                                 <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60">
                                     <div className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-100 text-sm font-semibold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
                                         {user?.name?.slice(0, 1).toUpperCase() || <UserRound size={17} />}
