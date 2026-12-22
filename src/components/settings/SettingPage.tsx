@@ -24,10 +24,8 @@ export default function SettingPage() {
     const [page, setPage] = useState<typeof sections[number]["id"]>("account");
 
     return (
-        <MainLayout>
+        <MainLayout headerTitle={t("Settings", "تنظیمات")} headerSubtitle={t("Manage your account and personalize SkyCast.", "حساب و تجربهٔ شخصی خود را در اسکای‌کست مدیریت کن.")} headerIcon="settings">
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="mx-auto max-w-6xl py-3 sm:px-2">
-                <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("Settings", "تنظیمات")}</h1>
-                <p className="mt-1 text-sm text-slate-600">{t("Manage your account and personalize SkyCast.", "حساب و تجربهٔ شخصی خود را در اسکای‌کست مدیریت کنید.")}</p>
                 <div className="mt-6 grid items-start gap-5 md:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[235px_minmax(0,1fr)]">
                     <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")}
                         className="flex gap-1 overflow-x-auto rounded-2xl border border-slate-100 bg-white p-2 shadow-sm md:sticky md:top-6 md:self-start md:flex-col md:p-3">
