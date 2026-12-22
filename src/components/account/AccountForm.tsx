@@ -71,7 +71,7 @@ export default function AccountForm({ login }: { login: boolean }) {
             </div>
             <div className="my-auto grid overflow-hidden rounded-3xl bg-white shadow-xl shadow-blue-950/10 md:grid-cols-[.9fr_1.1fr]">
                 <section className="relative isolate flex flex-col justify-between gap-6 bg-blue-950 p-6 text-white md:p-9">
-                    <Image src="/images/mountain.png" alt="" fill sizes="(min-width:768px) 430px, 100vw" quality={100} className="-z-20 object-cover" />
+                    <Image src="/images/secondmountain.png" alt="" fill sizes="(min-width:768px) 430px, 100vw" quality={100} className="-z-20 object-cover" />
                     <div className="absolute inset-0 -z-10 bg-linear-to-t from-blue-950/90 via-blue-900/20 to-blue-950/50" />
                     <div className="flex items-center gap-2 text-xl font-semibold"><CloudSun size={30} /> SkyCast</div>
                     <p className="hidden text-3xl font-semibold leading-tight md:block">{t("yourWeatherCityByCity")}</p>
