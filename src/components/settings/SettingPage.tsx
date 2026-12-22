@@ -64,7 +64,7 @@ export default function SettingPage() {
                                         sm:flex-1
                                         ${selected
                                             ? "border-blue-100 bg-blue-100 font-semibold text-blue-900 dark:border-blue-400/20 dark:bg-blue-500/20 dark:text-blue-200"
-                                            : "bg-transparent text-slate-600 hover:bg-blue-50 hover:text-blue-800 dark:text-slate-200 dark:hover:bg-slate-900 dark:hover:text-white"
+                                            : "bg-transparent text-slate-600 hover:bg-blue-100 hover:text-blue-900 dark:text-slate-200 dark:hover:bg-blue-500/20 dark:hover:text-blue-200"
                                         }
                                     `}
                                 >
