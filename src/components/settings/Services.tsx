@@ -1,5 +1,5 @@
 ﻿import { CheckCircle2 } from "lucide-react";
-import { Panel, Row, Toggle, Notice, useSettings } from "./Shared";
+import { Panel, Row, useSettings } from "./Shared";
 
 export function Subscription() {
     const { t } = useSettings();
