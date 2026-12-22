@@ -41,7 +41,7 @@ export default function Profile() {
 
     return (
         <>
-            <section className="overflow-hidden rounded-2xl bg-white shadow-sm">
+            <section className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(15,35,70,0.05)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
                 <div className="relative isolate flex items-center gap-4 bg-blue-950 p-6 text-white sm:p-8">
                     <Image src="/images/mountain.png" alt="" fill sizes="100vw" quality={100} className="-z-20 object-cover object-[center_72%]" />
                     <div className="absolute inset-0 -z-10 bg-linear-to-r from-blue-950/65 via-blue-900/30 to-blue-900/10 rtl:rotate-180" />
@@ -53,7 +53,7 @@ export default function Profile() {
                         <p className="mt-1 truncate text-sm text-blue-100">{user?.email || t("Guest profile · This browser", "مهمان · همین مرورگر")}</p>
                     </div>
                 </div>
-                <div className="px-6 py-4 sm:px-8">
+                <div className="bg-white px-5 py-5 dark:bg-slate-900 sm:px-8 sm:py-6">
                     <AccountControls />
                 </div>
             </section>
