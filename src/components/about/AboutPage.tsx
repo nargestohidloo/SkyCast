@@ -243,9 +243,9 @@ export default function AboutPage() {
                     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                         {socialLinks.map(({ label, detail, href, icon: Icon }, index) => {
                             const accentStyles = [
-                                { icon: "text-slate-800 dark:text-white", tile: "bg-slate-100 dark:bg-slate-700/70", hover: "group-hover:bg-slate-200 dark:group-hover:bg-slate-600/70" },
-                                { icon: "text-blue-700 dark:text-blue-300", tile: "bg-blue-50 dark:bg-blue-500/10", hover: "group-hover:bg-blue-100 dark:group-hover:bg-blue-500/20" },
-                                { icon: "text-pink-600 dark:text-pink-300", tile: "bg-pink-50 dark:bg-pink-500/10", hover: "group-hover:bg-pink-100 dark:group-hover:bg-pink-500/20" },
+                                { icon: "text-slate-800 dark:text-slate-100", tile: "bg-slate-100 dark:bg-slate-700", hover: "group-hover:bg-slate-200 dark:group-hover:bg-slate-600" },
+                                { icon: "text-blue-700 dark:text-blue-300", tile: "bg-blue-50 dark:bg-blue-500/20", hover: "group-hover:bg-blue-100 dark:group-hover:bg-blue-500/30" },
+                                { icon: "text-pink-600 dark:text-pink-300", tile: "bg-pink-50 dark:bg-pink-500/20", hover: "group-hover:bg-pink-100 dark:group-hover:bg-pink-500/30" },
                             ][index];
                             return (
                                 <a
@@ -253,14 +253,14 @@ export default function AboutPage() {
                                     href={href}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50 p-3.5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/[0.06] dark:border-slate-700/60 dark:from-slate-800/80 dark:to-slate-900/80 dark:hover:border-slate-600 dark:hover:shadow-black/20"
+                                    className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50 p-3.5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/[0.06] dark:border-slate-700 dark:from-slate-800 dark:to-slate-800/95 dark:hover:border-slate-500 dark:hover:shadow-black/30"
                                 >
                                     <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${accentStyles.tile} ${accentStyles.hover} ${accentStyles.icon} transition-colors`}>
                                         <Icon size={19} strokeWidth={2} />
                                     </span>
                                     <span className="min-w-0 flex-1">
                                         <span className="block text-sm font-bold text-slate-800 dark:text-slate-100">{label}</span>
-                                        <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-400">{detail}</span>
+                                        <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-300">{detail}</span>
                                     </span>
                                     <ArrowUpRight size={16} className="shrink-0 text-slate-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-300" />
                                     <span className="pointer-events-none absolute inset-x-4 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-blue-400/70 via-indigo-400/50 to-transparent transition-transform duration-300 group-hover:scale-x-100" />
@@ -269,16 +269,16 @@ export default function AboutPage() {
                         })}
                         <a
                             href="tel:+989915476334"
-                            className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/80 to-white p-3.5 transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-950/[0.06] dark:border-emerald-500/20 dark:from-emerald-500/[0.08] dark:to-slate-900/80 dark:hover:border-emerald-500/40 dark:hover:shadow-black/20"
+                            className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/80 to-white p-3.5 transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-950/[0.06] dark:border-emerald-500/30 dark:from-emerald-500/[0.12] dark:to-slate-800 dark:hover:border-emerald-400/60 dark:hover:shadow-black/20"
                         >
-                            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700 transition-colors group-hover:bg-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:group-hover:bg-emerald-500/25">
+                            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700 transition-colors group-hover:bg-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:group-hover:bg-emerald-500/30">
                                 <Phone size={19} strokeWidth={2} />
                             </span>
                             <span className="min-w-0 flex-1">
                                 <span className="block text-sm font-bold text-slate-800 dark:text-slate-100">
                                     {text("Phone", "شماره تماس")}
                                 </span>
-                                <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-400" dir="ltr">
+                                <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-300" dir="ltr">
                                     09915476334
                                 </span>
                             </span>
