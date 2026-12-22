@@ -215,8 +215,8 @@ export default function AboutPage() {
                         </div>
                         <p className="max-w-4xl text-sm leading-7 text-slate-600 dark:text-slate-300">
                             {text(
-                                "SkyCast brings everything you need to keep up with the weather into one place — from forecasts and air quality to exploring cities and interactive maps.",
-                                "SkyCast همه‌چیزی رو که برای دنبال کردن وضعیت آب‌وهوا نیاز داری، یه‌جا جمع کرده؛ از پیش‌بینی هوا و کیفیت هوا گرفته تا گشت‌وگذار بین شهرها و نقشه‌های تعاملی."
+                                "SkyCast brings everything you need to keep up with the weather into one place — from detailed forecasts and air quality updates to exploring different cities and interactive maps. You can check the weather, discover new places and get a clearer picture of what's happening around the world, all in one simple dashboard.",
+                                "اسکای‌کست همه‌چیزی رو که برای دنبال کردن وضعیت آب‌وهوا نیاز داری، یه‌جا جمع کرده؛ از پیش‌بینی‌های دقیق و اطلاعات کیفیت هوا گرفته تا جست‌وجو و بررسی شهرهای مختلف و نقشه‌های تعاملی. می‌تونی وضعیت هوا رو بررسی کنی، شهرهای جدید رو ببینی و توی یه داشبورد ساده، تصویر کامل‌تری از شرایط آب‌وهوایی نقاط مختلف داشته باشی."
                             )}
                         </p>
                         <a
