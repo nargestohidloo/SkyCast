@@ -12,13 +12,13 @@ const validateAccount = createAuthMiddleware(async ctx => {
     }
     if (ctx.path !== "/update-user" && ctx.path !== "/sign-up/email") return;
     const { phone, name, image } = ctx.body;
-    if (phone && (typeof phone !== "string" || !/^\\+?[0-9]{7,15}$/.test(phone))) {
+    if (phone && (typeof phone !== "string" || !/^\+?[0-9]{7,15}$/.test(phone))) {
         throw new APIError("BAD_REQUEST", { message: "Enter a valid phone number." });
     }
     if (name !== undefined && (typeof name !== "string" || !name.trim() || name.length > 40)) {
         throw new APIError("BAD_REQUEST", { message: "Use a name of up to 40 characters." });
     }
-    if (image && (typeof image !== "string" || image.length > 100000 || !/^data:image\\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(image))) {
+    if (image && (typeof image !== "string" || image.length > 100000 || !/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(image))) {
         throw new APIError("BAD_REQUEST", { message: "Invalid profile photo." });
     }
 });
@@ -63,7 +63,7 @@ async function initialize() {
             before: validateAccount,
             after: createAuthMiddleware(async ctx => {
                 const login = ctx.context.newSession;
-                if (!login || !/^\\/(sign-in\\/|sign-up\\/|two-factor\\/verify-)/.test(ctx.path)) return;
+                if (!login || !/^\/(sign-in\/|sign-up\/|two-factor\/verify-)/.test(ctx.path)) return;
                 if (ctx.path.startsWith("/sign-in/") && login.user.twoFactorEnabled) return;
                 if (ctx.path.startsWith("/two-factor/") && ctx.context.session) return;
 
@@ -84,14 +84,14 @@ async function initialize() {
     const schema = await getMigrations(auth.options);
     await schema.runMigrations();
 
-    await pool.query(`
+    await pool.query(\`
         CREATE TABLE IF NOT EXISTS "loginHistory" (
             id BIGSERIAL PRIMARY KEY,
             "userId" TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
             device TEXT NOT NULL,
             "signedIn" BIGINT NOT NULL
         )
-    `);
+    \`);
     await pool.query('CREATE INDEX IF NOT EXISTS "loginByUser" ON "loginHistory" ("userId", id)');
 
     return {
