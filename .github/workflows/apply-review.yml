@@ -1,0 +1,36 @@
+name: Apply SkyCast review fixes
+
+on:
+  push:
+    branches:
+      - ui/reports-follow-home-city
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ui/reports-follow-home-city
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Apply and validate reviewed changes
+        run: |
+          python3 .github/scripts/apply_review.py
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run build
+          npm audit
+      - name: Commit reviewed changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/app/globals.css src/components/layout/SideBar.tsx src/components/layout/LanguageToggle.tsx src/components/maps/MapsPage.tsx src/hooks/useWeather.ts src/i18n/messages.ts
+          git diff --cached --quiet || git commit -m "Polish SkyCast UX, accessibility and dark mode"
+          git push origin HEAD:ui/reports-follow-home-city
