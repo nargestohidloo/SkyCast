@@ -123,16 +123,20 @@ export default function PopularCityDetailsPage() {
     return (
         <MainLayout>
             <div className="mx-auto w-full max-w-6xl space-y-5">
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                    <div>
-                        <Link href={`/${locale}/cities`} className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-300">
-                            <ArrowLeft size={16} /> {text("Back to Home", "بازگشت به خانه")}
-                        </Link>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">SKYCAST <span className="px-1 text-slate-300 dark:text-slate-600">/</span> {text("CITY WEATHER", "آب‌وهوای شهر")}</p>
-                        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">{city.name}</h1>
-                        <p className="mt-1.5 flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400"><MapPin size={14} />{city.country}</p>
+                <Link href={`/${locale}/cities`} className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-300">
+                    <ArrowLeft size={16} /> {text("Back to Cities", "بازگشت به شهرها")}
+                </Link>
+                <div className="flex min-h-[76px] flex-wrap items-center justify-between gap-4 rounded-2xl border border-blue-100 bg-white px-4 py-3 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:px-5">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+                            <MapPin size={19} strokeWidth={1.8} />
+                        </span>
+                        <div className="min-w-0">
+                            <h1 className="truncate text-base font-semibold sm:text-lg">{city.name}</h1>
+                            <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-slate-500 dark:text-slate-400 sm:text-sm"><MapPin size={13} />{city.country}</p>
+                        </div>
                     </div>
-                    <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-800 dark:hover:bg-slate-800">
+                    <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-blue-800 dark:hover:bg-slate-700">
                         <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
                         {text("Refresh", "به‌روزرسانی")}
                     </button>
