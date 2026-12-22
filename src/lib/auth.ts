@@ -98,7 +98,7 @@ async function initialize() {
         ...auth,
         historyFor: async (userId: string) => {
             const result = await pool.query(
-                'SELECT device, "signedIn" FROM "loginHistory" WHERE "userId" = $1 ORDER BY id DESC LIMIT 20',
+                'SELECT device, "signedIn"::double precision AS "signedIn" FROM "loginHistory" WHERE "userId" = $1 ORDER BY id DESC LIMIT 20',
                 [userId]
             );
             return result.rows;
