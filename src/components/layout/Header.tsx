@@ -18,7 +18,7 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch, head
     const hasSearch = searchQuery !== undefined && setSearchQuery && handleSearch;
 
     return (
-        <header className="flex min-h-[72px] flex-wrap items-center gap-3 rounded-2xl border border-blue-100 bg-white px-3 py-3 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:min-h-[76px] sm:px-5">
+        <header className="flex min-h-[64px] flex-wrap items-center gap-2.5 rounded-xl border border-blue-100 bg-white px-3 py-2.5 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:min-h-[68px] sm:px-4">
             <div className="flex min-w-0 flex-1 items-center">
                 {hasSearch ? (
                     <form role="search" onSubmit={event => { event.preventDefault(); handleSearch?.(); }}
@@ -29,7 +29,7 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch, head
                     </form>
                 ) : headerTitle ? (
                     <div className="flex min-w-0 items-center gap-3">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
                             {headerIcon === "cities" ? <MapPin size={19} strokeWidth={1.8} /> : headerIcon === "settings" ? <SlidersHorizontal size={19} strokeWidth={1.8} /> : <BarChart3 size={19} strokeWidth={1.8} />}
                         </span>
                         <div className="min-w-0">
@@ -45,7 +45,7 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch, head
                 <span aria-hidden="true" className="mx-1 hidden h-8 w-px bg-slate-200 dark:bg-slate-700 sm:block" />
                 <Link href={user ? `/${locale}/settings` : `/${locale}/account`} aria-label={user ? t("profileSettings") : t("signInOrCreate")}
                     className="flex items-center gap-2 rounded-full py-1 pe-1 ps-1 text-sm text-slate-800 transition hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800 sm:ps-2">
-                    <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                    <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                         {user?.image?.startsWith("data:image/jpeg;base64,")
                             ? <Image unoptimized src={user.image} alt="" width={36} height={36} className="rounded-full" />
                             : user ? <UserRound size={18} /> : <UserRoundPlus size={18} />}
