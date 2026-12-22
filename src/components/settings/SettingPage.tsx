@@ -1,7 +1,7 @@
 "use client";
 
 import {
-    ChevronRight, CreditCard, Fingerprint, LockKeyhole,
+    CreditCard, Fingerprint, LockKeyhole,
     SlidersHorizontal, UserRound
 } from "lucide-react";
 import { useState } from "react";
@@ -33,8 +33,8 @@ export default function SettingPage() {
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="mx-auto max-w-6xl py-3 sm:px-2">
                 <div className="grid items-start gap-5 md:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)]">
                     <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")}
-                        className="rounded-2xl border border-slate-200/80 bg-white p-2 shadow-sm dark:border-transparent dark:bg-slate-900 md:sticky md:top-6 md:p-3">
-                        <p className="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">{t("SETTINGS MENU", "بخش‌های تنظیمات")}</p>
+                        className="rounded-xl border border-slate-200/70 bg-white p-2 dark:border-slate-800 dark:bg-slate-900/70 md:sticky md:top-6 md:p-3">
+                        <p className="px-3 pb-2 pt-2 text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">{t("SETTINGS MENU", "بخش‌های تنظیمات")}</p>
                         <div className="flex gap-1 overflow-x-auto md:flex-col">
                             {sections.map(({ id, label, fa: persian, icon: Icon }) => (
                                 <button key={id} type="button" aria-current={page === id ? "page" : undefined}
@@ -42,12 +42,11 @@ export default function SettingPage() {
                                         setPage(id);
                                         event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
                                     }}
-                                    className="group relative flex min-h-[52px] shrink-0 items-center gap-3 rounded-xl border border-transparent px-3.5 py-3 text-start text-sm font-medium text-slate-600 transition-all duration-200 hover:border-slate-200/80 hover:bg-slate-50 hover:text-slate-950 aria-[current=page]:border-blue-100 aria-[current=page]:bg-blue-50 aria-[current=page]:font-semibold aria-[current=page]:text-blue-700 dark:text-slate-300 dark:hover:!border-transparent dark:hover:!bg-[#1a2d47] dark:hover:!text-white dark:aria-[current=page]:!border-[#294665] dark:aria-[current=page]:!bg-[#1c3554] dark:aria-[current=page]:!text-white md:w-full">
-                                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-500 transition-colors duration-200 group-hover:bg-white group-hover:text-slate-700 group-aria-[current=page]:bg-blue-600 group-aria-[current=page]:text-white dark:bg-[#192b43] dark:text-slate-400 dark:group-hover:bg-[#243b58] dark:group-hover:text-slate-100 dark:group-aria-[current=page]:bg-[#315579] dark:group-aria-[current=page]:text-white">
+                                    className="group flex min-h-11 shrink-0 items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-start text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 aria-[current=page]:bg-slate-100 aria-[current=page]:font-semibold aria-[current=page]:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white dark:aria-[current=page]:bg-slate-800 dark:aria-[current=page]:text-white md:w-full">
+                                    <span className="flex size-5 shrink-0 items-center justify-center text-slate-400 transition-colors group-hover:text-slate-700 group-aria-[current=page]:text-slate-800 dark:text-slate-500 dark:group-hover:text-slate-200 dark:group-aria-[current=page]:text-slate-100">
                                         <Icon size={16} strokeWidth={1.9} />
                                     </span>
                                     <span className="whitespace-nowrap">{fa ? persian : label}</span>
-                                    <ChevronRight className="ms-auto hidden text-blue-500 rtl:rotate-180 md:group-aria-[current=page]:block" size={15} />
                                 </button>
                             ))}
                         </div>
