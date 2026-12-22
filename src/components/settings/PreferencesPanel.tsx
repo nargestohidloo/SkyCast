@@ -79,7 +79,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                 </label>
                 {status !== "idle" && <Notice>{status === "searching" ? t("Searching…", "در حال جست‌وجو…") : status === "none" ? t("No matches", "نتیجه‌ای نبود") : t("Try again", "دوباره تلاش کنید")}</Notice>}
                 <div className="max-h-48 overflow-auto empty:hidden">
-                    {matches.map(city => <button key={city.id} className="block w-full rounded-lg p-2 text-start text-sm text-slate-700 transition hover:bg-blue-50 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+                    {matches.map(city => <button key={city.id} className="block w-full rounded-lg p-2 text-start text-sm text-slate-700 transition hover:bg-blue-50 dark:text-slate-200 dark:hover:bg-slate-800/90 dark:hover:text-white"
                         onClick={() => { change({ home: city }); setQuery(""); setMatches([]); }}>
                         {city.name}, {city.country} · {fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}
                     </button>)}
