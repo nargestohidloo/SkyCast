@@ -30,13 +30,13 @@ function getCondition(code: number, text: (english: string, persian: string) => 
     if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return text("Rain", "بارانی");
     if ([71, 73, 75, 77, 85, 86].includes(code)) return text("Snow", "برفی");
     if ([95, 96, 99].includes(code)) return text("Thunderstorm", "رعدوبرق");
-    return text("Weather conditions", "وضعیت آب‌وهوا");
+    return t("weatherConditions");
 }
 
 export default function PopularCityDetailsPage() {
     const params = useParams<{ cityId: string }>();
     const searchParams = useSearchParams();
-    const { locale, text } = useLocale();
+    const { locale, text, t } = useLocale();
     const userId = useAccount()?.id;
     const { history } = usePreferences();
     const fmt = useWeatherFormat();
@@ -106,15 +106,15 @@ export default function PopularCityDetailsPage() {
         { label: text("Feels like", "دمای حسی"), value: `${fmt.number(fmt.temp(weather.current.apparent_temperature))}${fmt.degree}`, icon: Thermometer },
         { label: text("Humidity", "رطوبت"), value: `${fmt.number(weather.current.relative_humidity_2m, 0)}%`, icon: Droplets },
         { label: text("Wind", "سرعت باد"), value: fmt.wind(weather.current.wind_speed_10m), icon: Wind },
-        { label: text("Wind direction", "جهت باد"), value: `${fmt.number(weather.current.wind_direction_10m, 0)}°`, icon: Gauge },
+        { label: t("windDirection"), value: `${fmt.number(weather.current.wind_direction_10m, 0)}°`, icon: Gauge },
     ] : [];
 
     if (!city) {
         return (
             <MainLayout>
                 <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-                    <h1 className="text-xl font-bold text-slate-900">{text("City not found", "شهر پیدا نشد")}</h1>
-                    <Link href={`/${locale}/cities`} className="mt-4 inline-flex text-sm font-semibold text-blue-600 hover:text-blue-800">{text("Explore cities", "گشت‌وگذار بین شهرها")}</Link>
+                    <h1 className="text-xl font-bold text-slate-900">{t("cityNotFound")}</h1>
+                    <Link href={`/${locale}/cities`} className="mt-4 inline-flex text-sm font-semibold text-blue-600 hover:text-blue-800">{t("exploreCities")}</Link>
                 </div>
             </MainLayout>
         );
@@ -125,18 +125,18 @@ export default function PopularCityDetailsPage() {
             <div className="mx-auto w-full max-w-6xl space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <Link href={`/${locale}/cities`} className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-300">
-                        <ArrowLeft size={16} /> {text("Back to Cities", "بازگشت به شهرها")}
+                        <ArrowLeft size={16} /> {t("backToCities")}
                     </Link>
                     <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-800 dark:hover:bg-slate-800">
                         <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
-                        {text("Refresh", "به‌روزرسانی")}
+                        {t("refresh")}
                     </button>
                 </div>
 
-                {error && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"><span>{error}</span><button type="button" onClick={() => void load()} className="font-semibold text-blue-700">{text("Try again", "تلاش دوباره")}</button></div>}
+                {error && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"><span>{error}</span><button type="button" onClick={() => void load()} className="font-semibold text-blue-700">{t("tryAgain")}</button></div>}
 
                 {loading && !weather ? (
-                    <div className="space-y-5" aria-label={text("Loading city weather", "در حال بارگذاری آب‌وهوای شهر")} aria-busy="true">
+                    <div className="space-y-5" aria-label={t("loadingCityWeather")} aria-busy="true">
                         <div className="animate-pulse rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-8"><div className="flex flex-wrap items-center justify-between gap-6"><div className="space-y-4"><div className="h-4 w-32 rounded bg-slate-200" /><div className="flex items-center gap-4"><div className="h-14 w-14 rounded-full bg-slate-200" /><div className="space-y-2"><div className="h-10 w-32 rounded bg-slate-200" /><div className="h-4 w-28 rounded bg-slate-200" /></div></div></div><div className="w-full space-y-3 rounded-2xl bg-slate-50 p-4 sm:w-56"><div className="h-4 w-full rounded bg-slate-200" /><div className="h-4 w-4/5 rounded bg-slate-200" /><div className="h-4 w-3/4 rounded bg-slate-200" /></div></div></div>
                         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[0, 1, 2, 3].map(item => <div key={item} className="h-24 animate-pulse rounded-2xl border border-slate-100 bg-white p-4"><div className="h-4 w-24 rounded bg-slate-200" /><div className="mt-4 h-6 w-20 rounded bg-slate-200" /></div>)}</div>
                         <div className="rounded-2xl border border-slate-100 bg-white p-5"><div className="mb-5 h-5 w-36 animate-pulse rounded bg-slate-200" /><div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">{[0, 1, 2, 3, 4, 5, 6].map(item => <div key={item} className="h-28 animate-pulse rounded-xl bg-slate-100" />)}</div></div>
@@ -147,7 +147,7 @@ export default function PopularCityDetailsPage() {
                         <section className="city-current-weather-card overflow-hidden rounded-[28px] border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
                             <div className="flex flex-wrap items-center justify-between gap-8">
                                 <div>
-                                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{text("Current weather", "وضعیت فعلی هوا")}</p>
+                                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t("currentWeather")}</p>
                                     <div className="mt-4 flex items-center gap-5">
                                         {createElement(getWeatherIcon(weather.current.weather_code, weather.current.is_day), { size: 54, strokeWidth: 1.5, className: "text-blue-500 dark:text-blue-400" })}
                                         <div>
@@ -157,8 +157,8 @@ export default function PopularCityDetailsPage() {
                                     </div>
                                 </div>
                                 <div className="min-w-56 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 text-sm dark:border-slate-700 dark:bg-slate-950/70">
-                                    <p className="flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{text("Today’s high", "بیشینه امروز")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[0]))}{fmt.degree}</strong></p>
-                                    <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{text("Today’s low", "کمینه امروز")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[0]))}{fmt.degree}</strong></p>
+                                    <p className="flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{t("todaysHigh")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[0]))}{fmt.degree}</strong></p>
+                                    <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{t("todaysLow")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[0]))}{fmt.degree}</strong></p>
                                     <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{text("Local time", "ساعت محلی")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", timeZone: weather.timezone }).format(new Date())}</strong></p>
                                 </div>
                             </div>
@@ -195,7 +195,7 @@ export default function PopularCityDetailsPage() {
 
                         <section className="grid gap-4 lg:grid-cols-2">
                             <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5">
-                                <h2 className="mb-4 text-base font-bold text-slate-900">{text("Next hours", "ساعت‌های آینده")}</h2>
+                                <h2 className="mb-4 text-base font-bold text-slate-900">{t("nextHours")}</h2>
                                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                                     {weather.hourly.time.map((time, index) => ({ time, index })).filter(item => item.time >= weather.current.time).slice(0, 12).filter((_, index) => index % 2 === 0).map(({ time, index }) => (
                                         <div key={time} className="rounded-xl bg-slate-50 px-2 py-3 text-center"><p className="text-[11px] text-slate-500">{fmt.time(time)}</p><p className="mt-2 text-sm font-bold text-slate-800">{fmt.number(fmt.temp(weather.hourly.temperature_2m[index]))}{fmt.degree}</p><p className="mt-1 text-[10px] text-slate-500">{fmt.number(weather.hourly.wind_speed_10m[index], 0)} km/h</p></div>
@@ -203,18 +203,18 @@ export default function PopularCityDetailsPage() {
                                 </div>
                             </div>
                             <div className="city-sun-air-card rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5">
-                                <h2 className="mb-4 text-base font-bold text-slate-900">{text("Sun & air", "خورشید و کیفیت هوا")}</h2>
+                                <h2 className="mb-4 text-base font-bold text-slate-900">{t("sunAndAir")}</h2>
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="city-sun-air-tile rounded-xl bg-amber-50 p-3"><Sunrise size={18} className="text-amber-600" /><p className="mt-2 text-xs text-slate-500">{text("Sunrise", "طلوع آفتاب")}</p><p className="mt-1 font-bold text-slate-800">{fmt.time(weather.daily.sunrise[0])}</p></div>
                                     <div className="city-sun-air-tile rounded-xl bg-orange-50 p-3"><Sunset size={18} className="text-orange-600" /><p className="mt-2 text-xs text-slate-500">{text("Sunset", "غروب آفتاب")}</p><p className="mt-1 font-bold text-slate-800">{fmt.time(weather.daily.sunset[0])}</p></div>
-                                    <div className="city-sun-air-tile rounded-xl bg-sky-50 p-3"><Gauge size={18} className="text-sky-600" /><p className="mt-2 text-xs text-slate-500">{text("UV index", "شاخص UV")}</p><p className="mt-1 font-bold text-slate-800">{air?.uv_index != null ? fmt.number(air.uv_index, 0) : "—"}</p><p className="mt-1 text-[10px] text-slate-500">{text("Current", "فعلی")}</p></div>
-                                    <div className="city-sun-air-tile rounded-xl bg-emerald-50 p-3"><Droplets size={18} className="text-emerald-600" /><p className="mt-2 text-xs text-slate-500">{text("European AQI", "شاخص کیفیت هوا")}</p><p className="mt-1 font-bold text-slate-800">{air?.european_aqi != null ? fmt.number(air.european_aqi, 0) : "—"}</p><p className="mt-1 text-[10px] text-slate-500">{text("Current", "فعلی")}</p></div>
+                                    <div className="city-sun-air-tile rounded-xl bg-sky-50 p-3"><Gauge size={18} className="text-sky-600" /><p className="mt-2 text-xs text-slate-500">{t("uvIndex")}</p><p className="mt-1 font-bold text-slate-800">{air?.uv_index != null ? fmt.number(air.uv_index, 0) : "—"}</p><p className="mt-1 text-[10px] text-slate-500">{t("current")}</p></div>
+                                    <div className="city-sun-air-tile rounded-xl bg-emerald-50 p-3"><Droplets size={18} className="text-emerald-600" /><p className="mt-2 text-xs text-slate-500">{t("europeanAqi")}</p><p className="mt-1 font-bold text-slate-800">{air?.european_aqi != null ? fmt.number(air.european_aqi, 0) : "—"}</p><p className="mt-1 text-[10px] text-slate-500">{t("current")}</p></div>
                                 </div>
                             </div>
                         </section>
                     </>
                 ) : null}
-                <div className="flex justify-center pb-4"><Link href={`/${locale}/cities`} className="text-sm font-semibold text-blue-600 transition hover:text-blue-800">{text("Explore all cities", "دیدن همه شهرها")}</Link></div>
+                <div className="flex justify-center pb-4"><Link href={`/${locale}/cities`} className="text-sm font-semibold text-blue-600 transition hover:text-blue-800">{t("exploreAllCities")}</Link></div>
             </div>
         </MainLayout>
     );
