@@ -6,7 +6,6 @@ import {
     LockKeyhole,
     SlidersHorizontal,
     UserRound,
-    Settings2,
 } from "lucide-react";
 import { useState } from "react";
 import MainLayout from "@/components/layout/MainLayout";
@@ -42,16 +41,23 @@ export default function SettingPage() {
         >
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 py-2 sm:py-3">
                 <div className="min-w-0">
-                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-4 sm:mb-5">
+                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-4 min-w-0 sm:mb-5">
                         <div className="sm:hidden">
-                            <label className="sr-only" htmlFor="settings-section">{t("Choose a settings section", "انتخاب بخش تنظیمات")}</label>
-                            <div className="relative">
-                                <select id="settings-section" value={page} onChange={event => setPage(event.target.value as SectionId)}
-                                    className="w-full appearance-none rounded-2xl border border-slate-200 bg-white px-4 py-3.5 pe-11 text-sm font-semibold text-slate-800 shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-500/15 dark:border-[#2b405b] dark:bg-[#101e32] dark:text-slate-100 dark:focus:border-blue-400">
-                                    {sections.map(item => <option key={item.id} value={item.id}>{fa ? item.fa : item.label} · {fa ? item.hintFa : item.hint}</option>)}
-                                </select>
-                                <div className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-slate-500 dark:text-slate-400">
-                                    <Settings2 size={17} />
+                            <div className="-mx-1 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                                <div className="flex w-max min-w-full gap-2">
+                                    {sections.map(({ id, label, fa: persian, icon: Icon }) => {
+                                        const selected = page === id;
+                                        return (
+                                            <button key={id} type="button" aria-current={selected ? "page" : undefined} onClick={() => setPage(id)}
+                                                className={`flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 ${selected
+                                                    ? "bg-blue-600 text-white shadow-md shadow-blue-600/20 dark:bg-blue-500 dark:text-white"
+                                                    : "border border-slate-200 bg-white text-slate-600 dark:border-[#2b405b] dark:bg-[#101e32] dark:text-slate-300"
+                                                }`}>
+                                                <Icon size={16} strokeWidth={2} />
+                                                <span>{fa ? persian : label}</span>
+                                            </button>
+                                        );
+                                    })}
                                 </div>
                             </div>
                         </div>
