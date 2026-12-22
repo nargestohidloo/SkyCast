@@ -35,11 +35,11 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch, head
                             {headerSubtitle && <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400 sm:text-sm">{headerSubtitle}</p>}
                         </div>
                         {headerMeta && <span className="ms-2 hidden shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 lg:inline-flex"><CalendarDays size={14} />{headerMeta}</span>}
-                        {(headerIcon === "cities" || headerIcon === "settings") && <div className="ms-auto hidden items-center gap-2.5 rounded-2xl border border-blue-100/80 bg-gradient-to-r from-blue-50/90 to-indigo-50/70 px-3.5 py-2 dark:border-slate-700 dark:from-slate-800 dark:to-indigo-950/40 md:flex">
-                            <span className="grid size-9 place-items-center rounded-xl bg-white text-blue-600 shadow-sm dark:bg-slate-700 dark:text-blue-300">{headerIcon === "cities" ? <Globe2 size={18} strokeWidth={1.8} /> : <SlidersHorizontal size={18} strokeWidth={1.8} />}</span>
+                        {headerIcon === "cities" && <div className="ms-auto hidden items-center gap-2.5 rounded-2xl border border-blue-100/80 bg-gradient-to-r from-blue-50/90 to-indigo-50/70 px-3.5 py-2 dark:border-slate-700 dark:from-slate-800 dark:to-indigo-950/40 md:flex">
+                            <span className="grid size-9 place-items-center rounded-xl bg-white text-blue-600 shadow-sm dark:bg-slate-700 dark:text-blue-300"><Globe2 size={18} strokeWidth={1.8} /></span>
                             <span className="min-w-0">
-                                <span className="block text-xs font-semibold text-slate-700 dark:text-slate-200">{headerIcon === "cities" ? t("discoverWorldwide") : t("settingsHeaderTitle")}</span>
-                                <span className="mt-0.5 block text-[11px] text-slate-500 dark:text-slate-400">{headerIcon === "cities" ? t("weatherEverywhere") : t("settingsHeaderDescription")}</span>
+                                <span className="block text-xs font-semibold text-slate-700 dark:text-slate-200">{t("discoverWorldwide")}</span>
+                                <span className="mt-0.5 block text-[11px] text-slate-500 dark:text-slate-400">{t("weatherEverywhere")}</span>
                             </span>
                         </div>}
                     </div>
