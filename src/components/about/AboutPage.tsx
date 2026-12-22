@@ -215,8 +215,8 @@ export default function AboutPage() {
                         </div>
                         <p className="max-w-4xl text-sm leading-7 text-slate-600 dark:text-slate-300">
                             {text(
-                                "SkyCast brings weather forecasts, city exploration, air quality and interactive maps together in one responsive dashboard. I built it to practice and bring together front-end development, API integration and thoughtful UI/UX decisions.",
-                                "SkyCast یک داشبورد واکنش‌گراست که پیش‌بینی آب‌وهوا، جست‌وجوی شهرها، کیفیت هوا و نقشه‌های تعاملی رو کنار هم قرار می‌ده. این پروژه رو ساختم تا مهارت‌های فرانت‌اند، کار با API و تصمیم‌های مربوط به UI/UX رو در یک محصول واقعی کنار هم به کار بگیرم."
+                                "SkyCast brings everything you need to keep up with the weather into one place — from forecasts and air quality to exploring cities and interactive maps. I built it as a way to put my front-end skills into practice, work with real-world APIs and create an experience that looks good and feels easy to use.",
+                                "SkyCast همه‌چیزی رو که برای دنبال کردن وضعیت آب‌وهوا نیاز داری، یه‌جا جمع کرده؛ از پیش‌بینی هوا و کیفیت هوا گرفته تا گشت‌وگذار بین شهرها و نقشه‌های تعاملی. این پروژه رو ساختم تا مهارت‌های فرانت‌اند رو توی عمل به کار بگیرم، با APIهای واقعی کار کنم و تجربه‌ای بسازم که هم ظاهر خوبی داشته باشه و هم استفاده ازش راحت باشه."
                             )}
                         </p>
                         <a
