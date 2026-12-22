@@ -19,7 +19,7 @@ export default function LanguageToggle() {
         <button
             type="button"
             onClick={switchLanguage}
-            aria-label={locale === "en" ? "Switch to Persian" : "Switch to English"}
+            aria-label={locale === "en" ? "Switch to Persian" : "تغییر زبان به انگلیسی"}
             className="shrink-0 rounded-lg border border-blue-100 px-2.5 py-2 text-xs font-semibold text-blue-800 transition hover:bg-blue-50 sm:px-3"
         >
             {locale === "en" ? "فارسی" : "English"}

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createElement } from "react";
-import { MapPin, RotateCw } from "lucide-react";
+import { Locate, MapPin, RotateCw } from "lucide-react";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import MainLayout from "@/components/layout/MainLayout";
 import { usePreferences, type Metric } from "@/hooks/usePreferences";
@@ -21,6 +21,8 @@ export default function MapsPage() {
     const [layer, setLayer] = useState<Metric>();
     const [query, setQuery] = useState("");
     const [message, setMessage] = useState("");
+    const [locating, setLocating] = useState(false);
+    const [weatherRetry, setWeatherRetry] = useState(0);
     const [searchResults, setSearchResults] = useState<City[]>([]);
     const [result, setResult] = useState<{ city: City; data?: WeatherApiData }>();
     const request = useRef(0);
@@ -39,23 +41,25 @@ export default function MapsPage() {
             .then(data => { if (active) setResult({ city, data }); })
             .catch(() => { if (active) setResult({ city }); });
         return () => { active = false; };
-    }, [city]);
+    }, [city, weatherRetry]);
 
-    useEffect(() => {
-        let active = true;
-        const requestId = request.current;
+    function useMyLocation() {
+        const requestId = ++request.current;
+        setLocating(true);
+        setSelected(undefined);
+        setQuery("");
+        setSearchResults([]);
+        setMessage("");
 
         if (!navigator.geolocation) {
-            queueMicrotask(() => {
-                if (active) setMessage(t("geolocationUnsupported"));
-            });
+            setMessage(t("geolocationUnsupported"));
+            setLocating(false);
             return;
         }
 
         navigator.geolocation.getCurrentPosition(
-            (position) => {
-                if (!active || requestId !== request.current) return;
-
+            position => {
+                if (requestId !== request.current) return;
                 const location: City = {
                     id: -1,
                     name: t("yourLocation"),
@@ -63,30 +67,21 @@ export default function MapsPage() {
                     latitude: position.coords.latitude,
                     longitude: position.coords.longitude,
                 };
-
                 setSelected(location);
-                setQuery("");
-                setSearchResults([]);
-                setMessage("");
+                setLocating(false);
             },
             () => {
-                if (!active || requestId !== request.current) return;
+                if (requestId !== request.current) return;
                 setMessage(t("locationUnavailable"));
+                setLocating(false);
             },
-            {
-                enableHighAccuracy: false,
-                timeout: 10000,
-                maximumAge: 300000,
-            }
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
         );
-
-        return () => {
-            active = false;
-        };
-    }, [t]);
+    }
 
     const selectCity = useCallback((location: City) => {
         request.current++;
+        setLocating(false);
         setMessage("");
         setSearchResults([]);
         setQuery(location.name);
@@ -96,6 +91,7 @@ export default function MapsPage() {
     async function handleSearch() {
         if (!query.trim()) return;
         const id = ++request.current;
+        setLocating(false);
         setMessage(t("searching"));
         try {
             const matches = await searchCities(query.trim());
@@ -115,9 +111,20 @@ export default function MapsPage() {
                         <div className="flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-2xl border border-[#d8e5f4] bg-white text-[#426b9e] shadow-sm dark:border-[#344b68] dark:bg-[#1a2a40] dark:text-[#a8c9f4]"><MapPin size={20} strokeWidth={1.8} /></span><div><h1 className="text-2xl font-semibold tracking-tight text-[#172b46] dark:text-[#f0f5ff]">{t("weatherMap")}</h1><p className="mt-1 text-sm text-[#687b94] dark:text-[#a9bbd3]">{t("searchOrSelectMap")}</p></div></div>
                         
                     </div>
-                    <MapToolbar metric={metric} onChange={setLayer} />
+                    <div className="flex flex-wrap items-center gap-2">
+                        <button type="button" onClick={useMyLocation} disabled={locating}
+                            className="flex items-center gap-2 rounded-xl border border-[#d5e2f1] bg-white px-3 py-2.5 text-xs font-semibold text-[#355b87] shadow-sm transition hover:border-blue-300 hover:bg-blue-50 disabled:cursor-wait disabled:opacity-60 dark:border-[#344b68] dark:bg-[#1a2a40] dark:text-[#c6dcf7] dark:hover:bg-[#263b55] sm:text-sm">
+                            <Locate size={16} className={locating ? "animate-pulse" : ""} />
+                            {locating ? t("locating") : t("useMyLocation")}
+                        </button>
+                        <MapToolbar metric={metric} onChange={setLayer} />
+                    </div>
                 </div>
                 <p role="status" className="mb-3 text-sm text-blue-700 empty:hidden dark:text-blue-300">{message}</p>
+                {result?.city === city && !result.data && <p role="alert" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200">
+                    {t("weatherUnavailable")}
+                    <button type="button" onClick={() => setWeatherRetry(value => value + 1)} className="ms-1 font-semibold underline underline-offset-2">{t("refreshWeather")}</button>
+                </p>}
                 {searchResults.length > 0 && (
                     <div className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                         {searchResults.map((location, index) => (

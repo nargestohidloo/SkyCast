@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function SideBar() {
-    const { locale, t } = useLocale();
+    const { locale, t, text } = useLocale();
     const MyData = [
         { id: 1, name: t("home"), icon: House, href: `/${locale}` },
         { id: 2, name: t("maps"), icon: Map, href: `/${locale}/maps` },
@@ -22,7 +22,7 @@ export default function SideBar() {
             <div className="hidden lg:block">
                 <Link
                     href={`/${locale}`}
-                    aria-label="SkyCast home"
+                    aria-label={text("SkyCast home", "صفحه اصلی اسکای‌کست")}
                     className="flex items-center gap-3 rounded-2xl px-3 py-4 transition-colors duration-200 hover:bg-blue-50/70 dark:hover:bg-slate-800 dark:hover:ring-1 dark:hover:ring-slate-700"
                 >
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-slate-800">
@@ -43,10 +43,10 @@ export default function SideBar() {
                 <div className="mx-3 mb-5 mt-2 h-px bg-slate-100 dark:bg-slate-800" />
             </div>
 
-            <nav className="flex h-full w-full items-center justify-around gap-1 lg:h-auto lg:flex-col lg:items-stretch lg:justify-start lg:gap-2">
+            <nav aria-label={text("Main navigation", "ناوبری اصلی")} className="flex h-full w-full items-center justify-around gap-1 lg:h-auto lg:flex-col lg:items-stretch lg:justify-start lg:gap-2">
                 {MyData.map((val) => {
                     const Icon = val.icon;
-                    const isActive = pathname === val.href;
+                    const isActive = pathname === val.href || (val.id !== 1 && pathname.startsWith(`${val.href}/`));
                     return (
                         <Link
                             key={val.id}

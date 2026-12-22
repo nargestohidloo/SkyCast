@@ -124,7 +124,7 @@ export function useWeather(includeAir = true) {
         } finally {
             if (request.current === id) setLoading(false);
         }
-    }, [includeAir, t]);
+    }, [activeCityKey, includeAir, t]);
 
     useEffect(() => {
         if (includeAir) {

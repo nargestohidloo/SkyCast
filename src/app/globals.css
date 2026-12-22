@@ -62,6 +62,16 @@ dialog { color: var(--ink); }
   [data-theme=dark] .hover\:text-white:hover { color: white; }
   [data-theme=dark] .hover\:text-blue-700:hover { color: #c4deff; }
   [data-theme=dark] .bg-rose-50 { background: #492637; color: #ffacc3; }
+  [data-theme=dark] .bg-amber-50 { background: #3d321a; color: #fcd34d; }
+  [data-theme=dark] .text-amber-900 { color: #fcd34d; }
+  [data-theme=dark] .border-amber-200 { border-color: #6b5424; }
+  [data-theme=dark] .bg-green-100 { background: #173b2e; color: #86efac; }
+  [data-theme=dark] .bg-lime-100 { background: #34421b; color: #bef264; }
+  [data-theme=dark] .bg-yellow-100 { background: #493c17; color: #fde047; }
+  [data-theme=dark] .bg-orange-50 { background: #3d2b1c; color: #fdba74; }
+  [data-theme=dark] .bg-orange-100 { background: #4a2e1a; color: #fdba74; }
+  [data-theme=dark] .bg-red-100 { background: #4a2028; color: #fca5a5; }
+  [data-theme=dark] .bg-purple-100 { background: #382b55; color: #d8b4fe; }
   [data-theme=dark] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(1.25) contrast(.86) saturate(.8); }
   [data-theme=dark] .leaflet-container { background: #162236; }
   [data-theme=dark] .leaflet-control-attribution { background: #132137; color: #d7e5ff; }
