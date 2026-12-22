@@ -20,17 +20,17 @@ export default function ReportChart({ daily }: { daily: DailyWeather }) {
     }));
 
     return (
-        <section className="min-w-0 rounded-2xl bg-white p-4 shadow-sm sm:p-6">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <section className="min-w-0 rounded-2xl bg-white p-3.5 shadow-sm sm:p-4">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold">{t("sevenDayOutlook")}</h2>
                 <div className="flex rounded-xl bg-slate-100 p-1 text-xs sm:text-sm">
                     {[t("temperature"), t("precipitation")].map((name, index) => (
                         <button key={name} aria-pressed={rain === Boolean(index)} onClick={() => setRain(Boolean(index))}
-                            className="rounded-lg px-3 py-2 aria-pressed:bg-white aria-pressed:text-blue-700 aria-pressed:shadow-sm">{name}</button>
+                            className="rounded-lg px-2.5 py-1.5 aria-pressed:bg-white aria-pressed:text-blue-700 aria-pressed:shadow-sm">{name}</button>
                     ))}
                 </div>
             </div>
-            <div className="h-64">
+            <div className="h-60">
                 <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart data={rows} margin={{ left: 0, right: 12, top: 10 }}>
                         <CartesianGrid vertical={false} stroke="var(--plot-line)" />
