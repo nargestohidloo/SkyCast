@@ -72,7 +72,7 @@ export default function RecentlyCities({ cities, onSelectCity }: RecentlyCitiesP
                 <span className="text-xs font-normal text-slate-400">({cities.length}/5)</span>
             </div>
             {cities.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-slate-200 bg-white/70 px-4 py-5 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
+                <p className="rounded-2xl border border-dashed border-slate-200 bg-white/70 px-4 py-5 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                     {text("Cities you open will appear here.", "شهرهایی که صفحه آب‌وهوایشون رو باز کنی، اینجا نمایش داده می‌شن.")}
                 </p>
             ) : (
