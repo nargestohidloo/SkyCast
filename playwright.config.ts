@@ -18,5 +18,9 @@ export default defineConfig({
     url: "http://127.0.0.1:3000/en/settings",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    env: {
+      ...process.env,
+      BETTER_AUTH_SECRET: "skycast-playwright-test-secret-only-not-for-production",
+    },
   },
 });
