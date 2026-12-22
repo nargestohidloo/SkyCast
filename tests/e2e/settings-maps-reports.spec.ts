@@ -94,7 +94,7 @@ test.describe("Settings, Maps and Reports", () => {
     await preferences.click();
 
     await expect(preferences).toHaveAttribute("aria-current", "page");
-    await expect(page.getByRole("heading", { name: "Preferences", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Preferences", exact: true }).first()).toBeVisible();
   });
 
   test("Maps layer controls update the selected metric", async ({ page }) => {
