@@ -50,7 +50,7 @@ export default function Page() {
       setSearchQuery={setSearchQuery}
       handleSearch={handleSearch}
     >
-      <div className="w-full min-w-0 space-y-5">
+      <div className="w-full min-w-0 space-y-3.5">
         {error && (
           <div
             role="alert"
@@ -87,7 +87,7 @@ export default function Page() {
             className="w-full min-w-0 space-y-4"
             aria-busy={loading}
           >
-            <div className="grid w-full min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            <div className="grid w-full min-w-0 grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
               <div className="h-full min-w-0">
                 <CurrentWeather
                   weather={weather}
@@ -111,7 +111,7 @@ export default function Page() {
               </div>
             </div>
 
-            <div className="grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-[minmax(0,1fr)_320px_210px]">
+            <div className="grid w-full min-w-0 grid-cols-1 gap-3 md:grid-cols-2 2xl:grid-cols-[minmax(0,1fr)_320px_210px]">
               <div className="h-full min-w-0 md:col-span-2 2xl:col-span-1">
                 <Forecast
                   daily={daily}
@@ -130,7 +130,7 @@ export default function Page() {
               </div>
             </div>
 
-            <div className="grid w-full min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,480px)_minmax(0,1fr)]">
+            <div className="grid w-full min-w-0 grid-cols-1 gap-3 xl:grid-cols-[minmax(0,480px)_minmax(0,1fr)]">
               <div className="h-full min-w-0">
                 <PrecipitationLevels daily={daily} />
               </div>
