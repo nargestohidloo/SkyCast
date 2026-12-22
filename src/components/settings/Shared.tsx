@@ -26,8 +26,8 @@ export const danger = "rounded-xl border border-rose-300 px-4 py-2.5 text-sm fon
 
 export function Panel({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
     return (
-        <section className="relative min-w-0 overflow-hidden rounded-[24px] border border-slate-200/80 bg-gradient-to-br from-white via-white to-slate-50/80 p-5 shadow-[0_8px_28px_rgba(15,35,70,0.045)] dark:border-[#263b55] dark:from-[#13243a] dark:via-[#111f33] dark:to-[#0e1b2e] dark:shadow-[0_12px_36px_rgba(0,0,0,0.18)] sm:p-6">
-            <div className="mb-5 flex items-start gap-3">
+        <section className="relative min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-slate-50/80 p-4 shadow-[0_8px_28px_rgba(15,35,70,0.045)] dark:border-[#263b55] dark:from-[#13243a] dark:via-[#111f33] dark:to-[#0e1b2e] dark:shadow-[0_12px_36px_rgba(0,0,0,0.18)] sm:rounded-[24px] sm:p-6">
+            <div className="mb-4 flex items-start gap-2.5 sm:mb-5 sm:gap-3">
                 <span className="mt-0.5 h-7 w-1 shrink-0 rounded-full bg-gradient-to-b from-blue-500 to-sky-300 dark:from-blue-400 dark:to-cyan-400" />
                 <div className="min-w-0"><h2 className="text-base font-bold tracking-tight text-slate-900 dark:text-slate-100">{title}</h2>
                     {description && <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{description}</p>}</div>
@@ -39,8 +39,8 @@ export function Panel({ title, description, children }: { title: string; descrip
 
 export function Row({ title, text, children }: { title: string; text?: string; children: ReactNode }) {
     return (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-100/90 bg-slate-50/70 px-4 py-3.5 transition-colors hover:border-blue-100 hover:bg-blue-50/40 dark:border-[#2a405b] dark:bg-[#182a41]/85 dark:hover:border-[#3a5574] dark:hover:bg-[#1d334e]">
-            <div className="min-w-32 flex-1">
+        <div className="flex min-w-0 flex-col items-stretch justify-between gap-3 rounded-2xl border border-slate-100/90 bg-slate-50/70 px-3.5 py-3.5 transition-colors hover:border-blue-100 hover:bg-blue-50/40 dark:border-[#2a405b] dark:bg-[#182a41]/85 dark:hover:border-[#3a5574] dark:hover:bg-[#1d334e] sm:flex-row sm:items-center sm:gap-4 sm:px-4">
+            <div className="min-w-0 flex-1">
                 <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{title}</h3>
                 {text && <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{text}</p>}
             </div>
