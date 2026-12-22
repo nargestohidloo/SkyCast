@@ -44,7 +44,7 @@ export function Row({ title, text, children }: { title: string; text?: string; c
                 <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{title}</h3>
                 {text && <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{text}</p>}
             </div>
-            {children}
+            <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:justify-end [&>button:not([role=switch])]:w-full [&>select]:w-full sm:[&>button:not([role=switch])]:w-auto sm:[&>select]:w-40">{children}</div>
         </div>
     );
 }
