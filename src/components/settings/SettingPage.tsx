@@ -20,46 +20,11 @@ import PreferencesPanel from "./PreferencesPanel";
 import { Subscription } from "./Services";
 
 const sections = [
-    {
-        id: "account",
-        label: "Account",
-        fa: "حساب کاربری",
-        hint: "Manage your personal information",
-        hintFa: "اطلاعات شخصی و پروفایل خودت رو مدیریت کن",
-        icon: UserRound,
-    },
-    {
-        id: "security",
-        label: "Security",
-        fa: "امنیت",
-        hint: "Password and active sessions",
-        hintFa: "رمز عبور و نشست‌های فعال",
-        icon: LockKeyhole,
-    },
-    {
-        id: "privacy",
-        label: "Privacy",
-        fa: "حریم خصوصی",
-        hint: "Manage your data and privacy",
-        hintFa: "اطلاعات و حریم خصوصی خودت رو مدیریت کن",
-        icon: Fingerprint,
-    },
-    {
-        id: "preferences",
-        label: "Preferences",
-        fa: "تنظیمات شخصی",
-        hint: "Customize your SkyCast experience",
-        hintFa: "اسکای‌کست رو مطابق سلیقه‌ات تنظیم کن",
-        icon: SlidersHorizontal,
-    },
-    {
-        id: "subscription",
-        label: "Subscription",
-        fa: "اشتراک",
-        hint: "Your plan and available features",
-        hintFa: "طرح و امکانات اشتراک",
-        icon: CreditCard,
-    },
+    { id: "account", label: "Account", fa: "حساب کاربری", hint: "Manage your personal information", hintFa: "اطلاعات شخصی و پروفایل خودت رو مدیریت کن", icon: UserRound },
+    { id: "security", label: "Security", fa: "امنیت", hint: "Password and active sessions", hintFa: "رمز عبور و نشست‌های فعال", icon: LockKeyhole },
+    { id: "privacy", label: "Privacy", fa: "حریم خصوصی", hint: "Manage your data and privacy", hintFa: "اطلاعات و حریم خصوصی خودت رو مدیریت کن", icon: Fingerprint },
+    { id: "preferences", label: "Preferences", fa: "تنظیمات شخصی", hint: "Customize your SkyCast experience", hintFa: "اسکای‌کست رو مطابق سلیقه‌ات تنظیم کن", icon: SlidersHorizontal },
+    { id: "subscription", label: "Subscription", fa: "اشتراک", hint: "Your plan and available features", hintFa: "طرح و امکانات اشتراک", icon: CreditCard },
 ] as const;
 
 type SectionId = (typeof sections)[number]["id"];
@@ -67,7 +32,6 @@ type SectionId = (typeof sections)[number]["id"];
 export default function SettingPage() {
     const { user, fa, t } = useSettings();
     const [page, setPage] = useState<SectionId>("account");
-
     const active = sections.find(item => item.id === page) ?? sections[0];
     const ActiveIcon = active.icon;
     const Arrow = fa ? ChevronLeft : ChevronRight;
@@ -75,18 +39,15 @@ export default function SettingPage() {
     return (
         <MainLayout
             headerTitle={t("Settings", "تنظیمات")}
-            headerSubtitle={t(
-                "Manage your account and personalize SkyCast.",
-                "حساب و تجربه شخصی خودت رو در اسکای‌کست مدیریت کن."
-            )}
+            headerSubtitle={t("Manage your account and personalize SkyCast.", "حساب و تجربه شخصی خودت رو در اسکای‌کست مدیریت کن.")}
             headerIcon="settings"
         >
             <div
                 dir={fa ? "rtl" : "ltr"}
                 lang={fa ? "fa" : "en"}
-                className="mx-auto w-full max-w-7xl px-1 py-3 sm:px-3"
+                className="w-full py-3"
             >
-                <div className="grid items-start gap-4 lg:grid-cols-[208px_minmax(0,1fr)] xl:gap-5">
+                <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[200px_minmax(0,1fr)] xl:gap-4">
                     <aside className="min-w-0 lg:sticky lg:top-5">
                         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                             <div className="hidden border-b border-slate-100 px-4 py-3 dark:border-slate-800 lg:block">
@@ -120,9 +81,7 @@ export default function SettingPage() {
                                         >
                                             <Icon size={17} strokeWidth={selected ? 2.1 : 1.8} className="shrink-0" />
                                             <span className="whitespace-nowrap">{fa ? persian : label}</span>
-                                            {selected && (
-                                                <Arrow size={14} className="ms-auto hidden shrink-0 lg:block" />
-                                            )}
+                                            {selected && <Arrow size={14} className="ms-auto hidden shrink-0 lg:block" />}
                                         </button>
                                     );
                                 })}
@@ -163,7 +122,6 @@ export default function SettingPage() {
 
                         <div className="min-w-0 space-y-4">
                             {page === "account" && <Profile />}
-
                             {page === "security" && (
                                 user ? (
                                     <Security user={user} />
@@ -179,7 +137,6 @@ export default function SettingPage() {
                                     </Panel>
                                 )
                             )}
-
                             {page === "privacy" && <Privacy />}
                             {page === "preferences" && <PreferencesPanel />}
                             {page === "subscription" && <Subscription />}
