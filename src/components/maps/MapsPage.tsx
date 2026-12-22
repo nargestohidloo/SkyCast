@@ -199,6 +199,7 @@ export default function MapsPage() {
                                 <button aria-label={t("refreshWeather")} className="maps-refresh-button flex size-9 shrink-0 items-center justify-center rounded-full border border-[#dce7f4] bg-white/80 text-[#7188a5] shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:border-[#3a506b] dark:bg-[#223650] dark:text-[#a9bbd2] dark:hover:border-blue-400/50 dark:hover:bg-blue-400/10 dark:hover:text-blue-200" onClick={() => selectCity({ ...city })}><RotateCw size={15} /></button>
                             </div>
                             {current ? (
+                                <>
                                 <div className="mt-3 flex items-center justify-between gap-3 rounded-[16px] border border-[#e1ebf7] bg-white/75 px-3 py-2.5 shadow-[0_3px_12px_rgba(44,78,120,0.04)] dark:border-[#344b67] dark:bg-[#20334b]/80">
                                     <div className="min-w-0">
                                         <p className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[#8294aa] dark:text-[#9aadc6]">{metric === "temperature_2m" ? t("temperature") : metric === "relative_humidity_2m" ? t("humidity") : t("wind")}</p>
@@ -218,6 +219,7 @@ export default function MapsPage() {
                                         <p className="mt-0.5 text-sm font-bold tabular-nums text-[#294767] dark:text-[#e8f2ff]">{fmt.wind(current.wind_speed_10m)}</p>
                                     </div>
                                 </div>
+                                </>
                             ) : result?.city === city ? (
                                 <p className="mt-5 text-sm text-slate-500 dark:text-slate-400">{t("weatherUnavailable")}</p>
                             ) : (
