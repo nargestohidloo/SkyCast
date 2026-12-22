@@ -44,12 +44,10 @@ SkyCast brings together current weather conditions, forecasts, air quality infor
 ### 🎨 User Experience
 - Modern and clean interface.
 - Dark and light themes.
+- English and Persian language support.
+- Browser-local preferences, recent places, and favorite cities.
+- No account or sign-in required.
 - Responsive layouts for different screen sizes.
-- Reusable and component-based UI structure.
-
-### 🔐 Authentication
-- Account functionality powered by Better Auth.
-- Environment-based configuration for authentication secrets.
 
 ---
 
@@ -65,7 +63,6 @@ SkyCast brings together current weather conditions, forecasts, air quality infor
 | Recharts | Charts and data visualization |
 | Leaflet | Interactive maps |
 | React Leaflet | React integration for Leaflet |
-| Better Auth | Authentication |
 | Open-Meteo API | Weather and forecast data |
 
 ---
@@ -125,31 +122,21 @@ cd SkyCast
 npm ci
 ```
 
-### 4. Configure environment variables
-
-Create a local environment file:
-
-```bash
-cp .env.example .env.local
-```
-
-Set a unique `BETTER_AUTH_SECRET` containing at least 32 characters.
-
-For more information about account configuration, storage, and deployment requirements, see [ACCOUNTS.md](./ACCOUNTS.md).
-
-### 5. Start the development server
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-### 6. Open the application
+### 5. Open the application
 
 Visit:
 
 ```text
 http://localhost:3000
 ```
+
+No account credentials or database configuration are required.
 
 ---
 
