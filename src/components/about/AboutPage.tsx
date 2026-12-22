@@ -216,7 +216,7 @@ export default function AboutPage() {
                                 href={href}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/60 dark:border-0 dark:hover:border-0 dark:hover:bg-blue-500/10"
+                                className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/60 dark:border-slate-700/80 dark:bg-slate-800/50 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/10"
                             >
                                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-700 transition-colors group-hover:bg-blue-100 group-hover:text-blue-800 dark:bg-slate-800 dark:text-slate-200 dark:group-hover:bg-blue-500/20 dark:group-hover:text-blue-200">
                                     <Icon size={18} />
@@ -230,7 +230,7 @@ export default function AboutPage() {
                         ))}
                         <a
                             href="tel:+989915476334"
-                            className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/60 dark:border-slate-800 dark:hover:border-blue-400/30 dark:hover:bg-blue-500/10"
+                            className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/60 dark:border-slate-700/80 dark:bg-slate-800/50 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/10"
                         >
                             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-700 transition-colors group-hover:bg-blue-100 group-hover:text-blue-800 dark:bg-slate-800 dark:text-slate-200 dark:group-hover:bg-blue-500/20 dark:group-hover:text-blue-200">
                                 <Phone size={18} />
