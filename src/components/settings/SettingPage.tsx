@@ -41,19 +41,6 @@ export default function SettingPage() {
             headerIcon="settings"
         >
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full py-3">
-                <div className="mb-5 overflow-hidden rounded-[26px] border border-blue-100/80 bg-gradient-to-br from-white via-[#f8fbff] to-[#edf5ff] p-5 shadow-[0_12px_35px_rgba(47,91,150,0.07)] dark:border-[#263d59] dark:from-[#17283e] dark:via-[#14243a] dark:to-[#172d49] sm:p-6">
-                    <div className="flex items-center gap-4">
-                        <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20 dark:bg-blue-500">
-                            <Settings2 size={23} strokeWidth={1.8} />
-                        </div>
-                        <div className="min-w-0">
-                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-300">{t("PERSONAL SPACE", "فضای شخصی")}</p>
-                            <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-white">{t("Make SkyCast yours", "اسکای‌کست رو برای خودت تنظیم کن")}</h2>
-                            <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{t("Everything you need to manage your account and experience, all in one place.", "همه چیزهایی که برای مدیریت حساب و شخصی‌سازی تجربه‌ات نیاز داری، یک‌جا جمع شده.")}</p>
-                        </div>
-                    </div>
-                </div>
-
                 <div className="min-w-0">
                     <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-5 rounded-[24px] border border-slate-200/80 bg-white/90 p-2 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
