@@ -10,7 +10,6 @@ import {
     CodeXml,
     BriefcaseBusiness,
     ExternalLink,
-    Github,
     Phone,
     Sparkles,
 } from "lucide-react";
