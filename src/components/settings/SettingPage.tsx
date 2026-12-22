@@ -32,19 +32,6 @@ export default function SettingPage() {
     return (
         <MainLayout headerTitle={t("Settings", "تنظیمات")} headerSubtitle={t("Manage your account and personalize SkyCast.", "حساب و تجربهٔ شخصی خودت رو در اسکای‌کست مدیریت کن.")} headerIcon="settings">
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="mx-auto max-w-6xl py-3 sm:px-2">
-                <div className="mb-5 mt-4 overflow-hidden rounded-3xl border border-blue-100/70 bg-linear-to-br from-blue-50 via-white to-sky-50 p-5 dark:border-slate-700/70 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 sm:p-7">
-                    <div className="flex items-center gap-3">
-                        <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
-                            <SlidersHorizontal size={22} />
-                        </div>
-                        <div className="min-w-0">
-                            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-300">{t("YOUR SPACE", "فضای شخصی تو")}</p>
-                            <h2 className="mt-1 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">{t("Make SkyCast yours", "اسکای‌کست رو برای خودت تنظیم کن")}</h2>
-                            <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-400">{t("A few thoughtful settings make your weather experience feel just right.", "با چند تنظیم ساده، تجربه آب‌وهوا رو دقیقاً مطابق سلیقه‌ات کن.")}</p>
-                        </div>
-                    </div>
-                </div>
-
                 <div className="grid items-start gap-5 md:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)]">
                     <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")}
                         className="rounded-2xl border border-slate-200/80 bg-white p-2 shadow-sm dark:border-slate-700 dark:bg-slate-900 md:sticky md:top-6 md:p-3">
