@@ -1,21 +1,6 @@
 ﻿import { CheckCircle2 } from "lucide-react";
 import { Panel, Row, Toggle, Notice, useSettings } from "./Shared";
 
-export function Notifications() {
-    const { settings, change, notice, t } = useSettings();
-    return (
-        <Panel title={t("Notifications", "اعلان‌ها")} description={t("Forecast updates appear in the header while SkyCast is open.", "وقتی برنامه باز است، اعلان‌های شهر پیش‌فرض در هدر نمایش داده می‌شوند.")}>
-            <Toggle title={t("In-app notifications", "اعلان داخل برنامه")} checked={settings.inApp} onChange={inApp => change({ inApp })} />
-            <Toggle title={t("Weather updates", "وضعیت آب‌وهوا")} text={t("Current temperature and today’s range.", "دمای فعلی و بازه دمای امروز.")}
-                disabled={!settings.inApp} checked={settings.updates} onChange={updates => change({ updates })} />
-            <Toggle title={t("Weather alerts", "هشدارهای جوی")} text={t("Today’s forecast for thunderstorms, heavy rain or snow. No official warning feed is connected.", "پیش‌بینی رعدوبرق، بارش سنگین یا برف امروز. سرویس هشدار رسمی متصل نیست.")}
-                disabled={!settings.inApp} checked={settings.alerts} onChange={alerts => change({ alerts })} />
-            <Toggle title={t("Email notifications", "اعلان ایمیلی")} text={t("Email delivery is not configured.", "سرویس ارسال ایمیل متصل نیست.")} checked={false} disabled />
-            <Notice>{notice}</Notice>
-        </Panel>
-    );
-}
-
 export function Subscription() {
     const { t } = useSettings();
     return (
