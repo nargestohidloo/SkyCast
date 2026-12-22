@@ -114,7 +114,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                     <ArrowLeft className="transition-transform group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5" size={16} />
                     {t("backToSkyCast")}
                 </Link>
-                <div className="flex items-center gap-2 rounded-full border border-slate-200/70 bg-white/70 p-1.5 shadow-sm backdrop-blur dark:border-[#344963] dark:bg-[#14243a]/75">
+                <div className="flex items-center gap-2">
                     <LanguageToggle />
                     <ThemeSwitch />
                 </div>
