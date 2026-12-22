@@ -109,7 +109,7 @@ export default function AccountForm({ login }: { login: boolean }) {
         <main dir={dir} lang={locale} className="relative mx-auto flex min-h-dvh max-w-6xl flex-col px-4 py-3 sm:px-7 lg:px-8">
             <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[420px] max-w-5xl rounded-full bg-blue-300/20 blur-[100px] dark:bg-blue-500/10" />
 
-            <header className="mb-4 flex items-center justify-between">
+            <header className="relative z-50 mb-4 flex items-center justify-between">
                 <Link href={`/${locale}`} className="group inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white/70 px-4 py-2.5 text-sm font-medium text-slate-600 shadow-sm backdrop-blur transition hover:border-blue-200 hover:text-blue-700 dark:border-[#344963] dark:bg-[#14243a]/75 dark:text-slate-300 dark:hover:border-blue-400/50 dark:hover:text-blue-200">
                     <ArrowLeft className="transition-transform group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5" size={16} />
                     {t("backToSkyCast")}
