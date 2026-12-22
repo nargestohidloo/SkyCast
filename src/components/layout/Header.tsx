@@ -47,7 +47,7 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch, head
                     className="flex items-center gap-2 rounded-full py-1 pe-1 ps-1 text-sm text-slate-800 transition hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800 sm:ps-2">
                     <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                         {user?.image?.startsWith("data:image/jpeg;base64,")
-                            ? <Image unoptimized src={user.image} alt="" width={36} height={36} className="rounded-full" />
+                            ? <Image unoptimized src={user.image} alt="" width={32} height={32} className="rounded-full" />
                             : user ? <UserRound size={18} /> : <UserRoundPlus size={18} />}
                     </span>
                     <span className="hidden max-w-36 truncate font-medium text-blue-700 dark:text-blue-300 sm:block">
