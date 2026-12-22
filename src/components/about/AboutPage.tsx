@@ -60,7 +60,7 @@ export default function AboutPage() {
                         <div className="relative mx-auto grid size-28 shrink-0 place-items-center overflow-hidden rounded-[28px] border border-blue-100 bg-blue-50 text-3xl font-bold text-blue-700 shadow-sm dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-blue-200 sm:mx-0 sm:size-32">
                             {photoAvailable ? (
                                 <Image
-                                    src="/images/narges-profile.jpg"
+                                    src="/images/mi.png"
                                     alt="Narges Tohidloo"
                                     fill
                                     sizes="128px"
