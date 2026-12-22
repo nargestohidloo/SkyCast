@@ -35,7 +35,7 @@ export default function PrecipitationLevels({ daily }: PrecipitationLevelsProps)
     })) ?? [];
 
     return (
-        <div className="w-full min-w-0 overflow-hidden rounded-2xl bg-white p-4 shadow-sm sm:p-6">
+        <div className="w-full min-w-0 overflow-hidden rounded-2xl bg-white p-3.5 shadow-sm sm:p-4">
 
             {/* Header */}
             <div className="mb-5 flex items-center gap-3 sm:mb-8">
