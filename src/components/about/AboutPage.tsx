@@ -6,7 +6,7 @@ import {
     ArrowUpRight,
     CloudSun,
     Code2,
-    Github,
+    CodeXml,
     Instagram,
     Linkedin,
     Phone,
@@ -20,7 +20,7 @@ const socialLinks = [
         label: "GitHub",
         detail: "@nargestohidloo",
         href: "https://github.com/nargestohidloo",
-        icon: Github,
+        icon: CodeXml,
     },
     {
         label: "LinkedIn",
@@ -104,7 +104,7 @@ export default function AboutPage() {
                                     rel="noreferrer"
                                     className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                                 >
-                                    <Github size={16} />
+                                    <CodeXml size={16} />
                                     GitHub
                                     <ArrowUpRight size={14} />
                                 </a>
