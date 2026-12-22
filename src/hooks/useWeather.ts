@@ -1,9 +1,8 @@
 ﻿
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useAccount } from "@/components/account/AccountProvider";
+import { storageKey, useAccount } from "@/components/account/AccountProvider";
 import { readPreferences } from "./usePreferences";
-import { storageKey } from "@/components/account/AccountProvider";
 import { getAirQuality, getWeather, searchCities } from "@/services/weather";
 import type { AirQuality, HourlyAQI, MyCity, WeatherApiData } from "../types/types";
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Moon, Sun, } from "lucide-react";
