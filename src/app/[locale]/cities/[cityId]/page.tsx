@@ -95,6 +95,7 @@ export default function PopularCityDetailsPage() {
                 country: city.country,
                 latitude: city.latitude,
                 longitude: city.longitude,
+                visitedAt: Date.now(),
             };
             localStorage.setItem(key, JSON.stringify([viewed, ...recent.filter(item => item.id !== viewed.id)].slice(0, 5)));
         } catch {
