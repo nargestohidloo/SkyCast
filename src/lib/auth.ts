@@ -51,6 +51,13 @@ async function initialize() {
     const pool = getDatabase();
     const auth = betterAuth({
         appName: "SkyCast",
+        baseURL: process.env.NODE_ENV === "production"
+            ? {
+                allowedHosts: ["sky-cast-*.vercel.app"],
+                protocol: "https",
+                fallback: "https://sky-cast-me-192a.vercel.app",
+            }
+            : "http://localhost:3000",
         database: pool,
         secret,
         plugins: [username(), twoFactor({ issuer: "SkyCast" })],
