@@ -8,7 +8,7 @@ import RecentlyCities from "./RecentlyCities";
 import SearchCities from "./SearchCities";
 import AddCityModal from "./AddCityModal";
 import type { City, CityWeatherData } from "@/types/types";
-import { getWeather } from "@/services/weather";
+import { getWeather, searchCities } from "@/services/weather";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 interface CitiesPageProps {
@@ -90,6 +90,16 @@ export default function CitiesPage({ recentCities, onSelectCity }: CitiesPagePro
             : [item, ...previous]);
     }
 
+    async function quickAdd(name: string) {
+        const [city] = await searchCities(name);
+        if (!city) return t("noCityFound");
+        const weather = await getWeather(city.latitude, city.longitude);
+        const item = { ...weather, city };
+        handleAddCity(item);
+        setFavorites(previous => uniqueCities([...previous, item]));
+        return t("savedCityNotice").replace("{city}", city.name);
+    }
+
     return (
         <div className="space-y-6 font-sans text-[var(--ink)] sm:space-y-7 [&_button:enabled]:cursor-pointer">
             <CitiesBanner onAddCity={setIsOpen} />
@@ -97,7 +107,7 @@ export default function CitiesPage({ recentCities, onSelectCity }: CitiesPagePro
             <RecentlyCities cities={recentCities} onSelectCity={onSelectCity} />
             <CityList onRemove={removeCity} data={cities} favorites={favorites}
                 onToggle={toggleFavorite} onSelectCity={onSelectCity} />
-            <SearchCities favorites={favorites} onExplore={onSelectCity} />
+            <SearchCities onQuickAdd={quickAdd} favorites={favorites} onExplore={onSelectCity} />
             {isOpen && <AddCityModal onAddCity={setIsOpen} handleAddCity={handleAddCity} />}
         </div>
     );
