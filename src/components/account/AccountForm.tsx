@@ -69,7 +69,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                 <div className="flex items-center gap-2"><LanguageToggle /><ThemeSwitch /></div>
             </div>
             <div className="my-auto grid overflow-hidden rounded-3xl bg-white shadow-xl shadow-blue-950/10 md:grid-cols-[.9fr_1.1fr]">
-                <section className="relative isolate flex flex-col justify-between gap-6 bg-linear-to-br from-[#edf4ff] via-[#e5efff] to-[#dceaff] p-6 text-[#31577f] dark:from-[#1b2b42] dark:via-[#1a304b] dark:to-[#17263b] dark:text-[#e6efff] md:bg-[url(/images/secondmountain.png)] md:bg-cover md:bg-center md:p-9 md:text-white">
+                <section className="relative isolate flex flex-col justify-between gap-6 bg-linear-to-br from-[#f8fbff] via-[#f2f7ff] to-[#edf4ff] p-6 text-[#31577f] dark:from-[#1b2b42] dark:via-[#1a304b] dark:to-[#17263b] dark:text-[#e6efff] md:bg-[url(/images/secondmountain.png)] md:bg-cover md:bg-center md:p-9 md:text-white">
                     <div className="absolute inset-0 -z-10 bg-transparent md:bg-linear-to-t md:from-blue-950/90 md:via-blue-900/20 md:to-blue-950/50" />
                     <div className="flex items-center gap-2 text-xl font-semibold"><CloudSun size={30} /> SkyCast</div>
                     <p className="hidden text-3xl font-semibold leading-tight md:block">{t("yourWeatherCityByCity")}</p>
