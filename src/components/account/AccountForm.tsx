@@ -98,7 +98,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                         <>
                             <h1 className="text-2xl font-semibold tracking-tight">{login ? t("welcomeBack") : t("createYourAccount")}</h1>
                             <p className="mt-2 text-sm text-slate-500">{login ? t("signInToSkyCast") : t("localBrowserStorage")}</p>
-                            <form onSubmit={submit} className="mt-6 space-y-[18px] text-sm [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-slate-200 [&_input]:bg-slate-50 [&_input]:p-3 [&_label]:block [&_label]:space-y-2">
+                            <form onSubmit={submit} className="mt-7 space-y-5 text-sm [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-slate-200 [&_input]:bg-slate-50 [&_input]:p-3 [&_label]:block [&_label]:space-y-2">
                                 {!login && <label><span>{t("displayName")}</span><input name="name" autoComplete="name" required maxLength={40} /></label>}
                                 <label><span>{t("email")}</span><input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
                                 <div>
@@ -111,7 +111,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                                             {visible ? <EyeOff size={18} /> : <Eye size={18} />}
                                         </button>
                                     </div>
-                                    {!login && <p className="mt-1.5 text-xs text-slate-500">{t("useAtLeastCharacters")}</p>}
+                                    {!login && <p className="mt-2 text-xs text-slate-500">{t("useAtLeastCharacters")}</p>}
                                 </div>
                                 {!login && <label><span>{t("confirmPassword")}</span><input name="confirm" type={visible ? "text" : "password"} autoComplete="new-password" required maxLength={128} /></label>}
                                 {error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-rose-700">{error}</p>}
