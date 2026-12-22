@@ -42,26 +42,40 @@ export default function SettingPage() {
         >
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 py-2 sm:py-3">
                 <div className="min-w-0">
-                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-4 rounded-2xl border border-slate-200/80 bg-white/90 p-1.5 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-[#263b55] dark:bg-[#101e32]/95 sm:mb-5 sm:rounded-[24px] sm:p-2">
-                        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-5">
-                            {sections.map(({ id, label, fa: persian, hint, hintFa, icon: Icon }) => {
-                                const selected = page === id;
-                                return (
-                                    <button key={id} type="button" aria-current={selected ? "page" : undefined} onClick={() => setPage(id)}
-                                        className={`group relative flex min-h-[68px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl px-1.5 py-2.5 text-center transition-all duration-200 sm:min-h-[76px] sm:flex-row sm:justify-start sm:gap-3 sm:rounded-[18px] sm:px-3 sm:py-3 sm:text-start ${selected
-                                            ? "bg-gradient-to-br from-blue-50 to-sky-50 text-blue-800 ring-1 ring-inset ring-blue-100 shadow-sm dark:from-blue-400/20 dark:to-cyan-400/10 dark:text-sky-100 dark:ring-blue-300/25"
-                                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[#1a2d46] dark:hover:text-white"
-                                        }`}>
-                                        <span className={`grid size-9 shrink-0 place-items-center rounded-xl transition-all ${selected ? "bg-white text-blue-600 shadow-sm dark:bg-blue-400/15 dark:text-blue-200" : "bg-slate-100 text-slate-500 group-hover:bg-white dark:bg-[#1b2d44] dark:text-slate-400 dark:group-hover:bg-[#263d59]"}`}>
-                                            <Icon size={18} strokeWidth={selected ? 2.1 : 1.8} />
-                                        </span>
-                                        <span className="min-w-0 flex-1">
-                                            <span className="block max-w-full whitespace-normal text-[11px] font-semibold leading-4 sm:whitespace-nowrap sm:text-sm">{fa ? persian : label}</span>
-                                            <span className={`mt-0.5 hidden truncate text-[10px] leading-4 sm:block ${selected ? "text-blue-600/80 dark:text-blue-200/70" : "text-slate-400 dark:text-slate-500"}`}>{fa ? hintFa : hint}</span>
-                                        </span>
-                                    </button>
-                                );
-                            })}
+                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-4 sm:mb-5">
+                        <div className="sm:hidden">
+                            <label className="sr-only" htmlFor="settings-section">{t("Choose a settings section", "انتخاب بخش تنظیمات")}</label>
+                            <div className="relative">
+                                <select id="settings-section" value={page} onChange={event => setPage(event.target.value as SectionId)}
+                                    className="w-full appearance-none rounded-2xl border border-slate-200 bg-white px-4 py-3.5 pe-11 text-sm font-semibold text-slate-800 shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-500/15 dark:border-[#2b405b] dark:bg-[#101e32] dark:text-slate-100 dark:focus:border-blue-400">
+                                    {sections.map(item => <option key={item.id} value={item.id}>{fa ? item.fa : item.label} · {fa ? item.hintFa : item.hint}</option>)}
+                                </select>
+                                <div className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-slate-500 dark:text-slate-400">
+                                    <Settings2 size={17} />
+                                </div>
+                            </div>
+                        </div>
+                        <div className="hidden rounded-2xl border border-slate-200/80 bg-white/90 p-1.5 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-[#263b55] dark:bg-[#101e32]/95 sm:block sm:rounded-[24px] sm:p-2">
+                            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-5">
+                                {sections.map(({ id, label, fa: persian, hint, hintFa, icon: Icon }) => {
+                                    const selected = page === id;
+                                    return (
+                                        <button key={id} type="button" aria-current={selected ? "page" : undefined} onClick={() => setPage(id)}
+                                            className={`group relative flex min-h-[76px] min-w-0 items-center justify-start gap-3 rounded-[18px] px-3 py-3 text-start transition-all duration-200 ${selected
+                                                ? "bg-gradient-to-br from-blue-50 to-sky-50 text-blue-800 ring-1 ring-inset ring-blue-100 shadow-sm dark:from-blue-400/20 dark:to-cyan-400/10 dark:text-sky-100 dark:ring-blue-300/25"
+                                                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[#1a2d46] dark:hover:text-white"
+                                            }`}>
+                                            <span className={`grid size-9 shrink-0 place-items-center rounded-xl transition-all ${selected ? "bg-white text-blue-600 shadow-sm dark:bg-blue-400/15 dark:text-blue-200" : "bg-slate-100 text-slate-500 group-hover:bg-white dark:bg-[#1b2d44] dark:text-slate-400 dark:group-hover:bg-[#263d59]"}`}>
+                                                <Icon size={18} strokeWidth={selected ? 2.1 : 1.8} />
+                                            </span>
+                                            <span className="min-w-0 flex-1">
+                                                <span className="block max-w-full whitespace-normal text-xs font-semibold leading-4 sm:text-sm">{fa ? persian : label}</span>
+                                                <span className={`mt-0.5 hidden truncate text-[10px] leading-4 sm:block ${selected ? "text-blue-600/80 dark:text-blue-200/70" : "text-slate-400 dark:text-slate-500"}`}>{fa ? hintFa : hint}</span>
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
                         </div>
                     </nav>
 
