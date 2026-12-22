@@ -7,7 +7,7 @@ async function handle(request: Request) {
     // Vercel deployments currently have no persistent database configured.
     // Keep public weather pages available as a guest instead of letting the
     // unsupported SQLite adapter crash the entire app during session lookup.
-    if (process.env.VERCEL === "1") {
+    if (process.env.VERCEL === "1" || !process.env.BETTER_AUTH_SECRET || !process.env.BETTER_AUTH_URL) {
         const pathname = new URL(request.url).pathname;
 
         if (request.method === "GET" && pathname.endsWith("/get-session")) {
