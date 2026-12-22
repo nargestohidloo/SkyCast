@@ -149,14 +149,14 @@ export default function AboutPage() {
                         <div className="space-y-3.5 text-sm leading-7 text-slate-600 dark:text-slate-300">
                             <p>
                                 {text(
-                                    "I'm a front-end developer interested in creating modern interfaces that balance visual detail with usability. I enjoy learning, exploring new tools, and improving a product one thoughtful detail at a time.",
-                                    "من توسعه‌دهنده فرانت‌اند هستم و به ساخت رابط‌های مدرن علاقه دارم؛ رابط‌هایی که بین ظاهر زیبا و تجربه کاربری خوب تعادل داشته باشن. یادگیری ابزارهای جدید و بهتر کردن جزئیات هر محصول برام جذابه."
+                                    "I'm a front-end developer who loves turning ideas into clean, modern and easy-to-use web experiences. I'm always curious to learn new things, try out new technologies and find better ways to build things.",
+                                    "من توسعه‌دهنده فرانت‌اند هستم و از تبدیل ایده‌ها به تجربه‌های وب مدرن، مرتب و راحت برای استفاده لذت می‌برم. همیشه دوست دارم چیزهای جدید یاد بگیرم، تکنولوژی‌های تازه رو امتحان کنم و راه‌های بهتری برای ساخت محصولات پیدا کنم."
                                 )}
                             </p>
                             <p>
                                 {text(
-                                    "My main tools are React, Next.js, TypeScript and Tailwind CSS. I care about responsive layouts, reusable components and keeping the experience consistent across the app.",
-                                    "ابزارهای اصلی کارم React، Next.js، TypeScript و Tailwind CSS هستن. به طراحی واکنش‌گرا، کامپوننت‌های قابل استفاده مجدد و یکپارچگی تجربه کاربری در کل برنامه اهمیت می‌دم."
+                                    "I mainly work with React, Next.js, TypeScript and Tailwind CSS. I enjoy building responsive interfaces, creating reusable components and paying attention to the little details that make a product feel right.",
+                                    "بیشتر با React، Next.js، TypeScript و Tailwind CSS کار می‌کنم. از ساخت رابط‌های واکنش‌گرا، کامپوننت‌های قابل استفاده مجدد و توجه به جزئیات کوچیکی که باعث می‌شن یه محصول حس خوبی داشته باشه، لذت می‌برم."
                                 )}
                             </p>
                         </div>
