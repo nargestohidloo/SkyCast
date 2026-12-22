@@ -110,6 +110,7 @@ export interface MainLayoutProps {
   headerTitle?: string;
   headerSubtitle?: string;
   headerMeta?: string;
+  headerIcon?: "cities";
 }
 
 export interface HeaderProps {
