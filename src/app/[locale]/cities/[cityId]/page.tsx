@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { storageKey, useAccount } from "@/components/account/AccountProvider";
 import { usePreferences } from "@/hooks/usePreferences";
-import { ArrowLeft, Droplets, Gauge, RefreshCw, Sunrise, Sunset, Thermometer, Wind } from "lucide-react";
+import { ArrowLeft, Clock3, Droplets, Gauge, MapPin, RefreshCw, Sunrise, Sunset, Thermometer, Wind } from "lucide-react";
 import MainLayout from "@/components/layout/MainLayout";
 import { getAirQuality, getWeather } from "@/services/weather";
 import { getWeatherIcon } from "@/hooks/useWeather";
@@ -124,16 +124,16 @@ export default function PopularCityDetailsPage() {
     return (
         <MainLayout>
             <div className="mx-auto w-full max-w-6xl space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <Link href={`/${locale}/`} className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600">
+                        <Link href={`/${locale}/cities`} className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-300">
                             <ArrowLeft size={16} /> {text("Back to Home", "بازگشت به خانه")}
                         </Link>
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">SKYCAST · {text("CITY WEATHER", "آب‌وهوای شهر")}</p>
-                        <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">{city.name}</h1>
-                        <p className="mt-1 text-sm text-slate-500">{city.country}</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">SKYCAST <span className="px-1 text-slate-300 dark:text-slate-600">/</span> {text("CITY WEATHER", "آب‌وهوای شهر")}</p>
+                        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">{city.name}</h1>
+                        <p className="mt-1.5 flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400"><MapPin size={14} />{city.country}</p>
                     </div>
-                    <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50 disabled:opacity-60">
+                    <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-800 dark:hover:bg-slate-800">
                         <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
                         {text("Refresh", "به‌روزرسانی")}
                     </button>
@@ -150,22 +150,22 @@ export default function PopularCityDetailsPage() {
                     </div>
                 ) : weather ? (
                     <>
-                        <section className="city-current-weather-card overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sky-100 p-5 shadow-sm sm:p-8">
-                            <div className="flex flex-wrap items-center justify-between gap-6">
+                        <section className="city-current-weather-card overflow-hidden rounded-[28px] border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+                            <div className="flex flex-wrap items-center justify-between gap-8">
                                 <div>
-                                    <p className="text-sm font-semibold text-slate-500">{text("Current weather", "وضعیت فعلی هوا")}</p>
-                                    <div className="mt-3 flex items-center gap-4">
-                                        {createElement(getWeatherIcon(weather.current.weather_code, weather.current.is_day), { size: 54, strokeWidth: 1.5, className: "text-blue-500" })}
+                                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{text("Current weather", "وضعیت فعلی هوا")}</p>
+                                    <div className="mt-4 flex items-center gap-5">
+                                        {createElement(getWeatherIcon(weather.current.weather_code, weather.current.is_day), { size: 54, strokeWidth: 1.5, className: "text-blue-500 dark:text-blue-400" })}
                                         <div>
-                                            <p className="text-5xl font-bold tracking-tight text-slate-900 tabular-nums">{fmt.number(fmt.temp(weather.current.temperature_2m))}{fmt.degree}</p>
-                                            <p className="mt-1 text-sm font-medium text-slate-600">{getCondition(weather.current.weather_code, text)}</p>
+                                            <p className="text-5xl font-semibold tracking-tight text-slate-950 tabular-nums dark:text-white sm:text-6xl">{fmt.number(fmt.temp(weather.current.temperature_2m))}{fmt.degree}</p>
+                                            <p className="mt-2 text-sm font-medium text-slate-500 dark:text-slate-400">{getCondition(weather.current.weather_code, text)}</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="city-current-weather-meta rounded-2xl border border-white/80 bg-white/70 p-4 text-sm text-slate-600">
-                                    <p>{text("Today’s high", "بیشینه امروز")}: <strong className="text-slate-900">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[0]))}{fmt.degree}</strong></p>
-                                    <p className="mt-2">{text("Today’s low", "کمینه امروز")}: <strong className="text-slate-900">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[0]))}{fmt.degree}</strong></p>
-                                    <p className="mt-2">{text("Local time", "ساعت محلی")}: <strong className="text-slate-900">{new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", timeZone: weather.timezone }).format(new Date())}</strong></p>
+                                <div className="min-w-56 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 text-sm dark:border-slate-700 dark:bg-slate-950/70">
+                                    <p className="flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{text("Today’s high", "بیشینه امروز")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[0]))}{fmt.degree}</strong></p>
+                                    <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{text("Today’s low", "کمینه امروز")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[0]))}{fmt.degree}</strong></p>
+                                    <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{text("Local time", "ساعت محلی")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", timeZone: weather.timezone }).format(new Date())}</strong></p>
                                 </div>
                             </div>
                         </section>
@@ -173,8 +173,19 @@ export default function PopularCityDetailsPage() {
                         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                             {metricCards.map(item => {
                                 const Icon = item.icon;
-                                return <article key={item.label} className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div className="flex items-center gap-2 text-xs text-slate-500"><Icon size={16} className="text-blue-500" />{item.label}</div><p className="mt-3 text-lg font-bold text-slate-900 tabular-nums">{item.value}</p></article>;
+                                return <article key={item.label} className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900"><div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"><Icon size={16} className="text-blue-500 dark:text-blue-400" />{item.label}</div><p className="mt-3 text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">{item.value}</p></article>;
                             })}
+                        </section>
+
+                        <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <article className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 dark:border-slate-800 dark:bg-slate-900">
+                                <span className="flex size-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><Clock3 size={17} /></span>
+                                <span className="min-w-0"><span className="block text-xs text-slate-500 dark:text-slate-400">{text("Time zone", "منطقه زمانی")}</span><strong className="mt-1 block truncate text-sm font-medium text-slate-800 dark:text-slate-100">{weather.timezone}</strong></span>
+                            </article>
+                            <article className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 dark:border-slate-800 dark:bg-slate-900">
+                                <span className="flex size-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><MapPin size={17} /></span>
+                                <span className="min-w-0"><span className="block text-xs text-slate-500 dark:text-slate-400">{text("Coordinates", "مختصات")}</span><strong className="mt-1 block text-sm font-medium tabular-nums text-slate-800 dark:text-slate-100">{fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}</strong></span>
+                            </article>
                         </section>
 
                         <section className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5">
