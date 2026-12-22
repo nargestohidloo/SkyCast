@@ -197,7 +197,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                                     <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[34px]">
                                         {login ? t("welcomeBack") : t("createYourAccount")}
                                     </h2>
-                                    <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                                    <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-200">
                                         {login ? t("signInToSkyCast") : t("localBrowserStorage")}
                                     </p>
                                 </div>
