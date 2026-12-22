@@ -82,7 +82,6 @@ export default function PopularCityDetailsPage() {
         return () => clearTimeout(timer);
     }, [load]);
 
-    // ثبت شهر در تاریخچه فقط بعد از دریافت موفق آب‌وهوا؛ تکراری‌ها به ابتدای فهرست می‌روند.
     useEffect(() => {
         if (!history || !city || !weather) return;
         try {
@@ -173,17 +172,17 @@ export default function PopularCityDetailsPage() {
                         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                             {metricCards.map(item => {
                                 const Icon = item.icon;
-                                return <article key={item.label} className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900"><div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"><Icon size={16} className="text-blue-500 dark:text-blue-400" />{item.label}</div><p className="mt-3 text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">{item.value}</p></article>;
+                                return <article key={item.label} className="city-detail-metric-card rounded-2xl border bg-white p-4 shadow-sm transition-colors"><div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"><span className="city-detail-icon-tile flex size-8 items-center justify-center rounded-lg"><Icon size={16} /></span>{item.label}</div><p className="mt-3 text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">{item.value}</p></article>;
                             })}
                         </section>
 
                         <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <article className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 dark:border-slate-800 dark:bg-slate-900">
-                                <span className="flex size-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><Clock3 size={17} /></span>
+                            <article className="city-detail-info-card flex items-center gap-3 rounded-2xl border bg-white px-4 py-3.5">
+                                <span className="city-detail-icon-tile flex size-9 shrink-0 items-center justify-center rounded-xl"><Clock3 size={17} /></span>
                                 <span className="min-w-0"><span className="block text-xs text-slate-500 dark:text-slate-400">{text("Time zone", "منطقه زمانی")}</span><strong className="mt-1 block truncate text-sm font-medium text-slate-800 dark:text-slate-100">{weather.timezone}</strong></span>
                             </article>
-                            <article className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 dark:border-slate-800 dark:bg-slate-900">
-                                <span className="flex size-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><MapPin size={17} /></span>
+                            <article className="city-detail-info-card flex items-center gap-3 rounded-2xl border bg-white px-4 py-3.5">
+                                <span className="city-detail-icon-tile flex size-9 shrink-0 items-center justify-center rounded-xl"><MapPin size={17} /></span>
                                 <span className="min-w-0"><span className="block text-xs text-slate-500 dark:text-slate-400">{text("Coordinates", "مختصات")}</span><strong className="mt-1 block text-sm font-medium tabular-nums text-slate-800 dark:text-slate-100">{fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}</strong></span>
                             </article>
                         </section>
