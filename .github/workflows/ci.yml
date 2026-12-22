@@ -6,7 +6,7 @@ on:
     branches: [main]
   # Run validation against the current bilingual feature branch.
   push:
-    branches: [main, improve/production-readiness, feature/bilingual-support]
+    branches: [main, ui/reports-follow-home-city, improve/production-readiness, feature/bilingual-support]
 
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
   validate:
     name: Typecheck, lint and build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,11 +33,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check TypeScript
+      - name: Install Playwright test runner
+        run: npm install --no-save --package-lock=false @playwright/test
+
+      - name: Check application TypeScript
         run: npm run typecheck
+
+      - name: Check end-to-end test TypeScript
+        run: npx tsc --noEmit -p tsconfig.e2e.json
 
       - name: Run ESLint
         run: npm run lint
 
       - name: Build application
         run: npm run build
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run end-to-end tests
+        run: npx playwright test

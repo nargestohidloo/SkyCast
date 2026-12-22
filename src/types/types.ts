@@ -37,6 +37,7 @@ export interface City {
   country: string;
   latitude: number;
   longitude: number;
+  visitedAt?: number;
 }
 
 // نوع Props کامپوننت CurrentWeather
@@ -107,12 +108,20 @@ export interface MainLayoutProps {
   searchQuery?: string | undefined;
   setSearchQuery?: ((value: string) => void) | undefined;
   handleSearch?: (() => void) | undefined;
+  headerTitle?: string;
+  headerSubtitle?: string;
+  headerMeta?: string;
+  headerIcon?: "cities" | "settings";
 }
 
 export interface HeaderProps {
   searchQuery: string | undefined;
   setSearchQuery: ((value: string) => void) | undefined;
   handleSearch: (() => void) | undefined;
+  headerTitle?: string;
+  headerSubtitle?: string;
+  headerMeta?: string;
+  headerIcon?: "cities" | "settings";
 }
 
 export interface WeatherCardProps {

@@ -43,8 +43,8 @@ export default function Profile() {
         <>
             <section className="overflow-hidden rounded-2xl bg-white shadow-sm">
                 <div className="relative isolate flex items-center gap-4 bg-blue-950 p-6 text-white sm:p-8">
-                    <Image src="/images/mountain.png" alt="" fill sizes="760px" className="-z-20 object-cover object-[center_72%]" />
-                    <div className="absolute inset-0 -z-10 bg-linear-to-r from-blue-950/95 via-blue-900/70 to-blue-900/30 rtl:rotate-180" />
+                    <Image src="/images/mountain.png" alt="" fill sizes="100vw" quality={100} className="-z-20 object-cover object-[center_72%]" />
+                    <div className="absolute inset-0 -z-10 bg-linear-to-r from-blue-950/65 via-blue-900/30 to-blue-900/10 rtl:rotate-180" />
                     <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white/60 bg-white/15 text-2xl font-semibold backdrop-blur-md sm:size-20">
                         {image ? <Image unoptimized src={image} alt="" width={80} height={80} /> : user ? user.name.slice(0, 1).toUpperCase() : <UserRound size={32} />}
                     </div>
@@ -53,7 +53,9 @@ export default function Profile() {
                         <p className="mt-1 truncate text-sm text-blue-100">{user?.email || t("Guest profile · This browser", "مهمان · همین مرورگر")}</p>
                     </div>
                 </div>
-                <AccountControls />
+                <div className="px-6 py-4 sm:px-8">
+                    <AccountControls />
+                </div>
             </section>
             <Panel title={t("Personal information", "اطلاعات شخصی")}
                 description={!user ? t("Sign in to add a photo, username and contact details.", "برای افزودن عکس، نام کاربری و اطلاعات تماس وارد شوید.") : undefined}>
@@ -75,7 +77,7 @@ export default function Profile() {
                                         finally { setBusy(false); }
                                     }} />
                             </label>
-                            {image && <button type="button" className="text-sm text-slate-600" onClick={() => setImage(null)}>{t("Remove photo", "حذف تصویر")}</button>}
+                            {image && <button type="button" className="text-sm text-slate-600 transition hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-300" onClick={() => setImage(null)}>{t("Remove photo", "حذف تصویر")}</button>}
                             <span className="text-xs text-slate-500">JPG, PNG, WebP · 5 MB</span>
                         </div>
                     )}
@@ -88,7 +90,7 @@ export default function Profile() {
                         </>}
                     </div>
                     <Notice>{notice}</Notice>
-                    <div className="flex justify-end border-t border-slate-100 pt-4">
+                    <div className="flex justify-end border-t border-slate-100 pt-4 dark:border-slate-800">
                         <button className={primary} disabled={busy}><Check size={16} />{t("Save changes", "ذخیره تغییرات")}</button>
                     </div>
                 </form>

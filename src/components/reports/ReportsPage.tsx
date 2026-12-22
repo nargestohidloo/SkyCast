@@ -11,8 +11,8 @@ import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function ReportsPage() {
     const fmt = useWeatherFormat();
-    const { t } = useLocale();
-    const { daily, cityName, searchQuery, setSearchQuery, handleSearch, loading, error, retry } = useWeather(false);
+    const { t, text } = useLocale();
+    const { daily, city, cityName, loading, error, retry } = useWeather(false);
 
     const highs = daily?.temperature_2m_max.map(fmt.temp) ?? [];
     const lows = daily?.temperature_2m_min.map(fmt.temp) ?? [];
@@ -22,15 +22,20 @@ export default function ReportsPage() {
     const low = Math.min(...lows);
     const peak = Math.max(...uv);
 
+    const selectedCityLabel = city?.country
+        ? `${city.name} · ${city.country}`
+        : city?.name || cityName || text("Selected city", "شهر انتخاب‌شده");
+    const dateRange = daily
+        ? `${dayLabel(daily.time[0], fmt.locale)} – ${dayLabel(daily.time[6], fmt.locale)}`
+        : undefined;
+
     return (
-        <MainLayout searchQuery={searchQuery} setSearchQuery={setSearchQuery} handleSearch={handleSearch}>
+        <MainLayout
+            headerTitle={text("Weather reports", "گزارش‌های آب‌وهوا")}
+            headerSubtitle={selectedCityLabel}
+            headerMeta={dateRange}
+        >
             <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-slate-800 shadow-sm">
-                    <div>
-                        <h1 className="text-2xl font-semibold">{cityName || t("reportsForecast")}</h1>
-                        {daily && <p className="mt-1 text-sm text-slate-500">{dayLabel(daily.time[0], fmt.locale)} – {dayLabel(daily.time[6], fmt.locale)} · {t("localDates")}</p>}
-                    </div>
-                </div>
                 {loading && !daily && <ReportsSkeleton />}
                 {error && <p role="alert">{error} <button className="underline" onClick={retry}>{t("reloadForecast")}</button></p>}
                 {daily && (
