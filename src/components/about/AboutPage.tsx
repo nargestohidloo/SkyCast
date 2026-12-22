@@ -4,11 +4,13 @@ import Image from "next/image";
 import { useState } from "react";
 import {
     ArrowUpRight,
+    Camera,
     CloudSun,
     Code2,
     CodeXml,
-    Camera,
     BriefcaseBusiness,
+    ExternalLink,
+    Github,
     Phone,
     Sparkles,
 } from "lucide-react";
@@ -38,12 +40,21 @@ const socialLinks = [
 
 const skills = ["HTML", "CSS", "JavaScript", "React", "Next.js", "TypeScript", "Tailwind CSS", "Git", "GitHub"];
 
+const skillMark = (skill: string) => {
+    if (skill === "Tailwind CSS") return "TW";
+    if (skill === "JavaScript") return "JS";
+    if (skill === "TypeScript") return "TS";
+    if (skill === "Next.js") return "N";
+    if (skill === "GitHub") return "GH";
+    return skill.slice(0, 2).toUpperCase();
+};
+
 export default function AboutPage() {
     const { text } = useLocale();
     const [photoAvailable, setPhotoAvailable] = useState(true);
 
     const cardClass =
-        "rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-0 dark:bg-slate-900 sm:p-6";
+        "rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.035)] dark:border-slate-800/90 dark:bg-slate-900/90 dark:shadow-[0_10px_30px_rgba(0,0,0,0.12)] sm:p-6";
 
     return (
         <MainLayout
@@ -53,47 +64,54 @@ export default function AboutPage() {
                 "آشنایی کوتاه با کسی که SkyCast رو ساخته."
             )}
         >
-            <div className="w-full min-w-0 space-y-4 pb-2">
-                <section className={`${cardClass} relative overflow-hidden`}>
-                    <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-blue-100/70 blur-3xl dark:bg-blue-500/10" />
-                    <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
-                        <div className="relative mx-auto grid size-40 shrink-0 place-items-center overflow-hidden rounded-[28px] border-0 bg-blue-50 text-3xl font-bold text-blue-700 shadow-sm dark:bg-blue-500/10 dark:text-blue-200 sm:mx-0 sm:size-48">
-                            {photoAvailable ? (
-                                <Image
-                                    src="/images/mi.png"
-                                    alt="Narges Tohidloo"
-                                    fill
-                                    sizes="128px"
-                                    className="object-cover object-top"
-                                    onError={() => setPhotoAvailable(false)}
-                                    priority
-                                />
-                            ) : (
-                                <span>NT</span>
-                            )}
+            <div className="w-full min-w-0 space-y-5 pb-4">
+                <section className={`${cardClass} relative isolate overflow-hidden !p-0`}>
+                    <div className="pointer-events-none absolute -right-20 -top-28 -z-10 size-80 rounded-full bg-blue-100/80 blur-3xl dark:bg-blue-500/[0.09]" />
+                    <div className="pointer-events-none absolute -bottom-28 left-1/3 -z-10 size-72 rounded-full bg-indigo-100/50 blur-3xl dark:bg-indigo-500/[0.06]" />
+                    <div className="flex flex-col items-center gap-6 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8 lg:p-10">
+                        <div className="relative shrink-0">
+                            <div className="absolute -inset-2 rounded-[2rem] bg-gradient-to-br from-blue-400/30 via-indigo-400/15 to-transparent blur-md" />
+                            <div className="relative grid size-36 place-items-center overflow-hidden rounded-[1.7rem] bg-gradient-to-br from-blue-100 to-indigo-100 text-3xl font-bold text-blue-700 ring-1 ring-white/80 dark:from-blue-500/15 dark:to-indigo-500/10 dark:text-blue-200 dark:ring-slate-700/80 sm:size-44">
+                                {photoAvailable ? (
+                                    <Image
+                                        src="/images/mi.png"
+                                        alt="Narges Tohidloo"
+                                        fill
+                                        sizes="176px"
+                                        className="object-cover object-top"
+                                        onError={() => setPhotoAvailable(false)}
+                                        priority
+                                    />
+                                ) : (
+                                    <span>NT</span>
+                                )}
+                            </div>
+                            <span className="absolute -bottom-2 -right-2 grid size-10 place-items-center rounded-2xl border-4 border-white bg-blue-600 text-white shadow-md dark:border-slate-900">
+                                <Code2 size={17} />
+                            </span>
                         </div>
 
                         <div className="min-w-0 flex-1 text-center sm:text-start">
-                            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:border-0 dark:bg-blue-500/10 dark:text-blue-200">
+                            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-blue-50/80 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:border-blue-400/15 dark:bg-blue-400/[0.08] dark:text-blue-200">
                                 <Sparkles size={14} />
                                 {text("The person behind SkyCast", "سازنده SkyCast")}
                             </div>
-                            <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                            <h1 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
                                 Narges Tohidloo
                             </h1>
-                            <p className="mt-1 text-sm font-medium text-blue-700 dark:text-blue-300">
+                            <p className="mt-2 text-sm font-semibold tracking-wide text-blue-700 dark:text-blue-300">
                                 {text("Front-End Developer", "توسعه‌دهنده فرانت‌اند")}
                             </p>
-                            <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:mx-0">
+                            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:mx-0">
                                 {text(
                                     "I enjoy building thoughtful, responsive web experiences and turning ideas into interfaces that feel clear and easy to use.",
                                     "از ساخت تجربه‌های وب واکنش‌گرا و تبدیل ایده‌ها به رابط‌هایی ساده، کاربردی و خوش‌ساخت لذت می‌برم."
                                 )}
                             </p>
-                            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
                                 <a
                                     href="tel:+989915476334"
-                                    className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                                 >
                                     <Phone size={16} />
                                     {text("Contact me", "تماس با من")}
@@ -102,7 +120,7 @@ export default function AboutPage() {
                                     href="https://github.com/nargestohidloo"
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-0 dark:text-slate-200 dark:hover:bg-slate-800"
+                                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-blue-400/30 dark:hover:bg-slate-800"
                                 >
                                     <CodeXml size={16} />
                                     GitHub
@@ -113,22 +131,22 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
+                <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)]">
                     <section className={cardClass}>
-                        <div className="mb-4 flex items-center gap-3">
-                            <span className="grid size-10 place-items-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
-                                <Code2 size={19} />
+                        <div className="mb-5 flex items-center gap-3">
+                            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+                                <Code2 size={20} />
                             </span>
                             <div>
                                 <h2 className="font-semibold text-slate-900 dark:text-white">
                                     {text("A little about me", "کمی درباره من")}
                                 </h2>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                                     {text("What I enjoy building", "چیزهایی که دوست دارم بسازم")}
                                 </p>
                             </div>
                         </div>
-                        <div className="space-y-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                        <div className="space-y-3.5 text-sm leading-7 text-slate-600 dark:text-slate-300">
                             <p>
                                 {text(
                                     "I'm a front-end developer interested in creating modern interfaces that balance visual detail with usability. I enjoy learning, exploring new tools, and improving a product one thoughtful detail at a time.",
@@ -145,27 +163,27 @@ export default function AboutPage() {
                     </section>
 
                     <section className={cardClass}>
-                        <div className="mb-4 flex items-center gap-3">
-                            <span className="grid size-10 place-items-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
-                                <Sparkles size={19} />
+                        <div className="mb-5 flex items-center gap-3">
+                            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
+                                <Sparkles size={20} />
                             </span>
                             <div>
                                 <h2 className="font-semibold text-slate-900 dark:text-white">
                                     {text("Tools I work with", "ابزارهایی که باهاشون کار می‌کنم")}
                                 </h2>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                                     {text("My current toolkit", "ابزارهای اصلی من")}
                                 </p>
                             </div>
                         </div>
-                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                            {skills.map((skill, index) => (
+                        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                            {skills.map((skill) => (
                                 <div
                                     key={skill}
-                                    className="group flex min-h-12 items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 hover:shadow-sm dark:border-slate-700/60 dark:bg-slate-800/35 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.08] dark:hover:shadow-[0_6px_20px_rgba(37,99,235,0.08)]"
+                                    className="group flex min-h-12 items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 hover:shadow-sm dark:border-slate-700/70 dark:bg-slate-800/45 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.08]"
                                 >
-                                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-[10px] font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/70 dark:bg-slate-700/70 dark:text-blue-300 dark:shadow-none dark:ring-0">
-                                        {skill === "Tailwind CSS" ? "TW" : skill === "JavaScript" ? "JS" : skill === "TypeScript" ? "TS" : skill === "Next.js" ? "N" : skill === "GitHub" ? "GH" : skill.slice(0, 2).toUpperCase()}
+                                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-[10px] font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/70 dark:bg-slate-700/80 dark:text-blue-300 dark:shadow-none dark:ring-slate-600/50">
+                                        {skillMark(skill)}
                                     </span>
                                     <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 sm:text-sm">
                                         {skill}
@@ -176,37 +194,45 @@ export default function AboutPage() {
                     </section>
                 </div>
 
-                <section className={cardClass}>
-                    <div className="mb-4 flex items-center gap-3">
-                        <span className="grid size-10 place-items-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
-                            <CloudSun size={20} />
-                        </span>
-                        <div>
-                            <h2 className="font-semibold text-slate-900 dark:text-white">SkyCast</h2>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
-                                {text("A project built with curiosity", "پروژه‌ای از روی علاقه به یادگیری و ساختن")}
-                            </p>
+                <section className={`${cardClass} relative overflow-hidden`}>
+                    <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-sky-100/70 blur-3xl dark:bg-sky-500/[0.07]" />
+                    <div className="relative">
+                        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                            <div className="flex items-center gap-3">
+                                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">
+                                    <CloudSun size={21} />
+                                </span>
+                                <div>
+                                    <h2 className="font-semibold text-slate-900 dark:text-white">SkyCast</h2>
+                                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                        {text("A project built with curiosity", "پروژه‌ای از روی علاقه به یادگیری و ساختن")}
+                                    </p>
+                                </div>
+                            </div>
+                            <span className="rounded-full border border-sky-200/70 bg-sky-50/80 px-3 py-1 text-[11px] font-semibold text-sky-700 dark:border-sky-400/15 dark:bg-sky-400/[0.07] dark:text-sky-300">
+                                {text("Featured project", "پروژه منتخب")}
+                            </span>
                         </div>
+                        <p className="max-w-4xl text-sm leading-7 text-slate-600 dark:text-slate-300">
+                            {text(
+                                "SkyCast brings weather forecasts, city exploration, air quality and interactive maps together in one responsive dashboard. I built it to practice and bring together front-end development, API integration and thoughtful UI/UX decisions.",
+                                "SkyCast یک داشبورد واکنش‌گراست که پیش‌بینی آب‌وهوا، جست‌وجوی شهرها، کیفیت هوا و نقشه‌های تعاملی رو کنار هم قرار می‌ده. این پروژه رو ساختم تا مهارت‌های فرانت‌اند، کار با API و تصمیم‌های مربوط به UI/UX رو در یک محصول واقعی کنار هم به کار بگیرم."
+                            )}
+                        </p>
+                        <a
+                            href="https://github.com/nargestohidloo/SkyCast"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-800 transition-all hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-blue-500/10 dark:hover:text-blue-300"
+                        >
+                            {text("Explore project", "مشاهده پروژه")}
+                            <ExternalLink size={15} />
+                        </a>
                     </div>
-                    <p className="max-w-4xl text-sm leading-7 text-slate-600 dark:text-slate-300">
-                        {text(
-                            "SkyCast brings weather forecasts, city exploration, air quality and interactive maps together in one responsive dashboard. I built it to practice and bring together front-end development, API integration and thoughtful UI/UX decisions.",
-                            "SkyCast یک داشبورد واکنش‌گراست که پیش‌بینی آب‌وهوا، جست‌وجوی شهرها، کیفیت هوا و نقشه‌های تعاملی رو کنار هم قرار می‌ده. این پروژه رو ساختم تا مهارت‌های فرانت‌اند، کار با API و تصمیم‌های مربوط به UI/UX رو در یک محصول واقعی کنار هم به کار بگیرم."
-                        )}
-                    </p>
-                    <a
-                        href="https://github.com/nargestohidloo/SkyCast"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-colors hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200"
-                    >
-                        {text("Explore the project on GitHub", "مشاهده سورس پروژه در گیت‌هاب")}
-                        <ArrowUpRight size={16} />
-                    </a>
                 </section>
 
                 <section className={cardClass}>
-                    <div className="mb-4">
+                    <div className="mb-5">
                         <h2 className="font-semibold text-slate-900 dark:text-white">
                             {text("Find me online", "راه‌های ارتباطی")}
                         </h2>
@@ -214,30 +240,30 @@ export default function AboutPage() {
                             {text("Feel free to connect.", "خوشحال می‌شم باهام در ارتباط باشی.")}
                         </p>
                     </div>
-                    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                         {socialLinks.map(({ label, detail, href, icon: Icon }) => (
                             <a
                                 key={label}
                                 href={href}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/60 dark:border-slate-700/80 dark:bg-slate-800/50 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/10"
+                                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 hover:shadow-sm dark:border-slate-700/70 dark:bg-slate-800/40 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.07]"
                             >
-                                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-700 transition-colors group-hover:bg-blue-100 group-hover:text-blue-800 dark:bg-slate-800 dark:text-slate-200 dark:group-hover:bg-blue-500/20 dark:group-hover:text-blue-200">
+                                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-slate-700 shadow-sm ring-1 ring-slate-200/70 transition-colors group-hover:text-blue-700 dark:bg-slate-700/70 dark:text-slate-200 dark:shadow-none dark:ring-slate-600/50 dark:group-hover:text-blue-300">
                                     <Icon size={18} />
                                 </span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">{label}</span>
                                     <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{detail}</span>
                                 </span>
-                                <ArrowUpRight size={15} className="shrink-0 text-slate-400" />
+                                <ArrowUpRight size={15} className="shrink-0 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-300" />
                             </a>
                         ))}
                         <a
                             href="tel:+989915476334"
-                            className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/60 dark:border-slate-700/80 dark:bg-slate-800/50 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/10"
+                            className="group flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 hover:shadow-sm dark:border-slate-700/70 dark:bg-slate-800/40 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.07]"
                         >
-                            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-700 transition-colors group-hover:bg-blue-100 group-hover:text-blue-800 dark:bg-slate-800 dark:text-slate-200 dark:group-hover:bg-blue-500/20 dark:group-hover:text-blue-200">
+                            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-slate-700 shadow-sm ring-1 ring-slate-200/70 transition-colors group-hover:text-blue-700 dark:bg-slate-700/70 dark:text-slate-200 dark:shadow-none dark:ring-slate-600/50 dark:group-hover:text-blue-300">
                                 <Phone size={18} />
                             </span>
                             <span className="min-w-0 flex-1">
@@ -248,7 +274,7 @@ export default function AboutPage() {
                                     09915476334
                                 </span>
                             </span>
-                            <ArrowUpRight size={15} className="shrink-0 text-slate-400" />
+                            <ArrowUpRight size={15} className="shrink-0 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-300" />
                         </a>
                     </div>
                 </section>
