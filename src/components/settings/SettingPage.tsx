@@ -43,7 +43,7 @@ export default function SettingPage() {
                                         setPage(id);
                                         event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
                                     }}
-                                    className="group flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-start text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950 aria-[current=page]:bg-blue-50 aria-[current=page]:text-blue-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:aria-[current=page]:bg-blue-500/15 dark:aria-[current=page]:text-blue-300 md:w-full">
+                                    className="group flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-start text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950 aria-[current=page]:bg-blue-50 aria-[current=page]:text-blue-700 dark:text-slate-300 dark:hover:bg-slate-700/70 dark:hover:text-slate-50 dark:aria-[current=page]:bg-blue-500/15 dark:aria-[current=page]:text-blue-300 md:w-full">
                                     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-500 transition group-aria-[current=page]:bg-blue-600 group-aria-[current=page]:text-white dark:bg-slate-800 dark:text-slate-400 dark:group-aria-[current=page]:bg-blue-500 dark:group-aria-[current=page]:text-white">
                                         <Icon size={16} strokeWidth={1.9} />
                                     </span>
