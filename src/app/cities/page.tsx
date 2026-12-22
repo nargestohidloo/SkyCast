@@ -27,7 +27,7 @@ export default function Page() {
 
     const handleViewed = useCallback((city: City) => {
         if (!history) return;
-        setRecentCities(previous => [city, ...previous.filter(item => item.id !== city.id)].slice(0, 5));
+        setRecentCities(previous => [{ ...city, visitedAt: Date.now() }, ...previous.filter(item => item.id !== city.id)].slice(0, 5));
     }, [history]);
 
     useEffect(() => {
