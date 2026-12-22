@@ -47,7 +47,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                         onChange={e => {
                             const nextLocale = e.target.value === "fa" ? "fa" : "en";
                             if (nextLocale === locale) return;
-                            const nextPath = pathname.replace(/^\\/(en|fa)(?=\\/|$)/, `/${nextLocale}`);
+                            const nextPath = pathname.replace(/^\/(en|fa)(?=\/|$)/, `/${nextLocale}`);
                             router.push(`${nextPath || `/${nextLocale}`}${window.location.search}`);
                         }}
                     >
