@@ -253,7 +253,7 @@ export default function AboutPage() {
                                     href={href}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50 p-3.5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/[0.06] dark:border-slate-800 dark:from-[#080d18] dark:to-[#050914] dark:hover:border-slate-700 dark:hover:shadow-black/40"
+                                    className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50 p-3.5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/[0.06] dark:border-0 dark:from-[#080d18] dark:to-[#050914] dark:hover:border-slate-700 dark:hover:shadow-black/40"
                                 >
                                     <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${accentStyles.tile} ${accentStyles.hover} ${accentStyles.icon} transition-colors`}>
                                         <Icon size={19} strokeWidth={2} />
@@ -269,7 +269,7 @@ export default function AboutPage() {
                         })}
                         <a
                             href="tel:+989915476334"
-                            className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/80 to-white p-3.5 transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-950/[0.06] dark:border-emerald-900/80 dark:from-[#06130f] dark:to-[#040b0a] dark:hover:border-emerald-800 dark:hover:shadow-black/20"
+                            className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/80 to-white p-3.5 transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-950/[0.06] dark:border-0 dark:from-[#06130f] dark:to-[#040b0a] dark:hover:border-emerald-800 dark:hover:shadow-black/20"
                         >
                             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700 transition-colors group-hover:bg-emerald-200 dark:bg-emerald-950/90 dark:text-emerald-300 dark:group-hover:bg-emerald-900/90">
                                 <Phone size={19} strokeWidth={2} />
