@@ -105,7 +105,7 @@ export default function AboutPage() {
                             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:mx-0">
                                 {text(
                                     "I enjoy building thoughtful, responsive web experiences and turning ideas into interfaces that feel clear and easy to use.",
-                                    "از ساخت تجربه‌های وب واکنش‌گرا و تبدیل ایده‌ها به رابط‌هایی ساده، کاربردی و خوش‌ساخت لذت می‌برم."
+                                    "علاقه‌مند به ساخت تجربه‌های دیجیتال؛ جایی که خلاقیت و تکنولوژی کنار هم قرار می‌گیرن تا ایده‌ها به واقعیت تبدیل بشن."
                                 )}
                             </p>
                             <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
