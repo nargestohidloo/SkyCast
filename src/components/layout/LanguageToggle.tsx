@@ -30,7 +30,7 @@ export default function LanguageToggle() {
                 aria-label={locale === "en" ? "Choose language" : "انتخاب زبان"}
                 aria-haspopup="menu"
                 aria-expanded={open}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-[#334155] dark:hover:bg-[#1e293b]"
             >
                 <Globe2 size={16} className="text-slate-500 dark:text-slate-400" />
                 <span>{locale === "en" ? "Language" : "زبان"}</span>
@@ -47,7 +47,7 @@ export default function LanguageToggle() {
                         role="menuitemradio"
                         aria-checked={locale === "en"}
                         onClick={() => selectLanguage("en")}
-                        className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                        className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-[#1e293b]"
                     >
                         English
                         {locale === "en" && <Check size={15} className="text-blue-600 dark:text-blue-400" />}
@@ -57,7 +57,7 @@ export default function LanguageToggle() {
                         role="menuitemradio"
                         aria-checked={locale === "fa"}
                         onClick={() => selectLanguage("fa")}
-                        className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                        className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-[#1e293b]"
                     >
                         فارسی
                         {locale === "fa" && <Check size={15} className="text-blue-600 dark:text-blue-400" />}
