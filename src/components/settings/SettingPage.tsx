@@ -47,7 +47,7 @@ export default function SettingPage() {
                 lang={fa ? "fa" : "en"}
                 className="w-full py-3"
             >
-                <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[200px_minmax(0,1fr)] xl:gap-4">
+                <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[240px_minmax(0,1fr)] xl:gap-4">
                     <aside className="min-w-0 lg:sticky lg:top-5">
                         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                             <div className="hidden border-b border-slate-100 px-4 py-3 dark:border-slate-800 lg:block">
