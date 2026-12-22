@@ -182,8 +182,8 @@ export default function MapsPage() {
                 <div className="grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_310px]">
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
-                    <aside aria-live="polite" className="maps-info-rail grid min-h-0 gap-3 xl:h-[65dvh] xl:grid-rows-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-                        <div className="maps-weather-card relative isolate flex min-h-0 flex-col justify-start overflow-hidden rounded-[22px] border border-[#d8e5f4] bg-gradient-to-br from-white via-white to-[#f0f6ff] p-3 text-[#172b46] shadow-[0_12px_30px_rgba(33,75,130,0.08)] sm:p-3.5 dark:border-[#304762] dark:bg-gradient-to-br dark:from-[#1b2c43] dark:via-[#17263a] dark:to-[#142238] dark:text-[#edf4ff] dark:shadow-black/25">
+                    <aside aria-live="polite" className="maps-info-rail grid min-h-0 content-start gap-3">
+                        <div className="maps-weather-card relative isolate flex flex-col justify-start overflow-hidden rounded-[22px] border border-[#d8e5f4] bg-gradient-to-br from-white via-white to-[#f0f6ff] p-3 text-[#172b46] shadow-[0_8px_22px_rgba(33,75,130,0.06)] sm:p-3.5 dark:border-[#304762] dark:bg-gradient-to-br dark:from-[#1b2c43] dark:via-[#17263a] dark:to-[#142238] dark:text-[#edf4ff] dark:shadow-black/25">
                             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 size-44 rounded-full bg-sky-400/15 blur-2xl dark:bg-blue-400/15" />
                             <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-8 -z-10 size-36 rounded-full bg-indigo-400/10 blur-2xl dark:bg-indigo-400/10" />
                             <div className="flex items-center gap-3">
@@ -194,7 +194,6 @@ export default function MapsPage() {
                                     <p className="mb-0.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#7890ad] dark:text-[#91a9c7]">Your location</p>
                                     <h2 className="truncate text-[15px] font-semibold tracking-tight text-[#1b3555] dark:text-[#f1f6ff]">{cityName}</h2>
                                     <p className="mt-0.5 truncate text-[10px] font-medium text-[#8293a8] dark:text-[#9aacc4]">{cityCountry && cityCountry + " · "}{fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}</p>
-                                    <p className="mt-1 text-[10px] leading-relaxed text-[#7186a1] dark:text-[#a8bad1]">{t("locationWeatherDescription")}</p>
                                 </div>
                                 <button aria-label={t("refreshWeather")} className="maps-refresh-button flex size-9 shrink-0 items-center justify-center rounded-full border border-[#dce7f4] bg-white/80 text-[#7188a5] shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:border-[#3a506b] dark:bg-[#223650] dark:text-[#a9bbd2] dark:hover:border-blue-400/50 dark:hover:bg-blue-400/10 dark:hover:text-blue-200" onClick={() => selectCity({ ...city })}><RotateCw size={15} /></button>
                             </div>
@@ -208,16 +207,6 @@ export default function MapsPage() {
                                     <span className="flex size-[52px] shrink-0 items-center justify-center rounded-[15px] bg-gradient-to-br from-[#e4efff] via-[#eaf5ff] to-[#e9eaff] text-[#4779bc] ring-1 ring-blue-200/60 dark:from-blue-400/15 dark:via-sky-400/10 dark:to-indigo-400/15 dark:text-blue-200 dark:ring-blue-300/10">
                                         {createElement(getWeatherIcon(current.weather_code, current.is_day), { size: 28, strokeWidth: 1.7, className: "text-[#4779bc] dark:!text-[#d9edff]", color: "currentColor", stroke: "currentColor" })}
                                     </span>
-                                </div>
-                                <div className="mt-2 grid grid-cols-2 gap-2">
-                                    <div className="rounded-xl bg-[#f3f7fc] px-3 py-2 dark:bg-[#20334b]/75">
-                                        <p className="text-[9px] font-semibold text-[#8294aa] dark:text-[#9aadc6]">{t("feelsLike")}</p>
-                                        <p className="mt-0.5 text-sm font-bold tabular-nums text-[#294767] dark:text-[#e8f2ff]">{fmt.number(fmt.temp(current.apparent_temperature))}{fmt.degree}</p>
-                                    </div>
-                                    <div className="rounded-xl bg-[#f3f7fc] px-3 py-2 dark:bg-[#20334b]/75">
-                                        <p className="text-[9px] font-semibold text-[#8294aa] dark:text-[#9aadc6]">{t("wind")}</p>
-                                        <p className="mt-0.5 text-sm font-bold tabular-nums text-[#294767] dark:text-[#e8f2ff]">{fmt.wind(current.wind_speed_10m)}</p>
-                                    </div>
                                 </div>
                                 </>
                             ) : result?.city === city ? (
@@ -235,7 +224,7 @@ export default function MapsPage() {
                             )}
                         </div>
                         {current && data && (
-                            <div className="maps-conditions-card flex min-h-0 flex-col justify-start rounded-[20px] border border-[#dce6f1] bg-white p-3 shadow-[0_8px_24px_rgba(33,62,99,0.05)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
+                            <div className="maps-conditions-card flex flex-col justify-start rounded-[20px] border border-[#dce6f1] bg-white p-3 shadow-[0_6px_18px_rgba(33,62,99,0.04)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
                                 <div className="flex items-center gap-2">
                                     <span className="flex size-9 items-center justify-center rounded-xl border border-[#e1e9f2] bg-[#f4f7fb] text-[#587493] dark:border-[#344a65] dark:bg-[#20334c] dark:text-[#b6c9e2]"><RotateCw size={16} /></span>
                                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("currentConditions")}</h3>
