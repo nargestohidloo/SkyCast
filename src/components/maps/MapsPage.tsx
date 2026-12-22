@@ -117,10 +117,21 @@ export default function MapsPage() {
                             <Locate size={16} className={locating ? "animate-pulse" : ""} />
                             {locating ? t("locating") : t("useMyLocation")}
                         </button>
+                        <div className="flex flex-wrap items-center gap-2">
+                        <button type="button" onClick={useMyLocation} disabled={locating}
+                            className="flex items-center gap-2 rounded-xl border border-[#d5e2f1] bg-white px-3 py-2.5 text-xs font-semibold text-[#355b87] shadow-sm transition hover:border-blue-300 hover:bg-blue-50 disabled:cursor-wait disabled:opacity-60 dark:border-[#344b68] dark:bg-[#1a2a40] dark:text-[#c6dcf7] dark:hover:bg-[#263b55] sm:text-sm">
+                            <Locate size={16} className={locating ? "animate-pulse" : ""} />
+                            {locating ? t("locating") : t("useMyLocation")}
+                        </button>
                         <MapToolbar metric={metric} onChange={setLayer} />
+                    </div>
                     </div>
                 </div>
                 <p role="status" className="mb-3 text-sm text-blue-700 empty:hidden dark:text-blue-300">{message}</p>
+                {result?.city === city && !result.data && <p role="alert" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200">
+                    {t("weatherUnavailable")}
+                    <button type="button" onClick={() => setWeatherRetry(value => value + 1)} className="ms-1 font-semibold underline underline-offset-2">{t("refreshWeather")}</button>
+                </p>}
                 {result?.city === city && !result.data && <p role="alert" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200">
                     {t("weatherUnavailable")}
                     <button type="button" onClick={() => setWeatherRetry(value => value + 1)} className="ms-1 font-semibold underline underline-offset-2">{t("refreshWeather")}</button>
