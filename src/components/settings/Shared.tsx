@@ -64,5 +64,5 @@ export function Toggle({ title, text, checked, onChange, disabled }: {
 }
 
 export function Notice({ children }: { children: ReactNode }) {
-    return <p role="status" className="rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-800 empty:hidden dark:bg-blue-500/10 dark:text-blue-200">{children}</p>;
+    return <p role="status" className="rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-800 empty:hidden dark:bg-blue-500/10 dark:text-blue-100">{children}</p>;
 }
