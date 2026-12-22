@@ -41,7 +41,7 @@ export default function Forecast({
     }
 
     return (
-        <div className="h-full w-full min-w-0 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_8px_30px_rgba(30,64,175,0.06)] sm:p-6">
+        <div className="h-full w-full min-w-0 rounded-3xl border border-slate-200/80 bg-white p-3.5 shadow-[0_8px_30px_rgba(30,64,175,0.06)] sm:p-4">
 
             {/* Header */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
