@@ -149,14 +149,14 @@ export default function AboutPage() {
                         <div className="space-y-3.5 text-sm leading-7 text-slate-600 dark:text-slate-300">
                             <p>
                                 {text(
-                                    "I'm a front-end developer, and what I enjoy most is building interfaces that look great and work well. I like turning ideas into real things, trying out new tools and always having something new to learn.",
-                                    "من یه توسعه‌دهنده فرانت‌اند هستم و بیشتر از همه از ساختن رابط‌های کاربری جذاب و کاربردی لذت می‌برم. دوست دارم ایده‌ها رو به چیزی واقعی تبدیل کنم، با ابزارهای جدید کار کنم و همیشه چیز تازه‌ای برای یاد گرفتن داشته باشم."
+                                    "I'm Narges, a front-end developer who enjoys building websites and engaging user experiences. I mainly work with JavaScript, alongside React, Next.js, TypeScript and Tailwind CSS.",
+                                    "من نرگس هستم، توسعه‌دهنده فرانت‌اند و علاقه‌مند به ساخت وب‌سایت‌ها و تجربه‌های کاربری جذاب. بیشتر تمرکزم روی JavaScript هست و در کنار اون با React، Next.js، TypeScript و Tailwind CSS کار می‌کنم."
                                 )}
                             </p>
                             <p>
                                 {text(
-                                    "I spend most of my time working with React, Next.js, TypeScript and Tailwind CSS. I care about building things that aren't just good-looking, but also fast, responsive and easy to use.",
-                                    "بیشتر وقتم رو با React، Next.js، TypeScript و Tailwind CSS می‌گذرونم. برام مهمه چیزی که می‌سازم فقط ظاهر خوبی نداشته باشه؛ سریع، واکنش‌گرا و راحت برای استفاده هم باشه."
+                                    "What I enjoy about front-end development is the combination of programming logic and creativity — turning ideas into real, interactive and useful interfaces. I enjoy exploring new tools, tackling coding challenges and improving the quality of my projects.",
+                                    "چیزی که فرانت‌اند رو برام جذاب می‌کنه، ترکیب منطق برنامه‌نویسی و خلاقیته؛ اینکه بتونم ایده‌ها رو به رابط‌های کاربری واقعی، تعاملی و کاربردی تبدیل کنم. از تجربه کردن ابزارهای جدید، روبه‌رو شدن با چالش‌های برنامه‌نویسی و بهتر کردن کیفیت پروژه‌هام لذت می‌برم."
                                 )}
                             </p>
                         </div>
