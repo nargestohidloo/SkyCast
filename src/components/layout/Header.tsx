@@ -19,13 +19,13 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch }: He
     return (
         <header className="flex min-h-16 items-center gap-2 rounded-2xl border border-blue-100 bg-white px-2 shadow-sm sm:gap-4 sm:px-4">
             {searchQuery !== undefined && setSearchQuery && handleSearch && (
-            <form role="search" onSubmit={event => { event.preventDefault(); handleSearch(); }}
-                className="me-auto flex h-10 min-w-0 flex-1 items-center rounded-full border border-blue-100 bg-blue-50/50 pe-3 focus-within:ring-0 sm:max-w-md">
-                <button aria-label={t("search")} className="p-2.5 text-blue-700"><Search size={18} /></button>
-                <input type="search" aria-label={t("searchCity")} placeholder={t("searchCity")} value={searchQuery ?? ""}
-                    onChange={event => setSearchQuery?.(event.target.value)}
-                    className="min-w-0 flex-1 appearance-none border-none bg-transparent text-sm text-slate-800 outline-none ring-0 shadow-none focus:border-none focus:outline-none focus:ring-0 focus:shadow-none focus-visible:border-none focus-visible:outline-none focus-visible:ring-0" />
-            </form>
+                <form role="search" onSubmit={event => { event.preventDefault(); handleSearch(); }}
+                    className="me-auto flex h-10 min-w-0 flex-1 items-center rounded-full border border-blue-100 bg-blue-50/50 pe-3 focus-within:ring-0 sm:max-w-md">
+                    <button aria-label={t("search")} className="p-2.5 text-blue-700"><Search size={18} /></button>
+                    <input type="search" aria-label={t("searchCity")} placeholder={t("searchCity")} value={searchQuery}
+                        onChange={event => setSearchQuery(event.target.value)}
+                        className="min-w-0 flex-1 appearance-none border-none bg-transparent text-sm text-slate-800 outline-none ring-0 shadow-none focus:border-none focus:outline-none focus:ring-0 focus:shadow-none focus-visible:border-none focus-visible:outline-none focus-visible:ring-0" />
+                </form>
             )}
             <LanguageToggle />
             <ThemeSwitch />
