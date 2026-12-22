@@ -45,7 +45,6 @@ export default function Profile() {
                 <div className="relative isolate overflow-hidden bg-[#102744] px-5 py-7 text-white sm:px-8 sm:py-8">
                     <Image src="/images/mountain.png" alt="" fill sizes="100vw" quality={100} className="-z-30 object-cover object-[center_72%]" />
                     <div className="absolute inset-0 -z-20 bg-linear-to-r from-[#08182d]/95 via-[#12345a]/80 to-[#1d4d7a]/45" />
-                    <div className="absolute -end-12 -top-24 -z-10 size-64 rounded-full border border-white/10" />
                     <div className="absolute bottom-5 end-8 -z-10 text-white/10"><CloudSun size={108} strokeWidth={0.8} /></div>
                     <div className="relative flex flex-wrap items-center gap-4 sm:gap-5">
                         <div className="relative grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-[26px] bg-white/15 text-2xl font-semibold shadow-xl shadow-black/15 backdrop-blur-md sm:size-[88px] sm:rounded-[30px]">
