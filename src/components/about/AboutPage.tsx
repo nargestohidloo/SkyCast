@@ -36,7 +36,7 @@ const socialLinks = [
     },
 ];
 
-const skills = ["React", "Next.js", "TypeScript", "Tailwind CSS", "JavaScript", "Git & GitHub"];
+const skills = ["HTML", "CSS", "JavaScript", "Next.js", "React", "TypeScript", "Git", "GitHub"];
 
 export default function AboutPage() {
     const { text } = useLocale();
@@ -57,7 +57,7 @@ export default function AboutPage() {
                 <section className={`${cardClass} relative overflow-hidden`}>
                     <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-blue-100/70 blur-3xl dark:bg-blue-500/10" />
                     <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
-                        <div className="relative mx-auto grid size-40 shrink-0 place-items-center overflow-hidden rounded-[28px] border border-blue-100 bg-blue-50 text-3xl font-bold text-blue-700 shadow-sm dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-blue-200 sm:mx-0 sm:size-48">
+                        <div className="relative mx-auto grid size-40 shrink-0 place-items-center overflow-hidden rounded-[28px] border border-blue-100 bg-blue-50 text-3xl font-bold text-blue-700 shadow-sm dark:border-transparent dark:bg-blue-500/10 dark:text-blue-200 sm:mx-0 sm:size-48">
                             {photoAvailable ? (
                                 <Image
                                     src="/images/mi.png"
