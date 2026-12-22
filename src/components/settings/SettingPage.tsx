@@ -1,25 +1,30 @@
 "use client";
 
-import { ChevronRight, Fingerprint, SlidersHorizontal, UserRound } from "lucide-react";
+import { ChevronRight, CreditCard, Fingerprint, LockKeyhole, SlidersHorizontal, UserRound } from "lucide-react";
 import { useState } from "react";
 import MainLayout from "@/components/layout/MainLayout";
-import { useSettings } from "./Shared";
+import AccountControls from "@/components/account/AccountControls";
+import { useSettings, Panel } from "./Shared";
 import Profile from "./Profile";
+import Security from "./Security";
 import Privacy from "./Privacy";
 import PreferencesPanel from "./PreferencesPanel";
+import { Subscription } from "./Services";
 
 const sections = [
-    { id: "profile", label: "Profile", fa: "پروفایل", icon: UserRound },
+    { id: "account", label: "Account", fa: "حساب کاربری", icon: UserRound },
+    { id: "security", label: "Security", fa: "امنیت", icon: LockKeyhole },
     { id: "privacy", label: "Privacy", fa: "حریم خصوصی", icon: Fingerprint },
     { id: "preferences", label: "Preferences", fa: "ترجیحات", icon: SlidersHorizontal },
+    { id: "subscription", label: "Subscription", fa: "اشتراک", icon: CreditCard },
 ] as const;
 
 export default function SettingPage() {
-    const { fa, t } = useSettings();
-    const [page, setPage] = useState<typeof sections[number]["id"]>("profile");
+    const { user, fa, t } = useSettings();
+    const [page, setPage] = useState<typeof sections[number]["id"]>("account");
 
     return (
-        <MainLayout headerTitle={t("Settings", "تنظیمات")} headerSubtitle={t("Manage your local profile and personalize SkyCast.", "پروفایل محلی و تنظیمات اسکای‌کست رو مدیریت کن.")} headerIcon="settings">
+        <MainLayout headerTitle={t("Settings", "تنظیمات")} headerSubtitle={t("Manage your account and personalize SkyCast.", "حساب و تجربهٔ شخصی خودت رو در اسکای‌کست مدیریت کن.")} headerIcon="settings">
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="mx-auto max-w-6xl py-3 sm:px-2">
                 <div className="mt-6 grid items-start gap-5 md:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[235px_minmax(0,1fr)]">
                     <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")}
@@ -37,9 +42,12 @@ export default function SettingPage() {
                         ))}
                     </nav>
                     <div className="min-w-0 space-y-5">
-                        {page === "profile" && <Profile />}
+                        {page === "account" && <Profile />}
+                        {page === "security" && (user ? <Security user={user} /> :
+                            <Panel title={t("Account security", "امنیت حساب")} description={t("Sign in to manage passwords and active devices.", "برای مدیریت رمز و دستگاه‌ها وارد شو.")}><AccountControls /></Panel>)}
                         {page === "privacy" && <Privacy />}
                         {page === "preferences" && <PreferencesPanel />}
+                        {page === "subscription" && <Subscription />}
                     </div>
                 </div>
             </div>
