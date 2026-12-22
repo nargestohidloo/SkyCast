@@ -711,18 +711,18 @@ header form[role="search"] input[type="search"]:focus-visible {
   --color-blue-200: #31577a;
   --color-indigo-50: #252e4b;
 }
-:root[data-theme="dark"] :is(.bg-white, .bg-white\\/80, .bg-white\\/90, .bg-white\\/95) {
+:root[data-theme="dark"] :is(.bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) {
   background-color: var(--surface) !important;
 }
 :root[data-theme="dark"] :is(
-  .bg-slate-50, .bg-slate-50\\/50, .bg-slate-50\\/70, .bg-slate-100,
-  .bg-blue-50, .bg-blue-50\\/50, .bg-blue-50\\/60, .bg-blue-50\\/70, .bg-indigo-50
+  .bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/70, .bg-slate-100,
+  .bg-blue-50, .bg-blue-50\/50, .bg-blue-50\/60, .bg-blue-50\/70, .bg-indigo-50
 ) {
   background-color: var(--surface-muted) !important;
 }
 :root[data-theme="dark"] :is(
-  .border-slate-100, .border-slate-200, .border-slate-200\\/80,
-  .border-blue-100, .border-blue-100\\/70, .border-blue-200,
+  .border-slate-100, .border-slate-200, .border-slate-200\/80,
+  .border-blue-100, .border-blue-100\/70, .border-blue-200,
   .border-gray-100, .border-gray-200
 ) {
   border-color: var(--surface-border) !important;
@@ -733,7 +733,7 @@ header form[role="search"] input[type="search"]:focus-visible {
 :root[data-theme="dark"] :is(.text-blue-500, .text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900, .text-blue-950, .text-sky-600) {
   color: #91c4ff !important;
 }
-:root[data-theme="dark"] :is(.bg-blue-100, .bg-blue-100\\/70) { background-color: #234666 !important; }
+:root[data-theme="dark"] :is(.bg-blue-100, .bg-blue-100\/70) { background-color: #234666 !important; }
 :root[data-theme="dark"] :is(.border-blue-300, .border-blue-400) { border-color: #426b91 !important; }
 :root[data-theme="dark"] :is(.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl) {
   --tw-shadow-color: rgb(0 0 0 / .28);
