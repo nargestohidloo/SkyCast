@@ -30,7 +30,7 @@ export default function MapsPage() {
                     typeof parsed.latitude === "number" &&
                     typeof parsed.longitude === "number"
                 ) {
-                    setSelected(parsed);
+                    queueMicrotask(() => setSelected(parsed));
                 }
             }
         } catch {
@@ -153,10 +153,6 @@ export default function MapsPage() {
                     </div>
                 </div>
                 <p role="status" className="mb-3 text-sm text-blue-700 empty:hidden dark:text-blue-300">{message}</p>
-                {result?.city === city && !result.data && <p role="alert" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200">
-                    {t("weatherUnavailable")}
-                    <button type="button" onClick={() => setWeatherRetry(value => value + 1)} className="ms-1 font-semibold underline underline-offset-2">{t("refreshWeather")}</button>
-                </p>}
                 {result?.city === city && !result.data && <p role="alert" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200">
                     {t("weatherUnavailable")}
                     <button type="button" onClick={() => setWeatherRetry(value => value + 1)} className="ms-1 font-semibold underline underline-offset-2">{t("refreshWeather")}</button>
