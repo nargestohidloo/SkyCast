@@ -162,9 +162,9 @@ export default function AboutPage() {
                             {skills.map((skill, index) => (
                                 <div
                                     key={skill}
-                                    className="group flex min-h-12 items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 hover:shadow-sm dark:border-slate-700/80 dark:bg-slate-800/60 dark:hover:border-blue-400/50 dark:hover:bg-blue-500/10"
+                                    className="group flex min-h-12 items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 hover:shadow-sm dark:border-slate-700/60 dark:bg-slate-800/35 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.08] dark:hover:shadow-[0_6px_20px_rgba(37,99,235,0.08)]"
                                 >
-                                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-[10px] font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/70 dark:bg-slate-700 dark:text-blue-200 dark:ring-slate-600/70">
+                                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-[10px] font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/70 dark:bg-slate-700/70 dark:text-blue-300 dark:shadow-none dark:ring-0">
                                         {skill === "Tailwind CSS" ? "TW" : skill === "JavaScript" ? "JS" : skill === "TypeScript" ? "TS" : skill === "Next.js" ? "N" : skill === "GitHub" ? "GH" : skill.slice(0, 2).toUpperCase()}
                                     </span>
                                     <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 sm:text-sm">
