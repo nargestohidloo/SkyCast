@@ -118,11 +118,7 @@ export default function MapsPage() {
                             {locating ? t("locating") : t("useMyLocation")}
                         </button>
                         <div className="flex flex-wrap items-center gap-2">
-                        <button type="button" onClick={useMyLocation} disabled={locating}
-                            className="flex items-center gap-2 rounded-xl border border-[#d5e2f1] bg-white px-3 py-2.5 text-xs font-semibold text-[#355b87] shadow-sm transition hover:border-blue-300 hover:bg-blue-50 disabled:cursor-wait disabled:opacity-60 dark:border-[#344b68] dark:bg-[#1a2a40] dark:text-[#c6dcf7] dark:hover:bg-[#263b55] sm:text-sm">
-                            <Locate size={16} className={locating ? "animate-pulse" : ""} />
-                            {locating ? t("locating") : t("useMyLocation")}
-                        </button>
+
                         <MapToolbar metric={metric} onChange={setLayer} />
                     </div>
                     </div>
