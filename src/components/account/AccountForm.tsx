@@ -142,10 +142,10 @@ export default function AccountForm({ login }: { login: boolean }) {
                             <Sparkles size={14} />
                             {login ? t("welcomeBack") : t("createYourAccount")}
                         </div>
-                        <h1 className="text-4xl font-semibold leading-[1.18] tracking-tight lg:text-[42px]">
+                        <h1 className="text-4xl font-semibold leading-[1.18] tracking-tight text-white lg:text-[42px]">
                             {t("yourWeatherCityByCity")}
                         </h1>
-                        <p className="mt-5 max-w-sm text-sm leading-7 text-blue-50">
+                        <p className="mt-5 max-w-sm text-sm leading-7 text-blue-100/85">
                             {login ? t("signInToSkyCast") : t("localBrowserStorage")}
                         </p>
                     </div>
