@@ -1,6 +1,6 @@
 "use client";
 
-import { CloudRain, Download, Sun, ThermometerSnowflake, ThermometerSun } from "lucide-react";
+import { CloudRain, Sun, ThermometerSnowflake, ThermometerSun } from "lucide-react";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import MainLayout from "@/components/layout/MainLayout";
 import { useWeather } from "@/hooks/useWeather";
@@ -13,20 +13,6 @@ export default function ReportsPage() {
     const fmt = useWeatherFormat();
     const { t } = useLocale();
     const { daily, cityName, searchQuery, setSearchQuery, handleSearch, loading, error, retry } = useWeather(false);
-
-    function download() {
-        if (!daily) return;
-        const rows = daily.time.map((date, i) => [
-            date, highs[i], lows[i],
-            rain[i], daily.uv_index_max[i], daily.sunrise[i], daily.sunset[i],
-        ].join(","));
-        const csv = [[t("date"), `${t("high")} (${fmt.degree})`, `${t("low")} (${fmt.degree})`, `${t("precipitation")} (${fmt.depth})`, t("uvMax"), t("sunrise"), t("sunset")].join(","), ...rows].join("\r\n");
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-        link.download = `SkyCast-${cityName}-${daily.time[0]}.csv`;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    }
 
     const highs = daily?.temperature_2m_max.map(fmt.temp) ?? [];
     const lows = daily?.temperature_2m_min.map(fmt.temp) ?? [];
@@ -44,9 +30,6 @@ export default function ReportsPage() {
                         <h1 className="text-2xl font-semibold">{cityName || t("reportsForecast")}</h1>
                         {daily && <p className="mt-1 text-sm text-slate-500">{dayLabel(daily.time[0], fmt.locale)} – {dayLabel(daily.time[6], fmt.locale)} · {t("localDates")}</p>}
                     </div>
-                    <button disabled={!daily || loading} onClick={download} className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50">
-                        <Download size={17} /> {t("downloadCsv")}
-                    </button>
                 </div>
                 {loading && !daily && <ReportsSkeleton />}
                 {error && <p role="alert">{error} <button className="underline" onClick={retry}>{t("reloadForecast")}</button></p>}
@@ -82,4 +65,3 @@ export default function ReportsPage() {
         </MainLayout>
     );
 }
-
