@@ -157,7 +157,7 @@ export default function CurrentWeather({
     // Loading
     if (!weather || !daily) {
         return (
-            <div className="relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-[20px] border border-blue-100/70 bg-gradient-to-br from-slate-50 via-white to-blue-50 p-6 lg:h-full">
+            <div className="relative flex h-[340px] w-full items-center justify-center overflow-hidden rounded-[20px] border border-blue-100/70 bg-gradient-to-br from-slate-50 via-white to-blue-50 p-5 lg:h-full">
                 <div className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-sky-300/20 blur-3xl animate-pulse" />
                 <div className="pointer-events-none absolute -bottom-20 -right-16 h-56 w-56 rounded-full bg-indigo-300/20 blur-3xl animate-pulse" />
 
@@ -171,7 +171,7 @@ export default function CurrentWeather({
                         <span className="absolute right-5 bottom-7 h-1.5 w-1.5 rounded-full bg-blue-300 animate-ping" />
 
                         <div className="absolute inset-7 rounded-full bg-blue-300/20 blur-xl animate-pulse" />
-                        <CloudSun className="relative z-10 h-[66px] w-[66px] text-blue-500 drop-shadow-[0_8px_12px_rgba(59,130,246,0.2)] animate-bounce" strokeWidth={1.5} />
+                        <CloudSun className="relative z-10 h-[58px] w-[58px] text-blue-500 drop-shadow-[0_8px_12px_rgba(59,130,246,0.2)] animate-bounce" strokeWidth={1.5} />
                     </div>
 
                     <h3 className="text-base font-semibold tracking-wide text-slate-800">
@@ -249,17 +249,17 @@ export default function CurrentWeather({
             </div>
 
             {/* Temperature */}
-            <div className="relative z-10 flex flex-1 flex-col items-start gap-3 px-5 py-5 sm:flex-row sm:items-center sm:gap-5 sm:px-8 sm:py-4">
+            <div className="relative z-10 flex flex-1 flex-col items-start gap-2.5 px-4 py-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-3">
 
                 {WeatherIcon && (
                     <WeatherIcon
                         size={82}
-                        className="h-14 w-14 shrink-0 text-blue-500 sm:h-[82px] sm:w-[82px]"
+                        className="h-12 w-12 shrink-0 text-blue-500 sm:h-[70px] sm:w-[70px]"
                     />
                 )}
 
                 <div className="flex min-w-0 flex-col">
-                    <h1 className="text-5xl leading-none tracking-tight text-slate-800 sm:text-6xl">
+                    <h1 className="text-4xl leading-none tracking-tight text-slate-800 sm:text-5xl">
                         {typeof temperature === "number" ? fmt.number(fmt.temp(temperature)) : "--"}{fmt.degree}
                     </h1>
 
