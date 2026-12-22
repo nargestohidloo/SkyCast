@@ -21,11 +21,11 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch, head
         <header className="flex min-h-[72px] flex-wrap items-center gap-3 rounded-2xl border border-blue-100 bg-white px-3 py-3 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:min-h-[76px] sm:px-5">
             <div className="flex min-w-0 flex-1 items-center">
                 {hasSearch ? (
-                    <form role="search" onSubmit={event => { event.preventDefault(); handleSearch(); }}
+                    <form role="search" onSubmit={event => { event.preventDefault(); handleSearch?.(); }}
                         className="flex h-10 min-w-0 w-full max-w-md items-center rounded-full border border-blue-100 bg-blue-50/60 pe-3 transition focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-blue-500 dark:focus-within:ring-blue-950">
                         <button type="submit" aria-label={t("search")} className="shrink-0 p-2.5 text-blue-700 dark:text-blue-300"><Search size={18} /></button>
-                        <input type="search" aria-label={t("searchCity")} placeholder={t("searchCity")} value={searchQuery}
-                            onChange={event => setSearchQuery(event.target.value)}
+                        <input type="search" aria-label={t("searchCity")} placeholder={t("searchCity")} value={searchQuery ?? ""}
+                            onChange={event => setSearchQuery?.(event.target.value)}
                             className="min-w-0 flex-1 appearance-none border-none bg-transparent text-sm text-slate-800 outline-none ring-0 shadow-none placeholder:text-slate-400 focus:border-none focus:outline-none focus:ring-0 focus:shadow-none dark:text-slate-100" />
                     </form>
                 ) : headerTitle ? (
