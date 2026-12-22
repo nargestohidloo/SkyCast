@@ -6,8 +6,6 @@ import {
     LockKeyhole,
     SlidersHorizontal,
     UserRound,
-    ChevronLeft,
-    ChevronRight,
 } from "lucide-react";
 import { useState } from "react";
 import MainLayout from "@/components/layout/MainLayout";
@@ -34,7 +32,6 @@ export default function SettingPage() {
     const [page, setPage] = useState<SectionId>("account");
     const active = sections.find(item => item.id === page) ?? sections[0];
     const ActiveIcon = active.icon;
-    const Arrow = fa ? ChevronLeft : ChevronRight;
 
     return (
         <MainLayout
@@ -47,63 +44,36 @@ export default function SettingPage() {
                 lang={fa ? "fa" : "en"}
                 className="w-full py-3"
             >
-                <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[240px_minmax(0,1fr)] xl:gap-4">
-                    <aside className="min-w-0 lg:sticky lg:top-5">
-                        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:flex lg:min-h-[420px] lg:flex-col">
-                            <div className="hidden border-b border-slate-100 px-4 py-3 dark:border-slate-800 lg:block">
-                                <p className="text-[11px] font-semibold tracking-wider text-slate-400">
-                                    {t("SETTINGS", "تنظیمات")}
-                                </p>
-                            </div>
+                <div className="min-w-0 space-y-5">
+                    <nav
+                        aria-label={t("Settings categories", "دسته‌های تنظیمات")}
+                        className="flex min-w-0 gap-1.5 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:flex-wrap sm:overflow-visible"
+                    >
+                        {sections.map(({ id, label, fa: persian, icon: Icon }) => {
+                            const selected = page === id;
 
-                            <nav
-                                aria-label={t("Settings categories", "دسته‌های تنظیمات")}
-                                className="flex gap-1 overflow-x-auto p-2 lg:flex-1 lg:flex-col lg:gap-2"
-                            >
-                                {sections.map(({ id, label, fa: persian, icon: Icon }) => {
-                                    const selected = page === id;
-
-                                    return (
-                                        <button
-                                            key={id}
-                                            type="button"
-                                            aria-current={selected ? "page" : undefined}
-                                            onClick={() => setPage(id)}
-                                            className={`
-                                                flex min-h-11 shrink-0 items-center gap-2.5
-                                                rounded-xl px-3 py-2 text-sm transition-colors
-                                                lg:w-full
-                                                ${selected
-                                                    ? "bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
-                                                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
-                                                }
-                                            `}
-                                        >
-                                            <Icon size={17} strokeWidth={selected ? 2.1 : 1.8} className="shrink-0" />
-                                            <span className="whitespace-nowrap">{fa ? persian : label}</span>
-                                            {selected && <Arrow size={14} className="ms-auto hidden shrink-0 lg:block" />}
-                                        </button>
-                                    );
-                                })}
-                            </nav>
-
-                            <div className="hidden border-t border-slate-100 p-2.5 dark:border-slate-800 lg:mt-auto lg:block">
-                                <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60">
-                                    <div className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-100 text-sm font-semibold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
-                                        {user?.name?.slice(0, 1).toUpperCase() || <UserRound size={17} />}
-                                    </div>
-                                    <div className="min-w-0">
-                                        <p className="truncate text-xs font-semibold text-slate-800 dark:text-white">
-                                            {user?.name || t("Guest profile", "حساب مهمان")}
-                                        </p>
-                                        <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-                                            {user?.email || t("Local profile", "حساب محلی")}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </aside>
+                            return (
+                                <button
+                                    key={id}
+                                    type="button"
+                                    aria-current={selected ? "page" : undefined}
+                                    onClick={() => setPage(id)}
+                                    className={`
+                                        flex min-h-11 shrink-0 items-center justify-center gap-2
+                                        rounded-xl px-3.5 py-2 text-sm transition-colors
+                                        sm:flex-1
+                                        ${selected
+                                            ? "bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
+                                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                                        }
+                                    `}
+                                >
+                                    <Icon size={17} strokeWidth={selected ? 2.1 : 1.8} className="shrink-0" />
+                                    <span className="whitespace-nowrap">{fa ? persian : label}</span>
+                                </button>
+                            );
+                        })}
+                    </nav>
 
                     <main className="min-w-0">
                         <header className="mb-4 flex min-h-14 items-center gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
