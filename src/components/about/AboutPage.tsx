@@ -36,7 +36,7 @@ const socialLinks = [
     },
 ];
 
-const skills = ["HTML", "CSS", "JavaScript", "Next.js", "React", "TypeScript", "Git", "GitHub"];
+const skills = ["HTML", "CSS", "JavaScript", "React", "Next.js", "TypeScript", "Tailwind CSS", "Git", "GitHub"];
 
 export default function AboutPage() {
     const { text } = useLocale();
@@ -158,14 +158,19 @@ export default function AboutPage() {
                                 </p>
                             </div>
                         </div>
-                        <div className="flex flex-wrap gap-2">
-                            {skills.map((skill) => (
-                                <span
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                            {skills.map((skill, index) => (
+                                <div
                                     key={skill}
-                                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 dark:border-0 dark:bg-slate-800 dark:text-slate-200"
+                                    className="group flex min-h-12 items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 hover:shadow-sm dark:border-slate-700/80 dark:bg-slate-800/60 dark:hover:border-blue-400/50 dark:hover:bg-blue-500/10"
                                 >
-                                    {skill}
-                                </span>
+                                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-[10px] font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/70 dark:bg-slate-700 dark:text-blue-200 dark:ring-slate-600/70">
+                                        {skill === "Tailwind CSS" ? "TW" : skill === "JavaScript" ? "JS" : skill === "TypeScript" ? "TS" : skill === "Next.js" ? "N" : skill === "GitHub" ? "GH" : skill.slice(0, 2).toUpperCase()}
+                                    </span>
+                                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 sm:text-sm">
+                                        {skill}
+                                    </span>
+                                </div>
                             ))}
                         </div>
                     </section>
