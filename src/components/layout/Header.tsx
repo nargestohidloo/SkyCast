@@ -3,7 +3,7 @@
 import Image from "next/image";
 import WeatherNotifications from "./WeatherNotifications";
 import Link from "next/link";
-import { BarChart3, CalendarDays, MapPin, Search, ChevronRight, SlidersHorizontal, UserRound } from "lucide-react";
+import { BarChart3, CalendarDays, MapPin, Search, ChevronRight, SlidersHorizontal, UserRound, UserRoundPlus } from "lucide-react";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { HeaderProps } from "@/types/types";
 import { useAccount } from "@/components/account/AccountProvider";
@@ -48,7 +48,7 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch, head
                     <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                         {user?.image?.startsWith("data:image/jpeg;base64,")
                             ? <Image unoptimized src={user.image} alt="" width={36} height={36} className="rounded-full" />
-                            : user ? <UserRound size={18} /> : <SlidersHorizontal size={18} />}
+                            : user ? <UserRound size={18} /> : <UserRoundPlus size={18} />}
                     </span>
                     <span className="hidden max-w-36 truncate font-medium text-blue-700 dark:text-blue-300 sm:block">
                         {user ? name : t("createAccount")}
