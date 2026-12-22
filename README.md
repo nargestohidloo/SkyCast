@@ -100,7 +100,7 @@ Follow these steps to run SkyCast locally.
 
 Make sure you have the following installed:
 
-- Node.js 24 or later
+- Node.js 24.x
 - npm
 - Git
 
@@ -136,7 +136,7 @@ Visit:
 http://localhost:3000
 ```
 
-No account credentials or database configuration are required.
+Weather browsing works without an account. Account features require a PostgreSQL database and a private `BETTER_AUTH_SECRET`. For local account testing, copy `.env.example` to `.env.local`, then set both values using your own credentials. Keep `.env.local` out of Git. See [ACCOUNTS.md](./ACCOUNTS.md) for account setup and deployment requirements.
 
 ---
 
