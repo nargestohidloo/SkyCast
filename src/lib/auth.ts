@@ -84,14 +84,9 @@ async function initialize() {
     const schema = await getMigrations(auth.options);
     await schema.runMigrations();
 
-    await pool.query(\`
-        CREATE TABLE IF NOT EXISTS "loginHistory" (
-            id BIGSERIAL PRIMARY KEY,
-            "userId" TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
-            device TEXT NOT NULL,
-            "signedIn" BIGINT NOT NULL
-        )
-    \`);
+    await pool.query(
+        'CREATE TABLE IF NOT EXISTS "loginHistory" (id BIGSERIAL PRIMARY KEY, "userId" TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE, device TEXT NOT NULL, "signedIn" BIGINT NOT NULL)'
+    );
     await pool.query('CREATE INDEX IF NOT EXISTS "loginByUser" ON "loginHistory" ("userId", id)');
 
     return {
