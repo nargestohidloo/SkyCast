@@ -43,7 +43,7 @@ export default function Profile() {
         <>
             <section className="overflow-hidden rounded-2xl bg-white shadow-sm">
                 <div className="relative isolate flex items-center gap-4 bg-blue-950 p-6 text-white sm:p-8">
-                    <Image src="/images/mountain.png" alt="" fill sizes="760px" className="-z-20 object-cover object-[center_72%]" />
+                    <Image src="/images/mountain.png" alt="" fill sizes="(max-width: 768px) 100vw, 1080px" quality={100} className="-z-20 object-cover object-[center_72%]" />
                     <div className="absolute inset-0 -z-10 bg-linear-to-r from-blue-950/95 via-blue-900/70 to-blue-900/30 rtl:rotate-180" />
                     <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white/60 bg-white/15 text-2xl font-semibold backdrop-blur-md sm:size-20">
                         {image ? <Image unoptimized src={image} alt="" width={80} height={80} /> : user ? user.name.slice(0, 1).toUpperCase() : <UserRound size={32} />}
