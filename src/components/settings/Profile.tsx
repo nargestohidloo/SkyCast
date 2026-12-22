@@ -75,7 +75,7 @@ export default function Profile() {
                                         finally { setBusy(false); }
                                     }} />
                             </label>
-                            {image && <button type="button" className="text-sm text-slate-600" onClick={() => setImage(null)}>{t("Remove photo", "حذف تصویر")}</button>}
+                            {image && <button type="button" className="text-sm text-slate-600 transition hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-300" onClick={() => setImage(null)}>{t("Remove photo", "حذف تصویر")}</button>}
                             <span className="text-xs text-slate-500">JPG, PNG, WebP · 5 MB</span>
                         </div>
                     )}
@@ -88,7 +88,7 @@ export default function Profile() {
                         </>}
                     </div>
                     <Notice>{notice}</Notice>
-                    <div className="flex justify-end border-t border-slate-100 pt-4">
+                    <div className="flex justify-end border-t border-slate-100 pt-4 dark:border-slate-800">
                         <button className={primary} disabled={busy}><Check size={16} />{t("Save changes", "ذخیره تغییرات")}</button>
                     </div>
                 </form>
