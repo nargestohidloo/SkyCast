@@ -47,9 +47,9 @@ export default function Profile() {
                     <div className="absolute inset-0 -z-20 bg-linear-to-r from-[#08182d]/95 via-[#12345a]/80 to-[#1d4d7a]/45" />
                     <div className="absolute bottom-5 end-8 -z-10 text-white/10"><CloudSun size={108} strokeWidth={0.8} /></div>
                     <div className="relative flex flex-wrap items-center gap-4 sm:gap-5">
-                        <div className="relative grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-[26px] bg-white/15 text-2xl font-semibold shadow-xl shadow-black/15 backdrop-blur-md sm:size-[88px] sm:rounded-[30px]">
+                        <div className="relative grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-[26px] border-0 bg-white/15 text-2xl font-semibold shadow-xl shadow-black/15 backdrop-blur-md sm:size-[88px] sm:rounded-[30px]">
                             {image ? <Image unoptimized src={image} alt="" width={88} height={88} className="size-full object-cover" /> : user ? user.name.slice(0, 1).toUpperCase() : <UserRound size={34} />}
-                            {!user && <span className="absolute -bottom-0.5 -end-0.5 grid size-6 place-items-center rounded-full border-2 border-[#17385d] bg-sky-400 text-[#08213c]"><Sparkles size={12} /></span>}
+                            {!user && <span className="absolute -bottom-0.5 -end-0.5 grid size-6 place-items-center rounded-full border-0 bg-sky-400 text-[#08213c]"><Sparkles size={12} /></span>}
                         </div>
                         <div className="min-w-0 flex-1">
                             <div className="mb-2 flex flex-wrap items-center gap-2">
