@@ -36,8 +36,11 @@ jobs:
       - name: Install Playwright test runner
         run: npm install --no-save --package-lock=false @playwright/test
 
-      - name: Check TypeScript
+      - name: Check application TypeScript
         run: npm run typecheck
+
+      - name: Check end-to-end test TypeScript
+        run: npx tsc --noEmit -p tsconfig.e2e.json
 
       - name: Run ESLint
         run: npm run lint
