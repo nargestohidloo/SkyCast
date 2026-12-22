@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, CloudSun, Eye, EyeOff, LoaderCircle } from "lucide-react";
@@ -70,8 +69,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                 <div className="flex items-center gap-2"><LanguageToggle /><ThemeSwitch /></div>
             </div>
             <div className="my-auto grid overflow-hidden rounded-3xl bg-white shadow-xl shadow-blue-950/10 md:grid-cols-[.9fr_1.1fr]">
-                <section className="relative isolate flex flex-col justify-between gap-6 bg-blue-950 p-6 text-white md:p-9">
-                    <Image src="/images/secondmountain.png" alt="" fill sizes="(min-width:768px) 430px, 100vw" quality={100} className="-z-20 object-cover" />
+                <section className="relative isolate flex flex-col justify-between gap-6 bg-linear-to-br from-blue-900 via-blue-950 to-slate-950 p-6 text-white md:bg-[url(/images/secondmountain.png)] md:bg-cover md:bg-center md:p-9">
                     <div className="absolute inset-0 -z-10 bg-linear-to-t from-blue-950/90 via-blue-900/20 to-blue-950/50" />
                     <div className="flex items-center gap-2 text-xl font-semibold"><CloudSun size={30} /> SkyCast</div>
                     <p className="hidden text-3xl font-semibold leading-tight md:block">{t("yourWeatherCityByCity")}</p>
