@@ -8,7 +8,7 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-html { font-size: 15px; }
+html { font-size: 90%; }
 
 :root {
   color-scheme: light;
