@@ -110,7 +110,7 @@ export interface MainLayoutProps {
   headerTitle?: string;
   headerSubtitle?: string;
   headerMeta?: string;
-  headerIcon?: "cities";
+  headerIcon?: "cities" | "settings";
 }
 
 export interface HeaderProps {
@@ -120,7 +120,7 @@ export interface HeaderProps {
   headerTitle?: string;
   headerSubtitle?: string;
   headerMeta?: string;
-  headerIcon?: "cities";
+  headerIcon?: "cities" | "settings";
 }
 
 export interface WeatherCardProps {
