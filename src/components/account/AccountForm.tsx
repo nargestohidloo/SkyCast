@@ -97,10 +97,9 @@ export default function AccountForm({ login }: { login: boolean }) {
                 return;
             }
             if (result.error.status === 429) setError(t("tooManyAttempts"));
-            else if (login) setError(t("signInFailed"));
-            else setError(t("accountCreationFailed"));
-        } catch {
-            setError(t("connectionFailed"));
+            else setError(result.error.message || (login ? t("signInFailed") : t("accountCreationFailed")));
+        } catch (caught) {
+            setError(caught instanceof Error && caught.message ? caught.message : t("connectionFailed"));
         }
         setBusy(false);
     }
