@@ -30,7 +30,7 @@ function getCondition(code: number, text: (english: string, persian: string) => 
     if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return text("Rain", "بارانی");
     if ([71, 73, 75, 77, 85, 86].includes(code)) return text("Snow", "برفی");
     if ([95, 96, 99].includes(code)) return text("Thunderstorm", "رعدوبرق");
-    return t("weatherConditions");
+    return text("Weather conditions", "شرایط آب‌وهوا");
 }
 
 export default function PopularCityDetailsPage() {
