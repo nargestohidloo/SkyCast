@@ -1,17 +1,22 @@
 "use client";
+
+import Image from "next/image";
 import WeatherNotifications from "./WeatherNotifications";
 import Link from "next/link";
-import { BarChart3, CalendarDays, MapPin, Search, ChevronRight, SlidersHorizontal } from "lucide-react";
+import { BarChart3, CalendarDays, MapPin, Search, ChevronRight, SlidersHorizontal, UserRound } from "lucide-react";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { HeaderProps } from "@/types/types";
+import { useAccount } from "@/components/account/AccountProvider";
 import ThemeSwitch from "./ThemeSwitch";
 import LanguageToggle from "./LanguageToggle";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function Header({ searchQuery, setSearchQuery, handleSearch, headerTitle, headerSubtitle, headerMeta, headerIcon }: HeaderProps) {
-    const { inApp } = usePreferences();
+    const user = useAccount();
+    const { name, inApp } = usePreferences();
     const { locale, t } = useLocale();
     const hasSearch = searchQuery !== undefined && setSearchQuery && handleSearch;
+
     return (
         <header className="flex min-h-[72px] flex-wrap items-center gap-3 rounded-2xl border border-blue-100 bg-white px-3 py-3 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:min-h-[76px] sm:px-5">
             <div className="flex min-w-0 flex-1 items-center">
@@ -38,12 +43,16 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch, head
             <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <LanguageToggle /><ThemeSwitch />{inApp && <WeatherNotifications />}
                 <span aria-hidden="true" className="mx-1 hidden h-8 w-px bg-slate-200 dark:bg-slate-700 sm:block" />
-                <Link href={`/${locale}/settings`} aria-label={t("settings")}
+                <Link href={user ? `/${locale}/settings` : `/${locale}/account`} aria-label={user ? t("profileSettings") : t("signInOrCreate")}
                     className="flex items-center gap-2 rounded-full py-1 pe-1 ps-1 text-sm text-slate-800 transition hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800 sm:ps-2">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                        <SlidersHorizontal size={18} />
+                    <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                        {user?.image?.startsWith("data:image/jpeg;base64,")
+                            ? <Image unoptimized src={user.image} alt="" width={36} height={36} className="rounded-full" />
+                            : user ? <UserRound size={18} /> : <SlidersHorizontal size={18} />}
                     </span>
-                    <span className="hidden font-medium text-blue-700 dark:text-blue-300 sm:block">{t("settings")}</span>
+                    <span className="hidden max-w-36 truncate font-medium text-blue-700 dark:text-blue-300 sm:block">
+                        {user ? name : t("createAccount")}
+                    </span>
                     <ChevronRight className="hidden md:block rtl:rotate-180" size={15} />
                 </Link>
             </div>
