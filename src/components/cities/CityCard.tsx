@@ -19,7 +19,7 @@ export default function CityCard({ item, favorite, onSelectCity, onToggle, onRem
     const { t, locale } = useLocale();
     const { city, current, daily } = item;
     return (
-        <article className="relative rounded-2xl border border-[#cbdcf1] bg-[#f5f8fe] shadow-[0_8px_24px_rgba(41,76,122,0.10)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bbce5] hover:bg-white hover:shadow-[0_16px_34px_rgba(41,76,122,0.16)] dark:border-[#344b66] dark:bg-[#17283d] dark:hover:border-[#52739b] dark:hover:bg-[#1b3049]">
+        <article className="relative rounded-2xl border border-[#dce7f4] bg-white shadow-[0_8px_24px_rgba(41,76,122,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b8d2ef] hover:bg-[#fbfdff] hover:shadow-[0_16px_34px_rgba(41,76,122,0.12)] dark:border-[#2a405a] dark:bg-[#101e31] dark:hover:border-[#456b91] dark:hover:bg-[#172b43]">
             <button onClick={() => onSelectCity(city)} className="block w-full rounded-2xl p-5 text-start">
                 <span className="block truncate pe-20 text-lg font-semibold">{city.name}</span>
                 <span className="block truncate pe-20 text-sm text-slate-500">{city.country}</span>

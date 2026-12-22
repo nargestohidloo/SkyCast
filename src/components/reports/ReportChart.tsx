@@ -20,13 +20,13 @@ export default function ReportChart({ daily }: { daily: DailyWeather }) {
     }));
 
     return (
-        <section className="min-w-0 rounded-2xl bg-white p-4 shadow-sm sm:p-6">
+        <section className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-[#2a405a] dark:bg-[#101e31] dark:shadow-black/20 sm:p-6">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold">{t("sevenDayOutlook")}</h2>
-                <div className="flex rounded-xl bg-slate-100 p-1 text-xs sm:text-sm">
+                <div className="flex rounded-xl bg-slate-100 p-1 text-xs dark:bg-[#17283f] sm:text-sm">
                     {[t("temperature"), t("precipitation")].map((name, index) => (
                         <button key={name} aria-pressed={rain === Boolean(index)} onClick={() => setRain(Boolean(index))}
-                            className="rounded-lg px-3 py-2 aria-pressed:bg-white aria-pressed:text-blue-700 aria-pressed:shadow-sm">{name}</button>
+                            className="rounded-lg px-3 py-2 aria-pressed:bg-white aria-pressed:text-blue-700 aria-pressed:shadow-sm dark:aria-pressed:bg-[#294b70] dark:aria-pressed:text-[#e8f1ff]">{name}</button>
                     ))}
                 </div>
             </div>

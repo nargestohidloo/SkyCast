@@ -157,7 +157,7 @@ export default function CurrentWeather({
     // Loading
     if (!weather || !daily) {
         return (
-            <div className="relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-[20px] border border-blue-100/70 bg-gradient-to-br from-slate-50 via-white to-blue-50 p-6 lg:h-full">
+            <div className="relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-[20px] border border-blue-100/70 bg-gradient-to-br from-slate-50 via-white to-blue-50 p-6 lg:h-full dark:border-[#2a405a] dark:from-[#101e31] dark:via-[#13243a] dark:to-[#172b43]">
                 <div className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-sky-300/20 blur-3xl animate-pulse" />
                 <div className="pointer-events-none absolute -bottom-20 -right-16 h-56 w-56 rounded-full bg-indigo-300/20 blur-3xl animate-pulse" />
 
@@ -194,7 +194,7 @@ export default function CurrentWeather({
     }
 
     return (
-        <div className="relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-slate-800 shadow-[0_8px_30px_rgba(30,64,175,0.06)]">
+        <div className="relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-slate-800 shadow-[0_8px_30px_rgba(30,64,175,0.05)] dark:border-[#2a405a] dark:bg-[#101e31] dark:text-[#e8f1ff] dark:shadow-black/20">
 
             {/* Header */}
             <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 px-4 pt-5 sm:px-6">
@@ -294,7 +294,7 @@ export default function CurrentWeather({
             )}
 
             {/* Weather Details */}
-            <div className="relative z-10 mt-auto grid grid-cols-2 gap-y-4 border-t border-slate-200/80 bg-slate-50/70 px-2 py-4 sm:grid-cols-4 sm:gap-y-0 sm:px-3 sm:py-3">
+            <div className="relative z-10 mt-auto grid grid-cols-2 gap-y-4 border-t border-slate-200/80 bg-slate-50/70 px-2 py-4 dark:border-[#2a405a] dark:bg-[#17283f] sm:grid-cols-4 sm:gap-y-0 sm:px-3 sm:py-3">
 
                 {MyData.map((val) => {
                     const Icon = val.icon;

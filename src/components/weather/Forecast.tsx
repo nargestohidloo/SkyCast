@@ -41,7 +41,7 @@ export default function Forecast({
     }
 
     return (
-        <div className="h-full w-full min-w-0 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_8px_30px_rgba(30,64,175,0.06)] sm:p-6">
+        <div className="h-full w-full min-w-0 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_8px_30px_rgba(30,64,175,0.05)] dark:border-[#2a405a] dark:bg-[#101e31] dark:shadow-black/20 sm:p-6">
 
             {/* Header */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -102,8 +102,8 @@ export default function Forecast({
                             onClick={() => setSelectedDay(val.id - 1)}
                             className={`  group flex min-h-[180px] w-[115px] shrink-0 snap-start flex-col items-center justify-between rounded-2xl border p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:w-[125px] lg:min-h-[190px] lg:w-auto lg:min-w-0
                             ${selectedDay === val.id - 1
-                                    ? "border-blue-500 bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-lg shadow-blue-200"
-                                    : "border-slate-100 bg-slate-50/70 text-slate-800 hover:border-blue-200 hover:bg-blue-50/50"
+                                    ? "border-blue-500 bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-lg shadow-blue-200 dark:border-[#6aaaf1] dark:from-[#286bb8] dark:to-[#1b4e89] dark:shadow-black/30"
+                                    : "border-slate-100 bg-slate-50/70 text-slate-800 hover:border-blue-200 hover:bg-blue-50/50 dark:border-[#263b53] dark:bg-[#17283f] dark:text-[#e2ecf9] dark:hover:border-[#456b91] dark:hover:bg-[#1b3552]"
                                 }`}
                         >
 

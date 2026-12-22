@@ -10,10 +10,10 @@
 
 :root {
   color-scheme: light;
-  --canvas: #eaf2ff;
-  --ink: #152c4b;
-  --plot-label: #426188;
-  --plot-line: #dce7f5;
+  --canvas: #f1f6fd;
+  --ink: #172b45;
+  --plot-label: #607995;
+  --plot-line: #dce7f3;
 }
 
 body {
@@ -671,4 +671,77 @@ header form[role="search"] input[type="search"]:focus-visible {
 :root[data-theme="dark"] .city-detail-icon-tile {
   background-color: #203650 !important;
   color: #9bc8ff !important;
+}
+
+
+/* SkyCast visual system — unified surfaces, accents and theme contrast. */
+:root {
+  --surface: #ffffff;
+  --surface-muted: #f6f9fe;
+  --surface-border: #dce7f4;
+  --accent: #347fe8;
+  --accent-strong: #2467c5;
+  --accent-soft: #edf5ff;
+  --accent-cyan: #329bb8;
+}
+:root[data-theme="dark"] {
+  --canvas: #081321;
+  --ink: #e8f1ff;
+  --plot-label: #a7bdd8;
+  --plot-line: #2a405a;
+  --surface: #101e31;
+  --surface-muted: #17283f;
+  --surface-border: #2a405a;
+  --accent: #83bdff;
+  --accent-strong: #68a8f4;
+  --accent-soft: #1a3451;
+  --accent-cyan: #68c6d7;
+  --color-slate-50: #17283f;
+  --color-slate-100: #1d3049;
+  --color-slate-200: #2a405a;
+  --color-slate-300: #7189a7;
+  --color-slate-400: #91a8c5;
+  --color-slate-500: #a7bdd8;
+  --color-slate-600: #bfd0e5;
+  --color-slate-700: #d3e0f1;
+  --color-slate-800: #e2ecf9;
+  --color-slate-900: #f0f5fc;
+  --color-blue-50: #1a3451;
+  --color-blue-100: #234666;
+  --color-blue-200: #31577a;
+  --color-indigo-50: #252e4b;
+}
+:root[data-theme="dark"] :is(.bg-white, .bg-white\\/80, .bg-white\\/90, .bg-white\\/95) {
+  background-color: var(--surface) !important;
+}
+:root[data-theme="dark"] :is(
+  .bg-slate-50, .bg-slate-50\\/50, .bg-slate-50\\/70, .bg-slate-100,
+  .bg-blue-50, .bg-blue-50\\/50, .bg-blue-50\\/60, .bg-blue-50\\/70, .bg-indigo-50
+) {
+  background-color: var(--surface-muted) !important;
+}
+:root[data-theme="dark"] :is(
+  .border-slate-100, .border-slate-200, .border-slate-200\\/80,
+  .border-blue-100, .border-blue-100\\/70, .border-blue-200,
+  .border-gray-100, .border-gray-200
+) {
+  border-color: var(--surface-border) !important;
+}
+:root[data-theme="dark"] :is(.text-slate-300, .text-slate-400) { color: #91a8c5 !important; }
+:root[data-theme="dark"] :is(.text-slate-500, .text-slate-600) { color: #b7c9df !important; }
+:root[data-theme="dark"] :is(.text-slate-700, .text-slate-800, .text-slate-900) { color: #e2ecf9 !important; }
+:root[data-theme="dark"] :is(.text-blue-500, .text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900, .text-blue-950, .text-sky-600) {
+  color: #91c4ff !important;
+}
+:root[data-theme="dark"] :is(.bg-blue-100, .bg-blue-100\\/70) { background-color: #234666 !important; }
+:root[data-theme="dark"] :is(.border-blue-300, .border-blue-400) { border-color: #426b91 !important; }
+:root[data-theme="dark"] :is(.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl) {
+  --tw-shadow-color: rgb(0 0 0 / .28);
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background-color: var(--surface-muted);
+  border-color: var(--surface-border);
+  color: var(--ink);
 }
