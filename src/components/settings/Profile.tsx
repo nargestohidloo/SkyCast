@@ -41,12 +41,12 @@ export default function Profile() {
 
     return (
         <>
-            <section className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(15,35,70,0.05)] dark:border-0 dark:bg-slate-900 dark:shadow-none">
-                <div className="relative isolate overflow-hidden bg-[#102744] px-5 py-7 text-white sm:px-8 sm:py-8">
+            <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(15,35,70,0.05)] dark:border-0 dark:bg-slate-900 dark:shadow-none sm:rounded-[24px]">
+                <div className="relative isolate overflow-hidden bg-[#102744] px-4 py-5 text-white sm:px-8 sm:py-8">
                     <Image src="/images/mountain.png" alt="" fill sizes="100vw" quality={100} className="-z-30 object-cover object-[center_72%]" />
                     <div className="absolute inset-0 -z-20 bg-linear-to-r from-[#08182d]/95 via-[#12345a]/80 to-[#1d4d7a]/45" />
                     <div className="absolute bottom-5 end-8 -z-10 text-white/10"><CloudSun size={108} strokeWidth={0.8} /></div>
-                    <div className="relative flex flex-wrap items-center gap-4 sm:gap-5">
+                    <div className="relative flex min-w-0 flex-wrap items-center gap-3 sm:gap-5">
                         <div className="relative grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-[26px] border-0 bg-white/15 text-2xl font-semibold shadow-xl shadow-black/15 backdrop-blur-md sm:size-[88px] sm:rounded-[30px]">
                             {image ? <Image unoptimized src={image} alt="" width={88} height={88} className="size-full object-cover" /> : user ? user.name.slice(0, 1).toUpperCase() : <UserRound size={34} />}
                             {!user && <span className="absolute -bottom-0.5 -end-0.5 grid size-6 place-items-center rounded-full border-0 bg-sky-400 text-[#08213c]"><Sparkles size={12} /></span>}
@@ -70,9 +70,9 @@ export default function Profile() {
                         </div>
                     </div>
                 </div>
-                <div className="bg-white px-5 py-5 dark:bg-slate-900 sm:px-8 sm:py-6">
+                <div className="bg-white px-4 py-4 dark:bg-slate-900 sm:px-8 sm:py-6">
                     {!user && (
-                        <div className="mb-4 flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50/80 px-4 py-3.5 dark:border-blue-400/15 dark:bg-blue-400/[0.07]">
+                        <div className="mb-4 flex items-start gap-2.5 rounded-2xl border border-blue-100 bg-blue-50/80 px-3 py-3 dark:border-blue-400/15 dark:bg-blue-400/[0.07] sm:gap-3 sm:px-4 sm:py-3.5">
                             <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl bg-white text-blue-600 shadow-sm dark:bg-blue-400/10 dark:text-blue-300"><Sparkles size={16} /></span>
                             <div className="min-w-0">
                                 <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{t("You’re using SkyCast as a guest", "الان به‌عنوان مهمان از اسکای‌کست استفاده می‌کنی")}</p>
