@@ -37,7 +37,7 @@ function FloatingField({
                 required={required}
                 maxLength={maxLength}
                 minLength={minLength}
-                className={`peer h-[60px] w-full rounded-2xl border border-slate-200/90 bg-slate-50/80 px-4 pb-2 pt-5 text-[15px] text-slate-900 outline-none transition duration-200 placeholder:text-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-[#344963] dark:bg-[#14243a] dark:text-[#edf4ff] dark:hover:border-[#526b89] dark:focus:border-blue-400 dark:focus:bg-[#192c45] dark:focus:ring-blue-400/10 ${trailing ? "pe-12" : ""}`}
+                className={`peer h-[54px] w-full rounded-2xl border border-slate-200/90 bg-slate-50/80 px-4 pb-2 pt-5 text-[15px] text-slate-900 outline-none transition duration-200 placeholder:text-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-[#344963] dark:bg-[#14243a] dark:text-[#edf4ff] dark:hover:border-[#526b89] dark:focus:border-blue-400 dark:focus:bg-[#192c45] dark:focus:ring-blue-400/10 ${trailing ? "pe-12" : ""}`}
             />
             <label
                 htmlFor={id}
@@ -106,10 +106,10 @@ export default function AccountForm({ login }: { login: boolean }) {
     }
 
     return (
-        <main dir={dir} lang={locale} className="relative mx-auto flex min-h-dvh max-w-6xl flex-col px-4 py-5 sm:px-7 lg:px-8">
+        <main dir={dir} lang={locale} className="relative mx-auto flex min-h-dvh max-w-6xl flex-col px-4 py-3 sm:px-7 lg:px-8">
             <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[420px] max-w-5xl rounded-full bg-blue-300/20 blur-[100px] dark:bg-blue-500/10" />
 
-            <header className="mb-6 flex items-center justify-between">
+            <header className="mb-4 flex items-center justify-between">
                 <Link href={`/${locale}`} className="group inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white/70 px-4 py-2.5 text-sm font-medium text-slate-600 shadow-sm backdrop-blur transition hover:border-blue-200 hover:text-blue-700 dark:border-[#344963] dark:bg-[#14243a]/75 dark:text-slate-300 dark:hover:border-blue-400/50 dark:hover:text-blue-200">
                     <ArrowLeft className="transition-transform group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5" size={16} />
                     {t("backToSkyCast")}
@@ -120,8 +120,8 @@ export default function AccountForm({ login }: { login: boolean }) {
                 </div>
             </header>
 
-            <div className="my-auto grid overflow-hidden rounded-[30px] border border-white/80 bg-white/90 shadow-[0_28px_90px_-38px_rgba(30,64,120,0.32)] backdrop-blur-xl dark:border-[#2a3d56] dark:bg-[#101d30]/95 md:min-h-[650px] md:grid-cols-[1fr_1fr]">
-                <aside className="relative isolate hidden flex-col justify-between overflow-hidden bg-[#102744] p-9 text-white md:flex lg:p-12">
+            <div className="my-auto grid overflow-hidden rounded-[30px] border border-white/80 bg-white/90 shadow-[0_28px_90px_-38px_rgba(30,64,120,0.32)] backdrop-blur-xl dark:border-[#2a3d56] dark:bg-[#101d30]/95 md:min-h-[560px] md:grid-cols-[1fr_1fr]">
+                <aside className="relative isolate hidden flex-col justify-between overflow-hidden bg-[#102744] p-8 text-white md:flex lg:p-9">
                     <div className="absolute inset-0 -z-20 bg-[url(/images/secondmountain.png)] bg-cover bg-center opacity-80" />
                     <div className="absolute inset-0 -z-10 bg-linear-to-br from-[#102744]/90 via-[#163b66]/65 to-[#08182d]/95" />
                     <div className="absolute -end-24 top-28 -z-10 h-72 w-72 rounded-full border border-white/10" />
@@ -156,11 +156,11 @@ export default function AccountForm({ login }: { login: boolean }) {
                     </div>
                 </aside>
 
-                <section className="flex items-center px-6 py-9 sm:px-10 sm:py-12 lg:px-12">
+                <section className="flex items-center px-6 py-6 sm:px-9 sm:py-7 lg:px-10">
                     <div className="mx-auto w-full max-w-md">
                         {user ? (
                             <div className="space-y-6">
-                                <div className="mb-8">
+                                <div className="mb-5">
                                     <div className="mb-5 grid size-14 place-items-center rounded-2xl bg-blue-50 text-blue-600 ring-1 ring-blue-100 dark:bg-blue-400/10 dark:text-blue-300 dark:ring-blue-300/15">
                                         <CloudSun size={28} />
                                     </div>
@@ -176,7 +176,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                             </div>
                         ) : challenge ? (
                             <form onSubmit={submit} className="space-y-5">
-                                <div className="mb-7">
+                                <div className="mb-5">
                                     <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-300"><ShieldCheck size={24} /></div>
                                     <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">{t("twoStepVerification")}</h2>
                                     <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{t("authenticatorCode")}</p>
@@ -192,7 +192,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                             </form>
                         ) : (
                             <>
-                                <div className="mb-8">
+                                <div className="mb-5">
                                     <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-300">{t("account")}</p>
                                     <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[34px]">
                                         {login ? t("welcomeBack") : t("createYourAccount")}
@@ -213,7 +213,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                                     </Link>
                                 </div>
 
-                                <form onSubmit={submit} className="space-y-4">
+                                <form onSubmit={submit} className="space-y-3">
                                     {!login && <FloatingField id="display-name" name="name" label={t("displayName")} autoComplete="name" maxLength={40} />}
                                     <FloatingField id="account-email" name="email" label={t("email")} type="email" autoComplete="email" maxLength={254} />
                                     <FloatingField
@@ -236,12 +236,12 @@ export default function AccountForm({ login }: { login: boolean }) {
 
                                     {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-6 text-rose-700 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
 
-                                    <button disabled={busy} className="group mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-blue-600 to-blue-500 px-5 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-600 hover:shadow-xl hover:shadow-blue-600/25 disabled:translate-y-0 disabled:opacity-60">
+                                    <button disabled={busy} className="group mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-blue-600 to-blue-500 px-5 py-3 font-semibold text-white shadow-lg shadow-blue-600/20 transition duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-600 hover:shadow-xl hover:shadow-blue-600/25 disabled:translate-y-0 disabled:opacity-60">
                                         {busy ? <><LoaderCircle className="animate-spin" size={18} /> {t("pleaseWait")}</> : <>{login ? t("signIn") : t("createAccount")} <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" /></>}
                                     </button>
                                 </form>
 
-                                <p className="mt-7 text-center text-sm text-slate-500 dark:text-slate-400">
+                                <p className="mt-4 text-center text-sm text-slate-500 dark:text-slate-400">
                                     {login ? t("newToSkyCast") + " " : t("alreadyHaveAccount") + " "}
                                     <Link className="font-semibold text-blue-600 transition hover:text-blue-700 dark:text-blue-300 dark:hover:text-blue-200" href={login ? `/${locale}/account` : `/${locale}/account?mode=login`}>
                                         {login ? t("createAccount") : t("signIn")}
@@ -253,7 +253,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                 </section>
             </div>
 
-            <footer className="py-5 text-center text-xs text-slate-400 dark:text-slate-500">
+            <footer className="py-3 text-center text-xs text-slate-400 dark:text-slate-500">
                 © {new Date().getFullYear()} SkyCast
             </footer>
         </main>
