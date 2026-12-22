@@ -41,7 +41,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
     const activeData = selectedPeriod === "today" ? chartData : weekday;
 
     return (
-        <div className="h-full w-full min-w-0 overflow-hidden rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5">
+        <div className="h-full w-full min-w-0 overflow-hidden rounded-2xl border border-blue-100 bg-white p-3.5 shadow-sm sm:p-4">
 
             {/* Header */}
             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -85,7 +85,7 @@ export default function TempertureTrends({ hourly, daily }: TempertureTrendsProp
             </div>
 
             {/* Chart */}
-            <div className="h-[220px] w-full min-w-0 sm:h-[250px]">
+            <div className="h-[205px] w-full min-w-0 sm:h-[225px]">
 
                 <ResponsiveContainer width="100%" height="100%">
 
