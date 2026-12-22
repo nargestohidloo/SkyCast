@@ -179,7 +179,7 @@ export default function MapsPage() {
                         ))}
                     </div>
                 )}
-                <div className="grid items-stretch gap-3 xl:grid-cols-[minmax(0,1fr)_310px]">
+                <div className="grid items-stretch gap-3 xl:grid-cols-[minmax(0,1fr)_280px]">
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
                     <aside aria-live="polite" className="maps-info-rail grid min-h-0 content-start gap-3 xl:h-[65dvh] xl:grid-rows-[auto_minmax(0,1fr)] xl:overflow-hidden">
