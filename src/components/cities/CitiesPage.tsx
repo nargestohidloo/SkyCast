@@ -8,7 +8,7 @@ import RecentlyCities from "./RecentlyCities";
 import SearchCities from "./SearchCities";
 import AddCityModal from "./AddCityModal";
 import type { City, CityWeatherData } from "@/types/types";
-import { getWeather, searchCities } from "@/services/weather";
+import { getWeather } from "@/services/weather";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 interface CitiesPageProps {
@@ -29,10 +29,8 @@ export default function CitiesPage({ recentCities, onSelectCity }: CitiesPagePro
     const [cities, setCities] = useState<CityWeatherData[]>([]);
     const [favorites, setFavorites] = useState<CityWeatherData[]>([]);
     const [isLoaded, setIsLoaded] = useState(false);
-
     const [storageError, setStorageError] = useState(false);
 
-    // کلیدهای قبلی را نگه می‌داریم تا شهرهای ذخیره‌شده همچنان نمایش داده شوند.
     useEffect(() => {
         let active = true;
         const timer = setTimeout(async () => {
@@ -44,7 +42,7 @@ export default function CitiesPage({ recentCities, onSelectCity }: CitiesPagePro
                 setFavorites(starred);
                 setIsLoaded(true);
 
-                // هر بار فقط سه شهر را به‌روز می‌کنیم. در حالت آفلاین آخرین داده باقی می‌ماند.
+                // Refresh saved weather in small batches; keep cached data if offline.
                 for (let i = 0; active && i < all.length; i += 3) {
                     await Promise.all(all.slice(i, i + 3).map(async item => {
                         const { city } = item;
@@ -92,24 +90,14 @@ export default function CitiesPage({ recentCities, onSelectCity }: CitiesPagePro
             : [item, ...previous]);
     }
 
-    async function quickAdd(name: string) {
-        const [city] = await searchCities(name);
-        if (!city) return t("noCityFound");
-        const weather = await getWeather(city.latitude, city.longitude);
-        const item = { ...weather, city };
-        handleAddCity(item);
-        setFavorites(previous => uniqueCities([...previous, item]));
-        return t("savedCityNotice").replace("{city}", city.name);
-    }
-
     return (
         <div className="space-y-6 font-sans text-[var(--ink)] sm:space-y-7 [&_button:enabled]:cursor-pointer">
             <CitiesBanner onAddCity={setIsOpen} />
-            {storageError && <p role="alert">{t("browserStorageUnavailable")}</p>}
+            {storageError && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{t("browserStorageUnavailable")}</p>}
             <RecentlyCities cities={recentCities} onSelectCity={onSelectCity} />
             <CityList onRemove={removeCity} data={cities} favorites={favorites}
                 onToggle={toggleFavorite} onSelectCity={onSelectCity} />
-            <SearchCities onQuickAdd={quickAdd} favorites={favorites} onExplore={onSelectCity} />
+            <SearchCities favorites={favorites} onExplore={onSelectCity} />
             {isOpen && <AddCityModal onAddCity={setIsOpen} handleAddCity={handleAddCity} />}
         </div>
     );
