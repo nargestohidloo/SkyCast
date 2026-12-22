@@ -159,3 +159,85 @@ source = source.replace(
 if 'getCurrentPosition' not in source or 'useMyLocation()' not in source:
     raise SystemExit("Location action patch did not apply correctly")
 path.write_text(source)
+
+
+# Make the production account limitation explicit instead of showing a form that cannot submit.
+replace_once(
+    "src/app/account/page.tsx",
+    'return <AccountForm key={String(mode)} login={mode === "login"} />;',
+    'return <AccountForm key={String(mode)} login={mode === "login"} unavailable={process.env.VERCEL === "1"} />;'
+)
+replace_once(
+    "src/components/account/AccountForm.tsx",
+    'export default function AccountForm({ login }: { login: boolean }) {',
+    'export default function AccountForm({ login, unavailable = false }: { login: boolean; unavailable?: boolean }) {'
+)
+replace_once(
+    "src/components/account/AccountForm.tsx",
+    '    const { locale, dir, t } = useLocale();',
+    '    const { locale, dir, t, text } = useLocale();'
+)
+account_file = Path("src/components/account/AccountForm.tsx")
+account_source = account_file.read_text()
+if '    if (unavailable) {' not in account_source:
+    marker = '    async function submit(event: FormEvent<HTMLFormElement>) {'
+    notice = '''    if (unavailable) {
+        return (
+            <main dir={dir} className="min-h-screen bg-[var(--canvas)] p-4 text-slate-800 dark:text-slate-100">
+                <div className="mx-auto flex min-h-[calc(100vh-2rem)] max-w-6xl flex-col">
+                    <div className="flex items-center justify-end gap-2">
+                        <LanguageToggle />
+                        <ThemeSwitch />
+                    </div>
+                    <div className="flex flex-1 items-center justify-center py-10">
+                        <section role="status" className="w-full max-w-xl rounded-3xl border border-blue-100 bg-white p-8 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                            <span className="mx-auto mb-5 grid size-14 place-items-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300">
+                                <CloudSun size={28} strokeWidth={1.7} />
+                            </span>
+                            <h1 className="text-xl font-semibold tracking-tight">{text("Account features are not enabled yet", "امکانات حساب کاربری هنوز فعال نشده‌اند")}</h1>
+                            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-500 dark:text-slate-400">
+                                {text("Sign-in and account storage are unavailable in this deployment until a persistent database is connected. The weather dashboard is still available.", "ورود و ذخیره اطلاعات حساب تا زمان اتصال پایگاه دادهٔ دائمی در این نسخه در دسترس نیست؛ بخش آب‌وهوا همچنان قابل استفاده است.")}
+                            </p>
+                            <Link href={`/${locale}`} className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
+                                {t("backToSkyCast")}
+                            </Link>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        );
+    }
+
+'''
+    if account_source.count(marker) != 1:
+        raise SystemExit("Could not add account availability notice.")
+    account_file.write_text(account_source.replace(marker, notice + marker))
+
+route = Path("src/app/api/login-history/route.ts")
+route.write_text('''import { getAuth } from "@/lib/auth";
+
+export const runtime = "nodejs";
+
+export async function GET(request: Request) {
+    if (process.env.VERCEL === "1") {
+        return Response.json(
+            { message: "Login history is unavailable until persistent account storage is configured." },
+            { status: 503, headers: { "Cache-Control": "no-store" } }
+        );
+    }
+
+    try {
+        const auth = await getAuth();
+        const session = await auth.api.getSession({ headers: request.headers });
+        if (!session) return new Response(null, { status: 401 });
+        return Response.json(auth.historyFor(session.user.id), {
+            headers: { "Cache-Control": "private, no-store" },
+        });
+    } catch {
+        return Response.json(
+            { message: "Login history is temporarily unavailable." },
+            { status: 503, headers: { "Cache-Control": "no-store" } }
+        );
+    }
+}
+''')
