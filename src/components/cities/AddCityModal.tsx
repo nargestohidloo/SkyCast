@@ -63,7 +63,7 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
                     <MapPin className="text-blue-600 dark:text-blue-400" />
                     <h2 id="add-city-title" className="flex-1 text-xl font-semibold">{t("addCityTitle")}</h2>
                     <button type="button" aria-label={t("close")} onClick={() => onAddCity?.(false)}
-                        className="rounded-full bg-slate-50 p-2 transition hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-slate-700"><X size={18} /></button>
+                        className="rounded-full bg-slate-50 p-2 transition hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-[#1e293b]"><X size={18} /></button>
                 </div>
                 <label className="flex items-center gap-2 rounded-xl border border-blue-100 bg-slate-50 px-3 py-3 transition focus-within:border-blue-400 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-blue-500">
                     <Search size={18} className="text-slate-500 dark:text-slate-400" />
@@ -84,18 +84,18 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
                     {cities.map(city => (
                         <button type="button" key={city.id} disabled={saving} aria-pressed={selected?.id === city.id}
                             onClick={() => setSelected(city)}
-                            className="flex w-full items-center gap-3 rounded-xl p-3 text-start transition hover:bg-slate-50 aria-pressed:bg-blue-50 dark:hover:bg-slate-800 dark:aria-pressed:bg-blue-950/60">
-                            <MapPin size={17} className="shrink-0 text-blue-500" />
+                            className="flex w-full items-center gap-3 rounded-xl p-3 text-start transition hover:bg-slate-50 aria-pressed:bg-blue-50 dark:hover:bg-[#1e293b] dark:aria-pressed:bg-[#1e3a8a]">
+                            <MapPin size={17} className="shrink-0 text-blue-500 dark:text-blue-300" />
                             <span className="min-w-0 flex-1 text-sm">{city.name}
-                                <span className="block text-xs text-slate-500 dark:text-slate-400">{city.country}</span>
+                                <span className="block text-xs text-slate-500 dark:text-slate-300">{city.country}</span>
                             </span>
-                            {selected?.id === city.id && <Check size={18} className="text-blue-600 dark:text-blue-400" />}
+                            {selected?.id === city.id && <Check size={18} className="text-blue-600 dark:text-blue-200" />}
                         </button>
                     ))}
                 </div>
                 <div className="flex justify-end gap-2 border-t border-slate-100 pt-4 text-sm dark:border-slate-700">
                     <button type="button" onClick={() => onAddCity?.(false)}
-                        className="rounded-full px-4 py-3 transition hover:bg-slate-50 dark:hover:bg-slate-800">{t("cancel")}</button>
+                        className="rounded-full px-4 py-3 transition hover:bg-slate-50 dark:hover:bg-[#1e293b]">{t("cancel")}</button>
                     <button type="button" disabled={!selected || saving} onClick={saveCity}
                         className="rounded-full bg-blue-600 px-5 py-3 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
                         {saving ? t("saving") : t("addCity")}
