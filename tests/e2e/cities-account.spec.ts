@@ -104,8 +104,13 @@ test.describe("Cities and account interactions", () => {
     await favorite.click();
     await expect(favorite).toHaveAttribute("aria-pressed", "true");
 
-    page.once("dialog", dialog => dialog.accept());
-    await saved.getByRole("button", { name: "Remove city London" }).click();
+    let confirmationMessage = "";
+    page.once("dialog", async dialog => {
+      confirmationMessage = dialog.message();
+      await dialog.accept();
+    });
+    await saved.getByRole("button", { name: "Remove London", exact: true }).click();
+    expect(confirmationMessage).toContain("London");
     await expect(saved.getByRole("button", { name: /London/ })).toHaveCount(0);
   });
 
