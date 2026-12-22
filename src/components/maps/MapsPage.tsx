@@ -134,10 +134,10 @@ export default function MapsPage() {
 
     return (
         <MainLayout searchQuery={query} setSearchQuery={setQuery} handleSearch={handleSearch}>
-            <div className="maps-page-shell rounded-[28px] border border-[#d9e5f3] bg-[#f5f8fc] p-3 font-sans text-[#182b45] shadow-[0_18px_50px_rgba(37,66,103,0.07)] sm:p-5 lg:p-6 dark:border-[#2b405b] dark:bg-[#101c2d] dark:text-[#e8f0fc] [&_button]:cursor-pointer">
-                <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#dce6f1] pb-5 dark:border-[#2b405b]">
+            <div className="maps-page-shell rounded-3xl border border-[#d9e5f3] bg-[#f5f8fc] p-3 font-sans text-[#182b45] shadow-[0_18px_50px_rgba(37,66,103,0.07)] sm:p-4 lg:p-5 dark:border-[#2b405b] dark:bg-[#101c2d] dark:text-[#e8f0fc] [&_button]:cursor-pointer">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[#dce6f1] pb-4 dark:border-[#2b405b]">
                     <div>
-                        <div className="flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-2xl border border-[#d8e5f4] bg-white text-[#426b9e] shadow-sm dark:border-[#344b68] dark:bg-[#1a2a40] dark:text-[#a8c9f4]"><MapPin size={20} strokeWidth={1.8} /></span><div><h1 className="text-2xl font-semibold tracking-tight text-[#172b46] dark:text-[#f0f5ff]">{t("weatherMap")}</h1><p className="mt-1 text-sm text-[#687b94] dark:text-[#a9bbd3]">{t("searchOrSelectMap")}</p></div></div>
+                        <div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-2xl border border-[#d8e5f4] bg-white text-[#426b9e] shadow-sm dark:border-[#344b68] dark:bg-[#1a2a40] dark:text-[#a8c9f4]"><MapPin size={20} strokeWidth={1.8} /></span><div><h1 className="text-xl font-semibold tracking-tight text-[#172b46] dark:text-[#f0f5ff]">{t("weatherMap")}</h1><p className="mt-1 text-sm text-[#687b94] dark:text-[#a9bbd3]">{t("searchOrSelectMap")}</p></div></div>
                         
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -179,7 +179,7 @@ export default function MapsPage() {
                         ))}
                     </div>
                 )}
-                <div className="grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_310px]">
+                <div className="grid items-stretch gap-3 xl:grid-cols-[minmax(0,1fr)_310px]">
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
                     <aside aria-live="polite" className="maps-info-rail grid min-h-0 content-start gap-3 xl:h-[65dvh] xl:grid-rows-[auto_minmax(0,1fr)] xl:overflow-hidden">
