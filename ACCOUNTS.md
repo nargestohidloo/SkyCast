@@ -1,16 +1,18 @@
-# SkyCast account features
+# SkyCast accounts
 
-Account registration and sign-in are intentionally not part of the current
-guest-first version of SkyCast.
+SkyCast supports optional email/password accounts powered by Better Auth and Neon PostgreSQL.
 
-The weather dashboard, city search, maps, reports, themes, language settings,
-favorites, and local preferences do not require an account or a database.
-User preferences and saved places are stored in the browser.
+## Account features
+- Email and password sign-up and sign-in.
+- User profile with display name, username, phone number, and profile photo.
+- Active session management and recent login history.
+- Optional two-factor authentication with authenticator and backup codes.
+- Account data and sessions persist in PostgreSQL across deployments.
 
-If cross-device synchronization or user accounts become useful in the future,
-authentication should be reintroduced together with a persistent database.
-Do not enable the existing SQLite-based Better Auth implementation on Vercel:
-its filesystem is ephemeral and cannot safely persist account or session data.
+## Local development
+Set `DATABASE_URL` to a Neon pooled PostgreSQL connection string and `BETTER_AUTH_SECRET` to a high-entropy secret with at least 32 characters. For local development, Better Auth uses `http://localhost:3000`.
 
-For the current version, no authentication secrets, database URL, or account
-environment variables are required.
+The application creates the Better Auth schema on first server initialization. Login history is stored in the `loginHistory` table.
+
+## Deployment
+Configure `DATABASE_URL` and `BETTER_AUTH_SECRET` as sensitive Vercel environment variables. Preview branches should use an isolated Neon branch. Production environment variables must only be added after the Preview sign-up, sign-in, session, and account-management flows have been verified.
