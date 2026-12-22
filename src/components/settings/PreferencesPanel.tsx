@@ -7,7 +7,7 @@ import type { City } from "@/types/types";
 import { Notice, Panel, Row, secondary, useSettings } from "./Shared";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 
-export default function PreferencesPanel({ initialQuery }: { initialQuery: string }) {
+export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?: string }) {
     const { settings, t, change, notice } = useSettings();
     const fmt = useWeatherFormat();
     const [query, setQuery] = useState(initialQuery);
