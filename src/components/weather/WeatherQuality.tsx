@@ -125,7 +125,7 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
                         "bg-purple-100 text-purple-700";
 
     return (
-        <div className="min-h-[300px] w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200/80 bg-white p-3 shadow-[0_8px_30px_rgba(30,64,175,0.06)] sm:p-4">
+        <div className="min-h-[260px] w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200/80 bg-white p-3 shadow-[0_8px_30px_rgba(30,64,175,0.06)] sm:p-4">
 
             {/* Header */}
             <div className="mb-3 flex items-center gap-2">
@@ -158,12 +158,12 @@ export default function WeatherQuality({ airQuality, daily, selectedDay, Myaqi }
 
                         {/* Gauge */}
                         <div
-                            className="relative flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-full sm:h-[88px] sm:w-[88px]"
+                            className="relative flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full sm:h-[78px] sm:w-[78px]"
                             style={{
                                 background: `conic-gradient(${aqiGaugeColor} 0% ${aqiPercent}%, var(--plot-line) ${aqiPercent}% 100%)`
                             }}
                         >
-                            <div className="flex h-[62px] w-[62px] flex-col items-center justify-center rounded-full bg-white sm:h-[72px] sm:w-[72px]">
+                            <div className="flex h-[56px] w-[56px] flex-col items-center justify-center rounded-full bg-white sm:h-[66px] sm:w-[66px]">
                                 <span className="text-2xl font-bold text-slate-800 sm:text-3xl">
                                     {fmt.number(aqi, 0)}
                                 </span>
