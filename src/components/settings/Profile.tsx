@@ -53,7 +53,9 @@ export default function Profile() {
                         <p className="mt-1 truncate text-sm text-blue-100">{user?.email || t("Guest profile · This browser", "مهمان · همین مرورگر")}</p>
                     </div>
                 </div>
-                <AccountControls />
+                <div className="px-6 py-4 sm:px-8">
+                    <AccountControls />
+                </div>
             </section>
             <Panel title={t("Personal information", "اطلاعات شخصی")}
                 description={!user ? t("Sign in to add a photo, username and contact details.", "برای افزودن عکس، نام کاربری و اطلاعات تماس وارد شوید.") : undefined}>
