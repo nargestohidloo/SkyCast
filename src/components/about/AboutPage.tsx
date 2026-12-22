@@ -64,7 +64,7 @@ export default function AboutPage() {
                                     alt="Narges Tohidloo"
                                     fill
                                     sizes="128px"
-                                    className="object-cover"
+                                    className="object-cover object-top"
                                     onError={() => setPhotoAvailable(false)}
                                     priority
                                 />
