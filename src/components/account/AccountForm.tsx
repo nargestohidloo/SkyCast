@@ -69,7 +69,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                 <div className="flex items-center gap-2"><LanguageToggle /><ThemeSwitch /></div>
             </div>
             <div className="my-auto grid overflow-hidden rounded-3xl bg-white shadow-xl shadow-blue-950/10 md:grid-cols-[.9fr_1.1fr]">
-                <section className="relative isolate flex flex-col justify-between gap-6 bg-linear-to-br from-blue-900 via-blue-950 to-slate-950 p-6 text-white md:bg-[url(/images/secondmountain.png)] md:bg-cover md:bg-center md:p-9">
+                <section className="relative isolate flex flex-col justify-between gap-6 bg-linear-to-br from-[#1d416b] via-[#153253] to-[#102746] p-6 text-white md:bg-[url(/images/secondmountain.png)] md:bg-cover md:bg-center md:p-9">
                     <div className="absolute inset-0 -z-10 bg-linear-to-t from-blue-950/90 via-blue-900/20 to-blue-950/50" />
                     <div className="flex items-center gap-2 text-xl font-semibold"><CloudSun size={30} /> SkyCast</div>
                     <p className="hidden text-3xl font-semibold leading-tight md:block">{t("yourWeatherCityByCity")}</p>
