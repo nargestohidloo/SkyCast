@@ -1,6 +1,6 @@
 ﻿import Image from "next/image";
 import { useState, type FormEvent } from "react";
-import { Camera, Check, UserRound } from "lucide-react";
+import { Camera, Check, CloudSun, ShieldCheck, Sparkles, UserRound } from "lucide-react";
 import AccountControls from "@/components/account/AccountControls";
 import { authClient } from "@/lib/auth-client";
 import { field, Notice, Panel, primary, secondary, useSettings } from "./Shared";
@@ -42,18 +42,46 @@ export default function Profile() {
     return (
         <>
             <section className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(15,35,70,0.05)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
-                <div className="relative isolate flex items-center gap-4 bg-blue-950 p-6 text-white sm:p-8">
-                    <Image src="/images/mountain.png" alt="" fill sizes="100vw" quality={100} className="-z-20 object-cover object-[center_72%]" />
-                    <div className="absolute inset-0 -z-10 bg-linear-to-r from-blue-950/65 via-blue-900/30 to-blue-900/10 rtl:rotate-180" />
-                    <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white/60 bg-white/15 text-2xl font-semibold backdrop-blur-md sm:size-20">
-                        {image ? <Image unoptimized src={image} alt="" width={80} height={80} /> : user ? user.name.slice(0, 1).toUpperCase() : <UserRound size={32} />}
-                    </div>
-                    <div className="min-w-0">
-                        <h2 className="truncate text-xl font-semibold">{settings.name}</h2>
-                        <p className="mt-1 truncate text-sm text-blue-100">{user?.email || t("Guest profile · This browser", "مهمان · همین مرورگر")}</p>
+                <div className="relative isolate overflow-hidden bg-[#102744] px-5 py-7 text-white sm:px-8 sm:py-8">
+                    <Image src="/images/mountain.png" alt="" fill sizes="100vw" quality={100} className="-z-30 object-cover object-[center_72%]" />
+                    <div className="absolute inset-0 -z-20 bg-linear-to-r from-[#08182d]/95 via-[#12345a]/80 to-[#1d4d7a]/45" />
+                    <div className="absolute -end-12 -top-24 -z-10 size-64 rounded-full border border-white/10" />
+                    <div className="absolute -end-2 -top-14 -z-10 size-44 rounded-full border border-white/10" />
+                    <div className="absolute bottom-5 end-8 -z-10 text-white/10"><CloudSun size={108} strokeWidth={0.8} /></div>
+                    <div className="relative flex flex-wrap items-center gap-4 sm:gap-5">
+                        <div className="relative grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-[26px] border border-white/35 bg-white/15 text-2xl font-semibold shadow-xl shadow-black/15 ring-4 ring-white/10 backdrop-blur-md sm:size-[88px] sm:rounded-[30px]">
+                            {image ? <Image unoptimized src={image} alt="" width={88} height={88} className="size-full object-cover" /> : user ? user.name.slice(0, 1).toUpperCase() : <UserRound size={34} />}
+                            {!user && <span className="absolute -bottom-0.5 -end-0.5 grid size-6 place-items-center rounded-full border-2 border-[#17385d] bg-sky-400 text-[#08213c]"><Sparkles size={12} /></span>}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                            <div className="mb-2 flex flex-wrap items-center gap-2">
+                                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200">{t("Your profile", "پروفایل شما")}</span>
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-blue-50 backdrop-blur">
+                                    <span className={user ? "size-1.5 rounded-full bg-emerald-300" : "size-1.5 rounded-full bg-sky-300"} />
+                                    {user ? t("Signed in", "واردشده") : t("Guest mode", "حالت مهمان")}
+                                </span>
+                            </div>
+                            <h2 className="wrap-anywhere text-xl font-semibold tracking-tight sm:text-2xl">{settings.name}</h2>
+                            <p className="mt-1.5 max-w-lg truncate text-xs leading-5 text-blue-100/85 sm:text-sm">
+                                {user?.email || t("Your preferences are saved in this browser.", "تنظیماتت در همین مرورگر ذخیره می‌شن.")}
+                            </p>
+                        </div>
+                        <div className="hidden shrink-0 items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-medium text-blue-50 backdrop-blur sm:flex">
+                            <ShieldCheck size={15} className="text-sky-200" />
+                            {user ? t("Personal account", "حساب شخصی") : t("Browser profile", "پروفایل مرورگر")}
+                        </div>
                     </div>
                 </div>
                 <div className="bg-white px-5 py-5 dark:bg-slate-900 sm:px-8 sm:py-6">
+                    {!user && (
+                        <div className="mb-4 flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50/80 px-4 py-3.5 dark:border-blue-400/15 dark:bg-blue-400/[0.07]">
+                            <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl bg-white text-blue-600 shadow-sm dark:bg-blue-400/10 dark:text-blue-300"><Sparkles size={16} /></span>
+                            <div className="min-w-0">
+                                <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{t("You’re using SkyCast as a guest", "الان به‌عنوان مهمان از اسکای‌کست استفاده می‌کنی")}</p>
+                                <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">{t("Create an account to keep your profile and preferences with you when you sign in again.", "حساب بساز تا پروفایل و ترجیحاتت با ورود دوباره همراهت بمونن.")}</p>
+                            </div>
+                        </div>
+                    )}
                     <AccountControls />
                 </div>
             </section>
