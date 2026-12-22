@@ -97,7 +97,7 @@ export default function AboutPage() {
                                 {text("The person behind SkyCast", "سازنده SkyCast")}
                             </div>
                             <h1 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-                                Narges Tohidloo
+                                {text("Narges Tohidloo", "نرگس توحیدلو")}
                             </h1>
                             <p className="mt-2 text-sm font-semibold tracking-wide text-blue-700 dark:text-blue-300">
                                 {text("Front-End Developer", "توسعه‌دهنده فرانت‌اند")}
