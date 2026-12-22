@@ -3,13 +3,15 @@
 import { createElement, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
+import { storageKey, useAccount } from "@/components/account/AccountProvider";
+import { usePreferences } from "@/hooks/usePreferences";
 import { ArrowLeft, Droplets, Gauge, RefreshCw, Sunrise, Sunset, Thermometer, Wind } from "lucide-react";
 import MainLayout from "@/components/layout/MainLayout";
 import { getAirQuality, getWeather } from "@/services/weather";
 import { getWeatherIcon } from "@/hooks/useWeather";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import { useLocale } from "@/i18n/LocaleProvider";
-import type { AirQuality, WeatherApiData } from "@/types/types";
+import type { AirQuality, City, WeatherApiData } from "@/types/types";
 
 const cities = {
     "1": { name: "Tehran", country: "Iran", latitude: 35.6892, longitude: 51.3890 },
@@ -35,6 +37,8 @@ export default function PopularCityDetailsPage() {
     const params = useParams<{ cityId: string }>();
     const searchParams = useSearchParams();
     const { locale, text } = useLocale();
+    const userId = useAccount()?.id;
+    const { history } = usePreferences();
     const fmt = useWeatherFormat();
     const city = useMemo(() => {
         const name = searchParams.get("name");
@@ -42,9 +46,10 @@ export default function PopularCityDetailsPage() {
         const latitude = Number(searchParams.get("lat"));
         const longitude = Number(searchParams.get("lon"));
         if (name && Number.isFinite(latitude) && Number.isFinite(longitude)) {
-            return { name, country: country || text("Unknown country", "کشور نامشخص"), latitude, longitude };
+            return { id: Number(params.cityId), name, country: country || text("Unknown country", "کشور نامشخص"), latitude, longitude };
         }
-        return cities[params.cityId as keyof typeof cities];
+        const popularCity = cities[params.cityId as keyof typeof cities];
+        return popularCity ? { id: Number(params.cityId), ...popularCity } : undefined;
     }, [params.cityId, searchParams, text]);
     const [weather, setWeather] = useState<WeatherApiData | null>(null);
     const [air, setAir] = useState<AirQuality | null>(null);
@@ -76,6 +81,26 @@ export default function PopularCityDetailsPage() {
         const timer = setTimeout(() => { void load(); }, 0);
         return () => clearTimeout(timer);
     }, [load]);
+
+    // ثبت شهر در تاریخچه فقط بعد از دریافت موفق آب‌وهوا؛ تکراری‌ها به ابتدای فهرست می‌روند.
+    useEffect(() => {
+        if (!history || !city || !weather) return;
+        try {
+            const key = storageKey("recentCities", userId);
+            const saved = JSON.parse(localStorage.getItem(key) ?? "[]");
+            const recent: City[] = Array.isArray(saved) ? saved : [];
+            const viewed: City = {
+                id: city.id,
+                name: city.name,
+                country: city.country,
+                latitude: city.latitude,
+                longitude: city.longitude,
+            };
+            localStorage.setItem(key, JSON.stringify([viewed, ...recent.filter(item => item.id !== viewed.id)].slice(0, 5)));
+        } catch {
+            // تاریخچه در صورت در دسترس نبودن فضای ذخیره‌سازی، اختیاری می‌ماند.
+        }
+    }, [city, weather, history, userId]);
 
     const metricCards = weather ? [
         { label: text("Feels like", "دمای حسی"), value: `${fmt.number(fmt.temp(weather.current.apparent_temperature))}${fmt.degree}`, icon: Thermometer },
