@@ -34,7 +34,7 @@ export default function SettingPage() {
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="mx-auto max-w-6xl py-3 sm:px-2">
                 <div className="grid items-start gap-5 md:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)]">
                     <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")}
-                        className="rounded-2xl border border-slate-200/80 bg-white p-2 shadow-sm dark:border-slate-700 dark:bg-slate-900 md:sticky md:top-6 md:p-3">
+                        className="rounded-2xl border border-slate-200/80 bg-white p-2 shadow-sm dark:border-transparent dark:bg-slate-900 md:sticky md:top-6 md:p-3">
                         <p className="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">{t("SETTINGS MENU", "بخش‌های تنظیمات")}</p>
                         <div className="flex gap-1 overflow-x-auto md:flex-col">
                             {sections.map(({ id, label, fa: persian, icon: Icon }) => (
