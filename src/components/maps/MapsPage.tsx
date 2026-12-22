@@ -53,6 +53,9 @@ export default function MapsPage() {
     const [result, setResult] = useState<{ city: City; data?: WeatherApiData }>();
     const request = useRef(0);
     const city = selected ?? settings.home;
+    const isCurrentLocation = city.id === -1;
+    const cityName = isCurrentLocation ? t("yourLocation") : city.name;
+    const cityCountry = isCurrentLocation ? t("currentLocation") : city.country;
     const metric = layer ?? settings.metric;
     const data = result?.city === city ? result.data : undefined;
     const current = data?.current;
@@ -193,8 +196,8 @@ export default function MapsPage() {
                                 </span>
                                 <div className="min-w-0 flex-1">
                                     <p className="mb-0.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#7890ad] dark:text-[#91a9c7]">Your location</p>
-                                    <h2 className="truncate text-[15px] font-semibold tracking-tight text-[#1b3555] dark:text-[#f1f6ff]">{city.name}</h2>
-                                    <p className="mt-0.5 truncate text-[10px] font-medium text-[#8293a8] dark:text-[#9aacc4]">{city.country && city.country + " · "}{fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}</p>
+                                    <h2 className="truncate text-[15px] font-semibold tracking-tight text-[#1b3555] dark:text-[#f1f6ff]">{cityName}</h2>
+                                    <p className="mt-0.5 truncate text-[10px] font-medium text-[#8293a8] dark:text-[#9aacc4]">{cityCountry && cityCountry + " · "}{fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}</p>
                                 </div>
                                 <button aria-label={t("refreshWeather")} className="maps-refresh-button flex size-9 shrink-0 items-center justify-center rounded-full border border-[#dce7f4] bg-white/80 text-[#7188a5] shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:border-[#3a506b] dark:bg-[#223650] dark:text-[#a9bbd2] dark:hover:border-blue-400/50 dark:hover:bg-blue-400/10 dark:hover:text-blue-200" onClick={() => selectCity({ ...city })}><RotateCw size={15} /></button>
                             </div>
