@@ -40,7 +40,7 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch, head
                     </div>
                 ) : null}
             </div>
-            <div className="ms-auto flex shrink-0 items-center gap-1.5 rounded-none border-0 bg-transparent p-0 shadow-none sm:gap-2">
+            <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <LanguageToggle /><ThemeSwitch />{inApp && <WeatherNotifications />}
                 <span aria-hidden="true" className="mx-1 hidden h-8 w-px bg-slate-200 dark:bg-slate-700 sm:block" />
                 <Link href={user ? `/${locale}/settings` : `/${locale}/account`} aria-label={user ? t("profileSettings") : t("signInOrCreate")}
