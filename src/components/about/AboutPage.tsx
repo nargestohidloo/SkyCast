@@ -7,8 +7,8 @@ import {
     CloudSun,
     Code2,
     CodeXml,
-    Instagram,
-    Linkedin,
+    Camera,
+    BriefcaseBusiness,
     Phone,
     Sparkles,
 } from "lucide-react";
@@ -26,13 +26,13 @@ const socialLinks = [
         label: "LinkedIn",
         detail: "Narges Tohidloo",
         href: "https://www.linkedin.com/in/narges-tohidloo-4b7155420/",
-        icon: Linkedin,
+        icon: BriefcaseBusiness,
     },
     {
         label: "Instagram",
         detail: "@narges.tohidloo",
         href: "https://instagram.com/narges.tohidloo",
-        icon: Instagram,
+        icon: Camera,
     },
 ];
 
