@@ -64,7 +64,7 @@ export default function Security({ user }: { user: Account }) {
             <Sessions />
             <Panel title={t("Delete account", "حذف حساب")} description={t("Permanently removes your account, sessions and local data on this browser. Other browsers may retain local copies.", "حساب، نشست‌ها و داده‌های این مرورگر حذف می‌شوند. نسخه‌های محلی مرورگرهای دیگر باقی می‌مانند.")}>
                 <details>
-                    <summary className="cursor-pointer text-sm font-medium text-rose-600 dark:text-rose-300">{t("Delete my account", "حذف حساب من")}</summary>
+                    <summary className="cursor-pointer rounded-lg transition hover:text-rose-700 dark:text-rose-300 dark:hover:text-rose-200">{t("Delete my account", "حذف حساب من")}</summary>
                     <form onSubmit={remove} className="mt-4 space-y-4 text-sm">
                         <label className="block">{t("Confirm your email", "تکرار ایمیل")}<input className={field} name="confirm" required type="email" /></label>
                         <label className="block">{t("Current password", "رمز فعلی")}<input className={field} name="password" required type="password" autoComplete="current-password" maxLength={128} /></label>
