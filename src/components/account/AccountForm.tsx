@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, CloudSun, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, ArrowRight, CloudSun, Eye, EyeOff, LoaderCircle, UserRoundPlus } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import ThemeSwitch from "@/components/layout/ThemeSwitch";
 import LanguageToggle from "@/components/layout/LanguageToggle";
@@ -118,7 +118,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                                 {!login && <label><span>{t("confirmPassword")}</span><input name="confirm" type={visible ? "text" : "password"} autoComplete="new-password" required maxLength={128} /></label>}
                                 {error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-rose-700">{error}</p>}
                                 <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
-                                    {busy ? t("pleaseWait") : login ? t("signIn") : t("createAccount")} <ArrowRight className="rtl:rotate-180" size={17} />
+                                    {busy ? <><LoaderCircle className="animate-spin" size={18} /> {t("pleaseWait")}</> : <>{login ? t("signIn") : t("createAccount")} {login ? <ArrowRight className="rtl:rotate-180" size={17} /> : <UserRoundPlus size={18} />}</>}
                                 </button>
                             </form>
                             <p className="mt-5 text-center text-sm text-slate-600">
