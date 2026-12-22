@@ -40,15 +40,15 @@ export default function SettingPage() {
             headerSubtitle={t("Manage your account and personalize SkyCast.", "حساب و تجربه شخصی خودت رو در اسکای‌کست مدیریت کن.")}
             headerIcon="settings"
         >
-            <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full py-3">
+            <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 py-2 sm:py-3">
                 <div className="min-w-0">
-                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-5 rounded-[24px] border border-slate-200/80 bg-white/90 p-2 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-[#263b55] dark:bg-[#101e32]/95">
-                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-4 rounded-2xl border border-slate-200/80 bg-white/90 p-1.5 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-[#263b55] dark:bg-[#101e32]/95 sm:mb-5 sm:rounded-[24px] sm:p-2">
+                        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-5">
                             {sections.map(({ id, label, fa: persian, hint, hintFa, icon: Icon }) => {
                                 const selected = page === id;
                                 return (
                                     <button key={id} type="button" aria-current={selected ? "page" : undefined} onClick={() => setPage(id)}
-                                        className={`group relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-2 rounded-[18px] px-2 py-3 text-center transition-all duration-200 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-start ${selected
+                                        className={`group relative flex min-h-[68px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl px-1.5 py-2.5 text-center transition-all duration-200 sm:min-h-[76px] sm:flex-row sm:justify-start sm:gap-3 sm:rounded-[18px] sm:px-3 sm:py-3 sm:text-start ${selected
                                             ? "bg-gradient-to-br from-blue-50 to-sky-50 text-blue-800 ring-1 ring-inset ring-blue-100 shadow-sm dark:from-blue-400/20 dark:to-cyan-400/10 dark:text-sky-100 dark:ring-blue-300/25"
                                             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[#1a2d46] dark:hover:text-white"
                                         }`}>
@@ -56,7 +56,7 @@ export default function SettingPage() {
                                             <Icon size={18} strokeWidth={selected ? 2.1 : 1.8} />
                                         </span>
                                         <span className="min-w-0 flex-1">
-                                            <span className="block whitespace-nowrap text-xs font-semibold sm:text-sm">{fa ? persian : label}</span>
+                                            <span className="block max-w-full whitespace-normal text-[11px] font-semibold leading-4 sm:whitespace-nowrap sm:text-sm">{fa ? persian : label}</span>
                                             <span className={`mt-0.5 hidden truncate text-[10px] leading-4 sm:block ${selected ? "text-blue-600/80 dark:text-blue-200/70" : "text-slate-400 dark:text-slate-500"}`}>{fa ? hintFa : hint}</span>
                                         </span>
                                     </button>
@@ -66,8 +66,8 @@ export default function SettingPage() {
                     </nav>
 
                     <main className="min-w-0">
-                        <header className="mb-4 flex items-center gap-3 rounded-[20px] border border-slate-200/80 bg-white px-4 py-4 shadow-sm dark:border-[#263b55] dark:bg-[#111f33] sm:px-5">
-                            <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-400/15 dark:text-sky-200">
+                        <header className="mb-3 flex min-w-0 items-start gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 py-3.5 shadow-sm dark:border-[#263b55] dark:bg-[#111f33] sm:mb-4 sm:items-center sm:rounded-[20px] sm:px-5 sm:py-4">
+                            <div className="grid size-9 shrink-0 place-items-center rounded-xl sm:size-10 bg-blue-50 text-blue-600 dark:bg-blue-400/15 dark:text-sky-200">
                                 <ActiveIcon size={20} strokeWidth={1.9} />
                             </div>
                             <div className="min-w-0">
@@ -76,7 +76,7 @@ export default function SettingPage() {
                             </div>
                         </header>
 
-                        <div className="min-w-0 space-y-4">
+                        <div className="min-w-0 space-y-3 sm:space-y-4">
                             {page === "account" && <Profile />}
                             {page === "security" && (user ? <Security user={user} /> : (
                                 <Panel title={t("Account security", "امنیت حساب")} description={t("Sign in to manage your password and active sessions.", "برای مدیریت رمز عبور و نشست‌های فعال وارد حساب شو.")}>
