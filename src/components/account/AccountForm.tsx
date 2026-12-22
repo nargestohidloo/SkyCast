@@ -74,7 +74,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                     <div className="flex items-center gap-2 text-xl font-semibold"><CloudSun size={30} /> SkyCast</div>
                     <p className="hidden text-3xl font-semibold leading-tight md:block">{t("yourWeatherCityByCity")}</p>
                 </section>
-                <section className="bg-white p-6 sm:p-10 dark:bg-slate-950">
+                <section className="p-6 sm:p-10">
                     {user ? (
                         <>
                             <h1 className="wrap-anywhere text-2xl font-semibold">{t("welcome")}, {user.name}</h1>
@@ -96,16 +96,14 @@ export default function AccountForm({ login }: { login: boolean }) {
                         </form>
                     ) : (
                         <>
-                            <div className="mb-8">
-                                <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">{login ? t("welcomeBack") : t("createYourAccount")}</h1>
-                                <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">{login ? t("signInToSkyCast") : t("localBrowserStorage")}</p>
-                            </div>
-                            <form onSubmit={submit} className="space-y-5 text-sm [&_label]:block [&_label]:font-medium [&_label]:text-slate-700 dark:[&_label]:text-slate-200 [&_label>span]:mb-2 [&_label>span]:block [&_input]:mt-2 [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-slate-200 [&_input]:bg-slate-50 [&_input]:px-4 [&_input]:py-3.5 [&_input]:text-slate-900 [&_input]:outline-none [&_input]:transition [&_input]:duration-200 [&_input]:placeholder:text-slate-400 [&_input]:focus:border-blue-400 [&_input]:focus:bg-white [&_input]:focus:ring-4 [&_input]:focus:ring-blue-500/10 dark:[&_input]:border-slate-700 dark:[&_input]:bg-slate-900 dark:[&_input]:text-white dark:[&_input]:focus:bg-slate-900">
+                            <h1 className="text-2xl font-semibold tracking-tight">{login ? t("welcomeBack") : t("createYourAccount")}</h1>
+                            <p className="mt-2 text-sm text-slate-500">{login ? t("signInToSkyCast") : t("localBrowserStorage")}</p>
+                            <form onSubmit={submit} className="mt-6 space-y-4 text-sm [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-slate-200 [&_input]:bg-slate-50 [&_input]:p-3 [&_label]:block [&_label]:space-y-1.5">
                                 {!login && <label><span>{t("displayName")}</span><input name="name" autoComplete="name" required maxLength={40} /></label>}
                                 <label><span>{t("email")}</span><input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
                                 <div>
-                                    <label htmlFor="password" className="block font-medium text-slate-700 dark:text-slate-200">{t("password")}</label>
-                                    <div className="relative mt-2">
+                                    <label htmlFor="password">{t("password")}</label>
+                                    <div className="relative mt-1.5">
                                         <input id="password" name="password" type={visible ? "text" : "password"} required
                                             minLength={12} maxLength={128} autoComplete={login ? "current-password" : "new-password"} style={{ paddingInlineEnd: 48 }} />
                                         <button type="button" aria-label={visible ? t("hidePassword") : t("showPassword")} onClick={() => setVisible(!visible)}
@@ -113,11 +111,11 @@ export default function AccountForm({ login }: { login: boolean }) {
                                             {visible ? <EyeOff size={18} /> : <Eye size={18} />}
                                         </button>
                                     </div>
-                                    {!login && <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{t("useAtLeastCharacters")}</p>}
+                                    {!login && <p className="mt-1 text-xs text-slate-500">{t("useAtLeastCharacters")}</p>}
                                 </div>
                                 {!login && <label><span>{t("confirmPassword")}</span><input name="confirm" type={visible ? "text" : "password"} autoComplete="new-password" required maxLength={128} /></label>}
-                                {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">{error}</p>}
-                                <button disabled={busy} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3.5 font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60">
+                                {error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-rose-700">{error}</p>}
+                                <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
                                     {busy ? <><LoaderCircle className="animate-spin" size={18} /> {t("pleaseWait")}</> : <>{login ? t("signIn") : t("createAccount")} {login && <ArrowRight className="rtl:rotate-180" size={17} />}</>}
                                 </button>
                             </form>
