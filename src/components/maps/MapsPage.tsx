@@ -182,7 +182,7 @@ export default function MapsPage() {
                 <div className="grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_310px]">
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
-                    <aside aria-live="polite" className="maps-info-rail grid min-h-0 content-start gap-3">
+                    <aside aria-live="polite" className="maps-info-rail grid min-h-0 content-start gap-3 xl:h-[65dvh] xl:grid-rows-[auto_minmax(0,1fr)] xl:overflow-hidden">
                         <div className="maps-weather-card relative isolate flex flex-col justify-start overflow-hidden rounded-[22px] border border-[#d8e5f4] bg-gradient-to-br from-white via-white to-[#f0f6ff] p-3 text-[#172b46] shadow-[0_8px_22px_rgba(33,75,130,0.06)] sm:p-3.5 dark:border-[#304762] dark:bg-gradient-to-br dark:from-[#1b2c43] dark:via-[#17263a] dark:to-[#142238] dark:text-[#edf4ff] dark:shadow-black/25">
                             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 size-44 rounded-full bg-sky-400/15 blur-2xl dark:bg-blue-400/15" />
                             <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-8 -z-10 size-36 rounded-full bg-indigo-400/10 blur-2xl dark:bg-indigo-400/10" />
@@ -222,7 +222,7 @@ export default function MapsPage() {
                             )}
                         </div>
                         {current && data && (
-                            <div className="maps-conditions-card flex flex-col justify-start rounded-[20px] border border-[#dce6f1] bg-white p-3 shadow-[0_6px_18px_rgba(33,62,99,0.04)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
+                            <div className="maps-conditions-card flex min-h-0 flex-col justify-start overflow-hidden rounded-[20px] border border-[#dce6f1] bg-white p-3 shadow-[0_6px_18px_rgba(33,62,99,0.04)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
                                 <div className="flex items-center gap-2">
                                     <span className="flex size-9 items-center justify-center rounded-xl border border-[#e1e9f2] bg-[#f4f7fb] text-[#587493] dark:border-[#344a65] dark:bg-[#20334c] dark:text-[#b6c9e2]"><RotateCw size={16} /></span>
                                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("currentConditions")}</h3>
