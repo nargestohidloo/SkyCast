@@ -18,7 +18,7 @@ export default function Header({ searchQuery, setSearchQuery, handleSearch, head
     const hasSearch = searchQuery !== undefined && setSearchQuery && handleSearch;
 
     return (
-        <header className="flex min-h-[72px] flex-wrap items-center gap-3 rounded-2xl border border-transparent bg-transparent px-3 py-3 text-slate-800 shadow-none dark:border-transparent dark:bg-transparent dark:text-slate-100 sm:min-h-[76px] sm:px-5">
+        <header className="flex min-h-[72px] flex-wrap items-center gap-3 rounded-2xl border border-blue-100 bg-white px-3 py-3 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:min-h-[76px] sm:px-5">
             <div className="flex min-w-0 flex-1 items-center">
                 {hasSearch ? (
                     <form role="search" onSubmit={event => { event.preventDefault(); handleSearch?.(); }}
