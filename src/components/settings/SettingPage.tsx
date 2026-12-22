@@ -1,7 +1,7 @@
 "use client";
 
 import {
-    Bell, ChevronRight, CreditCard, Fingerprint, LockKeyhole,
+    ChevronRight, CreditCard, Fingerprint, LockKeyhole,
     SlidersHorizontal, UserRound
 } from "lucide-react";
 import { useState } from "react";
@@ -12,14 +12,13 @@ import Profile from "./Profile";
 import Security from "./Security";
 import Privacy from "./Privacy";
 import PreferencesPanel from "./PreferencesPanel";
-import { Notifications, Subscription } from "./Services";
+import { Subscription } from "./Services";
 
 const sections = [
     { id: "account", label: "Account", fa: "حساب کاربری", hint: "Your profile and personal details", hintFa: "پروفایل و اطلاعات شخصی", icon: UserRound },
     { id: "security", label: "Security", fa: "امنیت", hint: "Password and active sessions", hintFa: "رمز عبور و نشست‌های فعال", icon: LockKeyhole },
     { id: "privacy", label: "Privacy", fa: "حریم خصوصی", hint: "Your data and saved activity", hintFa: "اطلاعات و فعالیت‌های ذخیره‌شده", icon: Fingerprint },
     { id: "preferences", label: "Preferences", fa: "ترجیحات", hint: "Make SkyCast feel like yours", hintFa: "اسکای‌کست رو مطابق سلیقه‌ات تنظیم کن", icon: SlidersHorizontal },
-    { id: "notifications", label: "Notifications", fa: "اعلان‌ها", hint: "Choose what you want to hear about", hintFa: "انتخاب کن چه اعلان‌هایی دریافت کنی", icon: Bell },
     { id: "subscription", label: "Plan", fa: "اشتراک", hint: "Your SkyCast plan and features", hintFa: "طرح فعلی و امکانات اسکای‌کست", icon: CreditCard },
 ] as const;
 
@@ -81,7 +80,6 @@ export default function SettingPage() {
                                 <Panel title={t("Account security", "امنیت حساب")} description={t("Sign in to manage passwords and active devices.", "برای مدیریت رمز و دستگاه‌ها وارد شو.")}><AccountControls /></Panel>)}
                             {page === "privacy" && <Privacy />}
                             {page === "preferences" && <PreferencesPanel />}
-                            {page === "notifications" && <Notifications />}
                             {page === "subscription" && <Subscription />}
                         </div>
                     </main>
