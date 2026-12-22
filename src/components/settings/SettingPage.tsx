@@ -61,17 +61,17 @@ export default function SettingPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className="hidden rounded-2xl border border-slate-200/80 bg-white/90 p-1.5 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-[#263b55] dark:bg-[#101e32]/95 sm:block sm:rounded-[24px] sm:p-2">
+                        <div className="hidden rounded-2xl border border-slate-200/80 bg-white/90 p-1.5 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-[#263b55] dark:bg-[#101e32]/95 sm:block sm:rounded-[20px] sm:p-1.5">
                             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-5">
                                 {sections.map(({ id, label, fa: persian, hint, hintFa, icon: Icon }) => {
                                     const selected = page === id;
                                     return (
                                         <button key={id} type="button" aria-current={selected ? "page" : undefined} onClick={() => setPage(id)}
-                                            className={`group relative flex min-h-[76px] min-w-0 items-center justify-start gap-3 rounded-[18px] px-3 py-3 text-start transition-all duration-200 ${selected
+                                            className={`group relative flex min-h-[68px] min-w-0 items-center justify-start gap-3 rounded-[18px] px-3 py-3 text-start transition-all duration-200 ${selected
                                                 ? "bg-gradient-to-br from-blue-50 to-sky-50 text-blue-800 ring-1 ring-inset ring-blue-100 shadow-sm dark:from-blue-400/20 dark:to-cyan-400/10 dark:text-sky-100 dark:ring-blue-300/25"
                                                 : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[#1a2d46] dark:hover:text-white"
                                             }`}>
-                                            <span className={`grid size-9 shrink-0 place-items-center rounded-xl transition-all ${selected ? "bg-white text-blue-600 shadow-sm dark:bg-blue-400/15 dark:text-blue-200" : "bg-slate-100 text-slate-500 group-hover:bg-white dark:bg-[#1b2d44] dark:text-slate-400 dark:group-hover:bg-[#263d59]"}`}>
+                                            <span className={`grid size-8 shrink-0 place-items-center rounded-xl transition-all ${selected ? "bg-white text-blue-600 shadow-sm dark:bg-blue-400/15 dark:text-blue-200" : "bg-slate-100 text-slate-500 group-hover:bg-white dark:bg-[#1b2d44] dark:text-slate-400 dark:group-hover:bg-[#263d59]"}`}>
                                                 <Icon size={18} strokeWidth={selected ? 2.1 : 1.8} />
                                             </span>
                                             <span className="min-w-0 flex-1">
@@ -86,7 +86,7 @@ export default function SettingPage() {
                     </nav>
 
                     <main className="min-w-0">
-                        <header className="mb-3 flex min-w-0 items-start gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 py-3.5 shadow-sm dark:border-[#263b55] dark:bg-[#111f33] sm:mb-4 sm:items-center sm:rounded-[20px] sm:px-5 sm:py-4">
+                        <header className="mb-3 flex min-w-0 items-start gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 py-3 shadow-sm dark:border-[#263b55] dark:bg-[#111f33] sm:mb-4 sm:items-center sm:rounded-[20px] sm:px-4 sm:py-3">
                             <div className="grid size-9 shrink-0 place-items-center rounded-xl sm:size-10 bg-blue-50 text-blue-600 dark:bg-blue-400/15 dark:text-sky-200">
                                 <ActiveIcon size={20} strokeWidth={1.9} />
                             </div>
