@@ -145,7 +145,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                         <h1 className="text-4xl font-semibold leading-[1.18] tracking-tight lg:text-[42px]">
                             {t("yourWeatherCityByCity")}
                         </h1>
-                        <p className="mt-5 max-w-sm text-sm leading-7 text-blue-100/80">
+                        <p className="mt-5 max-w-sm text-sm leading-7 text-white">
                             {login ? t("signInToSkyCast") : t("localBrowserStorage")}
                         </p>
                     </div>
