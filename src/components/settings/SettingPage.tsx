@@ -22,19 +22,9 @@ const sections = [
 export default function SettingPage() {
     const { user, fa, t } = useSettings();
     const [page, setPage] = useState<typeof sections[number]["id"]>("account");
-    const [query, setQuery] = useState("");
-    const [search, setSearch] = useState("");
-    const [attempt, setAttempt] = useState(0);
-
-    function findCity() {
-        if (!query.trim()) return;
-        setSearch(query.trim());
-        setAttempt(n => n + 1);
-        setPage("preferences");
-    }
 
     return (
-        <MainLayout searchQuery={query} setSearchQuery={setQuery} handleSearch={findCity}>
+        <MainLayout>
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="mx-auto max-w-6xl py-3 sm:px-2">
                 <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("Settings", "تنظیمات")}</h1>
                 <p className="mt-1 text-sm text-slate-600">{t("Manage your account and personalize SkyCast.", "حساب و تجربهٔ شخصی خود را در اسکای‌کست مدیریت کنید.")}</p>
@@ -45,7 +35,6 @@ export default function SettingPage() {
                             <button key={id} aria-current={page === id ? "page" : undefined}
                                 onClick={event => {
                                     setPage(id);
-                                    setSearch("");
                                     event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
                                 }}
                                 className="group flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50 aria-[current=page]:bg-blue-50 aria-[current=page]:text-blue-700 dark:aria-[current=page]:text-blue-300">
@@ -59,7 +48,7 @@ export default function SettingPage() {
                         {page === "security" && (user ? <Security user={user} /> :
                             <Panel title={t("Account security", "امنیت حساب")} description={t("Sign in to manage passwords and active devices.", "برای مدیریت رمز و دستگاه‌ها وارد شوید.")}><AccountControls /></Panel>)}
                         {page === "privacy" && <Privacy />}
-                        {page === "preferences" && <PreferencesPanel key={attempt} initialQuery={search} />}
+                        {page === "preferences" && <PreferencesPanel />}
                         {page === "subscription" && <Subscription />}
                     </div>
                 </div>
