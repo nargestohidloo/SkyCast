@@ -43,7 +43,7 @@ export default function AboutPage() {
     const [photoAvailable, setPhotoAvailable] = useState(true);
 
     const cardClass =
-        "rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6";
+        "rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-0 dark:bg-slate-900 sm:p-6";
 
     return (
         <MainLayout
@@ -74,7 +74,7 @@ export default function AboutPage() {
                         </div>
 
                         <div className="min-w-0 flex-1 text-center sm:text-start">
-                            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-blue-200">
+                            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:border-0 dark:bg-blue-500/10 dark:text-blue-200">
                                 <Sparkles size={14} />
                                 {text("The person behind SkyCast", "سازنده SkyCast")}
                             </div>
@@ -102,7 +102,7 @@ export default function AboutPage() {
                                     href="https://github.com/nargestohidloo"
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-0 dark:text-slate-200 dark:hover:bg-slate-800"
                                 >
                                     <CodeXml size={16} />
                                     GitHub
@@ -162,7 +162,7 @@ export default function AboutPage() {
                             {skills.map((skill) => (
                                 <span
                                     key={skill}
-                                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 dark:border-0 dark:bg-slate-800 dark:text-slate-200"
                                 >
                                     {skill}
                                 </span>
@@ -216,7 +216,7 @@ export default function AboutPage() {
                                 href={href}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/60 dark:border-slate-800 dark:hover:border-blue-400/30 dark:hover:bg-blue-500/10"
+                                className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/60 dark:border-0 dark:hover:border-0 dark:hover:bg-blue-500/10"
                             >
                                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-700 transition-colors group-hover:bg-blue-100 group-hover:text-blue-800 dark:bg-slate-800 dark:text-slate-200 dark:group-hover:bg-blue-500/20 dark:group-hover:text-blue-200">
                                     <Icon size={18} />
