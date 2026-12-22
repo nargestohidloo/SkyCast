@@ -49,7 +49,7 @@ export default function Profile() {
                     <div className="absolute -end-2 -top-14 -z-10 size-44 rounded-full border border-white/10" />
                     <div className="absolute bottom-5 end-8 -z-10 text-white/10"><CloudSun size={108} strokeWidth={0.8} /></div>
                     <div className="relative flex flex-wrap items-center gap-4 sm:gap-5">
-                        <div className="relative grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-[26px] border border-white/35 bg-white/15 text-2xl font-semibold shadow-xl shadow-black/15 ring-4 ring-white/10 backdrop-blur-md sm:size-[88px] sm:rounded-[30px]">
+                        <div className="relative grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-[26px] bg-white/15 text-2xl font-semibold shadow-xl shadow-black/15 backdrop-blur-md sm:size-[88px] sm:rounded-[30px]">
                             {image ? <Image unoptimized src={image} alt="" width={88} height={88} className="size-full object-cover" /> : user ? user.name.slice(0, 1).toUpperCase() : <UserRound size={34} />}
                             {!user && <span className="absolute -bottom-0.5 -end-0.5 grid size-6 place-items-center rounded-full border-2 border-[#17385d] bg-sky-400 text-[#08213c]"><Sparkles size={12} /></span>}
                         </div>
