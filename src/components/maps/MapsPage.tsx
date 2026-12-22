@@ -18,6 +18,32 @@ export default function MapsPage() {
     const { t } = useLocale();
     const settings = usePreferences();
     const [selected, setSelected] = useState<City>();
+    const [locationLoaded, setLocationLoaded] = useState(false);
+
+    useEffect(() => {
+        try {
+            const saved = localStorage.getItem("skycast-map-selected-location");
+            if (saved) {
+                const parsed = JSON.parse(saved) as City;
+                if (
+                    typeof parsed.name === "string" &&
+                    typeof parsed.latitude === "number" &&
+                    typeof parsed.longitude === "number"
+                ) {
+                    setSelected(parsed);
+                }
+            }
+        } catch {
+            localStorage.removeItem("skycast-map-selected-location");
+        } finally {
+            setLocationLoaded(true);
+        }
+    }, []);
+
+    useEffect(() => {
+        if (!locationLoaded || !selected) return;
+        localStorage.setItem("skycast-map-selected-location", JSON.stringify(selected));
+    }, [selected, locationLoaded]);
     const [layer, setLayer] = useState<Metric>();
     const [query, setQuery] = useState("");
     const [message, setMessage] = useState("");
