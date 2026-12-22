@@ -6,7 +6,7 @@ on:
     branches: [main]
   # Run validation against the current bilingual feature branch.
   push:
-    branches: [main, improve/production-readiness, feature/bilingual-support]
+    branches: [main, ui/reports-follow-home-city, improve/production-readiness, feature/bilingual-support]
 
 permissions:
   contents: read
