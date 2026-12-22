@@ -8,6 +8,8 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+html { font-size: 15px; }
+
 :root {
   color-scheme: light;
   --canvas: #eaf2ff;
