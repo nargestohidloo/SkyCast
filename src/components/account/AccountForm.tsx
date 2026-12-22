@@ -11,14 +11,41 @@ import AccountControls from "./AccountControls";
 import { useAccount } from "./AccountProvider";
 import { useLocale } from "@/i18n/LocaleProvider";
 
-export default function AccountForm({ login }: { login: boolean }) {
+export default function AccountForm({ login, unavailable = false }: { login: boolean; unavailable?: boolean }) {
     const user = useAccount();
-    const { locale, dir, t } = useLocale();
+    const { locale, dir, t, text } = useLocale();
     const [challenge, setChallenge] = useState(false);
     const [backup, setBackup] = useState(false);
     const [visible, setVisible] = useState(false);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
+
+    if (unavailable) {
+        return (
+            <main dir={dir} className="min-h-screen bg-[var(--canvas)] p-4 text-slate-800 dark:text-slate-100">
+                <div className="mx-auto flex min-h-[calc(100vh-2rem)] max-w-6xl flex-col">
+                    <div className="flex items-center justify-end gap-2">
+                        <LanguageToggle />
+                        <ThemeSwitch />
+                    </div>
+                    <div className="flex flex-1 items-center justify-center py-10">
+                        <section role="status" className="w-full max-w-xl rounded-3xl border border-blue-100 bg-white p-8 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                            <span className="mx-auto mb-5 grid size-14 place-items-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300">
+                                <CloudSun size={28} strokeWidth={1.7} />
+                            </span>
+                            <h1 className="text-xl font-semibold tracking-tight">{text("Account features are not enabled yet", "امکانات حساب کاربری هنوز فعال نشده‌اند")}</h1>
+                            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-500 dark:text-slate-400">
+                                {text("Sign-in and account storage are unavailable in this deployment until a persistent database is connected. The weather dashboard is still available.", "ورود و ذخیره اطلاعات حساب تا زمان اتصال پایگاه دادهٔ دائمی در این نسخه در دسترس نیست؛ بخش آب‌وهوا همچنان قابل استفاده است.")}
+                            </p>
+                            <Link href={`/${locale}`} className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
+                                {t("backToSkyCast")}
+                            </Link>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        );
+    }
 
     async function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
