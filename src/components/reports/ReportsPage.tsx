@@ -1,6 +1,6 @@
 "use client";
 
-import { CloudRain, Sun, ThermometerSnowflake, ThermometerSun } from "lucide-react";
+import { CloudRain, MapPin, Sun, ThermometerSnowflake, ThermometerSun } from "lucide-react";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import MainLayout from "@/components/layout/MainLayout";
 import { useWeather } from "@/hooks/useWeather";
@@ -11,8 +11,8 @@ import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function ReportsPage() {
     const fmt = useWeatherFormat();
-    const { t } = useLocale();
-    const { daily, cityName, searchQuery, setSearchQuery, handleSearch, loading, error, retry } = useWeather(false);
+    const { t, text } = useLocale();
+    const { daily, city, cityName, loading, error, retry } = useWeather(false);
 
     const highs = daily?.temperature_2m_max.map(fmt.temp) ?? [];
     const lows = daily?.temperature_2m_min.map(fmt.temp) ?? [];
@@ -23,13 +23,20 @@ export default function ReportsPage() {
     const peak = Math.max(...uv);
 
     return (
-        <MainLayout searchQuery={searchQuery} setSearchQuery={setSearchQuery} handleSearch={handleSearch}>
+        <MainLayout>
             <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-slate-800 shadow-sm">
-                    <div>
-                        <h1 className="text-2xl font-semibold">{cityName || t("reportsForecast")}</h1>
-                        {daily && <p className="mt-1 text-sm text-slate-500">{dayLabel(daily.time[0], fmt.locale)} – {dayLabel(daily.time[6], fmt.locale)} · {t("localDates")}</p>}
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 shadow-sm sm:p-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-600">
+                            <MapPin size={20} />
+                        </div>
+                        <div className="min-w-0">
+                            <p className="text-xs font-medium uppercase tracking-[0.12em] text-slate-500">{text("Weather analytics", "تحلیل آب‌وهوا")}</p>
+                            <h1 className="mt-1 truncate text-xl font-semibold sm:text-2xl">{city?.name || cityName || t("reportsForecast")}</h1>
+                            {city?.country && <p className="mt-0.5 text-sm text-slate-500">{city.country}</p>}
+                        </div>
                     </div>
+                    {daily && <p className="text-sm text-slate-500">{dayLabel(daily.time[0], fmt.locale)} – {dayLabel(daily.time[6], fmt.locale)} · {t("localDates")}</p>}
                 </div>
                 {loading && !daily && <ReportsSkeleton />}
                 {error && <p role="alert">{error} <button className="underline" onClick={retry}>{t("reloadForecast")}</button></p>}
