@@ -1,4 +1,5 @@
-import { Check, Plus } from "lucide-react";
+import { useState } from "react";
+import { Check, LoaderCircle, Plus } from "lucide-react";
 import CitySkyline, { type Destination } from "./CitySkyline";
 import type { CityWeatherData } from "@/types/types";
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -9,12 +10,28 @@ const destinations: [Destination, string][] = [
 ];
 
 interface SearchCitiesProps {
+    onQuickAdd: (name: string) => Promise<string>;
     favorites: CityWeatherData[];
     onExplore: (name: string) => void;
 }
 
-export default function SearchCities({ favorites, onExplore }: SearchCitiesProps) {
+export default function SearchCities({ onQuickAdd, favorites, onExplore }: SearchCitiesProps) {
     const { t } = useLocale();
+    const [message, setMessage] = useState("");
+    const [pending, setPending] = useState("");
+
+    async function add(name: string) {
+        if (pending) return;
+        setPending(name);
+        setMessage("");
+        try {
+            setMessage(await onQuickAdd(name));
+        } catch {
+            setMessage(t("cityAddFailed"));
+        } finally {
+            setPending("");
+        }
+    }
 
     return (
         <section aria-labelledby="explore-cities-title">
@@ -22,6 +39,7 @@ export default function SearchCities({ favorites, onExplore }: SearchCitiesProps
                 <h2 id="explore-cities-title" className="text-xl font-semibold tracking-tight">{t("exploreCities")}</h2>
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t("exploreCitiesDescription")}</p>
             </div>
+            <p role="status" aria-live="polite" className="mb-3 text-sm text-blue-700 empty:hidden dark:text-blue-300">{message}</p>
             <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                 {destinations.map(([name, country]) => {
                     const saved = favorites.some(({ city }) => city.country === country && city.name.replace(/ City$/, "") === name);
@@ -39,11 +57,11 @@ export default function SearchCities({ favorites, onExplore }: SearchCitiesProps
                                     <span className="block text-xs text-slate-500 dark:text-slate-400 sm:text-sm">{country}</span>
                                 </span>
                             </button>
-                            <button type="button" disabled={saved} onClick={() => onExplore(name)}
+                            <button type="button" disabled={saved || !!pending} onClick={() => add(name)}
                                 aria-label={saved ? name + " · " + t("favorites") : t("favoriteCity") + " " + name}
                                 aria-pressed={saved}
                                 className="absolute right-2 top-2 rounded-full bg-white/95 p-2 text-blue-700 shadow-sm transition hover:bg-blue-600 hover:text-white disabled:cursor-default disabled:text-emerald-600 sm:top-auto sm:right-4 sm:bottom-5 rtl:right-auto rtl:left-2 sm:rtl:right-auto sm:rtl:left-4 sm:bg-blue-50 sm:p-2.5 sm:shadow-none dark:bg-slate-900/95 dark:text-blue-300 dark:disabled:text-emerald-400">
-                                {saved ? <Check size={18} /> : <Plus size={18} />}
+                                {saved ? <Check size={18} /> : pending === name ? <LoaderCircle className="animate-spin" size={18} /> : <Plus size={18} />}
                             </button>
                         </article>
                     );
