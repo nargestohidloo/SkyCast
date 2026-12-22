@@ -120,6 +120,7 @@ export interface HeaderProps {
   headerTitle?: string;
   headerSubtitle?: string;
   headerMeta?: string;
+  headerIcon?: "cities";
 }
 
 export interface WeatherCardProps {
