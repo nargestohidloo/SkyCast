@@ -42,8 +42,8 @@ export default function SettingPage() {
                                         setPage(id);
                                         event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
                                     }}
-                                    className="group flex min-h-11 shrink-0 items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-start text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 aria-[current=page]:bg-slate-100 aria-[current=page]:font-semibold aria-[current=page]:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white dark:aria-[current=page]:bg-slate-800 dark:aria-[current=page]:text-white md:w-full">
-                                    <span className="flex size-5 shrink-0 items-center justify-center text-slate-400 transition-colors group-hover:text-slate-700 group-aria-[current=page]:text-slate-800 dark:text-slate-500 dark:group-hover:text-slate-200 dark:group-aria-[current=page]:text-slate-100">
+                                    className="group flex min-h-11 shrink-0 items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-start text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 aria-[current=page]:bg-slate-100 aria-[current=page]:font-semibold aria-[current=page]:text-slate-950 dark:!text-slate-400 dark:hover:!bg-[#20334b] dark:hover:!text-white dark:focus-visible:!bg-[#20334b] dark:focus-visible:!text-white dark:aria-[current=page]:!bg-[#1b2c42] dark:aria-[current=page]:!text-white md:w-full">
+                                    <span className="flex size-5 shrink-0 items-center justify-center text-slate-400 transition-colors group-hover:text-slate-700 group-aria-[current=page]:text-slate-800 dark:!text-slate-500 dark:group-hover:!text-slate-100 dark:group-aria-[current=page]:!text-white">
                                         <Icon size={16} strokeWidth={1.9} />
                                     </span>
                                     <span className="whitespace-nowrap">{fa ? persian : label}</span>
