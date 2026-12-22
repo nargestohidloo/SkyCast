@@ -54,7 +54,7 @@ export default function AboutPage() {
     const [photoAvailable, setPhotoAvailable] = useState(true);
 
     const cardClass =
-        "rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.035)] dark:border-slate-800/90 dark:bg-slate-900/90 dark:shadow-[0_10px_30px_rgba(0,0,0,0.12)] sm:p-6";
+        "rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.035)] dark:border-0 dark:bg-slate-900/90 dark:shadow-[0_10px_30px_rgba(0,0,0,0.12)] sm:p-6";
 
     return (
         <MainLayout
@@ -71,7 +71,7 @@ export default function AboutPage() {
                     <div className="flex flex-col items-center gap-6 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8 lg:p-10">
                         <div className="relative shrink-0">
                             <div className="absolute -inset-2 rounded-[2rem] bg-gradient-to-br from-blue-400/30 via-indigo-400/15 to-transparent blur-md" />
-                            <div className="relative grid size-36 place-items-center overflow-hidden rounded-[1.7rem] bg-gradient-to-br from-blue-100 to-indigo-100 text-3xl font-bold text-blue-700 ring-1 ring-white/80 dark:from-blue-500/15 dark:to-indigo-500/10 dark:text-blue-200 dark:ring-slate-700/80 sm:size-44">
+                            <div className="relative grid size-36 place-items-center overflow-hidden rounded-[1.7rem] bg-gradient-to-br from-blue-100 to-indigo-100 text-3xl font-bold text-blue-700 ring-1 ring-white/80 dark:from-blue-500/15 dark:to-indigo-500/10 dark:text-blue-200 dark:ring-white sm:size-44">
                                 {photoAvailable ? (
                                     <Image
                                         src="/images/mi.png"
@@ -92,7 +92,7 @@ export default function AboutPage() {
                         </div>
 
                         <div className="min-w-0 flex-1 text-center sm:text-start">
-                            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-blue-50/80 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:border-blue-400/15 dark:bg-blue-400/[0.08] dark:text-blue-200">
+                            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-blue-50/80 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:border-0 dark:bg-blue-400/[0.08] dark:text-blue-200">
                                 <Sparkles size={14} />
                                 {text("The person behind SkyCast", "سازنده SkyCast")}
                             </div>
@@ -120,7 +120,7 @@ export default function AboutPage() {
                                     href="https://github.com/nargestohidloo"
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-blue-400/30 dark:hover:bg-slate-800"
+                                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 dark:border-0 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-blue-400/30 dark:hover:bg-slate-800"
                                 >
                                     <CodeXml size={16} />
                                     GitHub
@@ -180,7 +180,7 @@ export default function AboutPage() {
                             {skills.map((skill) => (
                                 <div
                                     key={skill}
-                                    className="group flex min-h-12 items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 hover:shadow-sm dark:border-slate-700/70 dark:bg-slate-800/45 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.08]"
+                                    className="group flex min-h-12 items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 hover:shadow-sm dark:border-0 dark:bg-slate-800/45 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.08]"
                                 >
                                     <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-[10px] font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/70 dark:bg-slate-700/80 dark:text-blue-300 dark:shadow-none dark:ring-slate-600/50">
                                         {skillMark(skill)}
@@ -209,7 +209,7 @@ export default function AboutPage() {
                                     </p>
                                 </div>
                             </div>
-                            <span className="rounded-full border border-sky-200/70 bg-sky-50/80 px-3 py-1 text-[11px] font-semibold text-sky-700 dark:border-sky-400/15 dark:bg-sky-400/[0.07] dark:text-sky-300">
+                            <span className="rounded-full border border-sky-200/70 bg-sky-50/80 px-3 py-1 text-[11px] font-semibold text-sky-700 dark:border-0 dark:bg-sky-400/[0.07] dark:text-sky-300">
                                 {text("Featured project", "پروژه منتخب")}
                             </span>
                         </div>
@@ -247,7 +247,7 @@ export default function AboutPage() {
                                 href={href}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 hover:shadow-sm dark:border-slate-700/70 dark:bg-slate-800/40 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.07]"
+                                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 hover:shadow-sm dark:border-0 dark:bg-slate-800/40 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.07]"
                             >
                                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-slate-700 shadow-sm ring-1 ring-slate-200/70 transition-colors group-hover:text-blue-700 dark:bg-slate-700/70 dark:text-slate-200 dark:shadow-none dark:ring-slate-600/50 dark:group-hover:text-blue-300">
                                     <Icon size={18} />
@@ -261,7 +261,7 @@ export default function AboutPage() {
                         ))}
                         <a
                             href="tel:+989915476334"
-                            className="group flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 hover:shadow-sm dark:border-slate-700/70 dark:bg-slate-800/40 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.07]"
+                            className="group flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 hover:shadow-sm dark:border-0 dark:bg-slate-800/40 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/[0.07]"
                         >
                             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-slate-700 shadow-sm ring-1 ring-slate-200/70 transition-colors group-hover:text-blue-700 dark:bg-slate-700/70 dark:text-slate-200 dark:shadow-none dark:ring-slate-600/50 dark:group-hover:text-blue-300">
                                 <Phone size={18} />
