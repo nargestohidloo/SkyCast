@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAccount } from "@/components/account/AccountProvider";
 import { readPreferences } from "./usePreferences";
+import { storageKey } from "@/components/account/AccountProvider";
 import { getAirQuality, getWeather, searchCities } from "@/services/weather";
 import type { AirQuality, HourlyAQI, MyCity, WeatherApiData } from "../types/types";
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Moon, Sun, } from "lucide-react";
@@ -64,6 +65,7 @@ export function getWeatherIcon(code: number, isDay?: number): LucideIcon {
 export function useWeather(includeAir = true) {
     const { t } = useLocale();
     const userId = useAccount()?.id;
+    const activeCityKey = storageKey("skycast.activeCity", userId);
     const [city, setCity] = useState<MyCity>();
     const [data, setData] = useState<WeatherApiData>();
     const [air, setAir] = useState<{ current: AirQuality; hourly: HourlyAQI }>();
@@ -97,6 +99,15 @@ export function useWeather(includeAir = true) {
             if (request.current !== id) return;
             setCity(location);
             setData(weather);
+            // صفحه Home شهر فعال را ذخیره می‌کند تا Reports همان شهر را دنبال کند.
+            if (includeAir) {
+                try {
+                    localStorage.setItem(activeCityKey, JSON.stringify(location));
+                    window.dispatchEvent(new Event("skycast.activeCity.changed"));
+                } catch {
+                    // Weather data should remain usable when browser storage is unavailable.
+                }
+            }
             setIsCityModalOpen(false);
             if (includeAir) {
                 getAirQuality(location.latitude, location.longitude)
@@ -117,9 +128,35 @@ export function useWeather(includeAir = true) {
     }, [includeAir, t]);
 
     useEffect(() => {
-        const timer = setTimeout(() => load(readPreferences(userId).home), 0);
-        return () => clearTimeout(timer);
-    }, [load, userId]);
+        if (includeAir) {
+            const timer = setTimeout(() => load(readPreferences(userId).home), 0);
+            return () => clearTimeout(timer);
+        }
+
+        const readActiveCity = () => {
+            try {
+                const saved = localStorage.getItem(activeCityKey);
+                return saved ? JSON.parse(saved) as MyCity : null;
+            } catch {
+                return null;
+            }
+        };
+        const syncActiveCity = () => {
+            const selectedCity = readActiveCity();
+            if (selectedCity) load(selectedCity);
+        };
+
+        const timer = setTimeout(() => {
+            load(readActiveCity() ?? readPreferences(userId).home);
+        }, 0);
+        window.addEventListener("skycast.activeCity.changed", syncActiveCity);
+        window.addEventListener("storage", syncActiveCity);
+        return () => {
+            clearTimeout(timer);
+            window.removeEventListener("skycast.activeCity.changed", syncActiveCity);
+            window.removeEventListener("storage", syncActiveCity);
+        };
+    }, [load, userId, includeAir, activeCityKey]);
 
     function handleSearch() {
         if (searchQuery.trim()) load(searchQuery.trim());
