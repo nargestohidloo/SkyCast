@@ -45,8 +45,8 @@ SkyCast brings together current weather conditions, forecasts, air quality infor
 - Modern and clean interface.
 - Dark and light themes.
 - English and Persian language support.
-- Browser-local preferences, recent places, and favorite cities.
-- No account or sign-in required.
+- Browser-local preferences for guests and account-scoped preferences for signed-in users.
+- Optional email/password accounts with profile and security settings.
 - Responsive layouts for different screen sizes.
 
 ---
