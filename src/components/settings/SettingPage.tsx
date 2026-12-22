@@ -42,17 +42,17 @@ export default function SettingPage() {
         >
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full py-3">
                 <div className="min-w-0">
-                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-5 rounded-[24px] border border-slate-200/80 bg-white/90 p-2 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-5 rounded-[24px] border border-slate-200/80 bg-white/90 p-2 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-[#263b55] dark:bg-[#101e32]/95">
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
                             {sections.map(({ id, label, fa: persian, hint, hintFa, icon: Icon }) => {
                                 const selected = page === id;
                                 return (
                                     <button key={id} type="button" aria-current={selected ? "page" : undefined} onClick={() => setPage(id)}
                                         className={`group relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-2 rounded-[18px] px-2 py-3 text-center transition-all duration-200 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-start ${selected
-                                            ? "bg-gradient-to-br from-blue-50 to-sky-50 text-blue-800 ring-1 ring-inset ring-blue-100 shadow-sm dark:from-blue-500/15 dark:to-cyan-500/10 dark:text-blue-200 dark:ring-blue-400/20"
-                                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white"
+                                            ? "bg-gradient-to-br from-blue-50 to-sky-50 text-blue-800 ring-1 ring-inset ring-blue-100 shadow-sm dark:from-blue-400/20 dark:to-cyan-400/10 dark:text-sky-100 dark:ring-blue-300/25"
+                                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[#1a2d46] dark:hover:text-white"
                                         }`}>
-                                        <span className={`grid size-9 shrink-0 place-items-center rounded-xl transition-all ${selected ? "bg-white text-blue-600 shadow-sm dark:bg-blue-400/15 dark:text-blue-200" : "bg-slate-100 text-slate-500 group-hover:bg-white dark:bg-slate-800 dark:text-slate-400 dark:group-hover:bg-slate-700"}`}>
+                                        <span className={`grid size-9 shrink-0 place-items-center rounded-xl transition-all ${selected ? "bg-white text-blue-600 shadow-sm dark:bg-blue-400/15 dark:text-blue-200" : "bg-slate-100 text-slate-500 group-hover:bg-white dark:bg-[#1b2d44] dark:text-slate-400 dark:group-hover:bg-[#263d59]"}`}>
                                             <Icon size={18} strokeWidth={selected ? 2.1 : 1.8} />
                                         </span>
                                         <span className="min-w-0 flex-1">
@@ -66,8 +66,8 @@ export default function SettingPage() {
                     </nav>
 
                     <main className="min-w-0">
-                        <header className="mb-4 flex items-center gap-3 rounded-[20px] border border-slate-200/80 bg-white px-4 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:px-5">
-                            <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300">
+                        <header className="mb-4 flex items-center gap-3 rounded-[20px] border border-slate-200/80 bg-white px-4 py-4 shadow-sm dark:border-[#263b55] dark:bg-[#111f33] sm:px-5">
+                            <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-400/15 dark:text-sky-200">
                                 <ActiveIcon size={20} strokeWidth={1.9} />
                             </div>
                             <div className="min-w-0">
