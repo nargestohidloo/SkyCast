@@ -42,9 +42,9 @@ export default function SettingPage() {
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 py-2 sm:py-3">
                 <div className="min-w-0">
                     <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-4 min-w-0 sm:mb-5">
-                        <div className="relative sm:hidden">
-                            <div className="-mx-1 overflow-x-auto scroll-smooth px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                                <div className="flex w-max min-w-full gap-2 pe-5">
+                        <div className="sm:hidden">
+                            <div className="-mx-1 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                                <div className="flex w-max min-w-full gap-2">
                                     {sections.map(({ id, label, fa: persian, icon: Icon }) => {
                                         const selected = page === id;
                                         return (
@@ -60,8 +60,6 @@ export default function SettingPage() {
                                     })}
                                 </div>
                             </div>
-                            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-0 w-5 bg-gradient-to-r from-[#EAF2FF] to-transparent dark:from-[#0b1729]" />
-                            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 end-0 w-5 bg-gradient-to-l from-[#EAF2FF] to-transparent dark:from-[#0b1729]" />
                         </div>
                         <div className="hidden rounded-2xl border border-slate-200/80 bg-white/90 p-1.5 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-[#263b55] dark:bg-[#101e32]/95 sm:block sm:rounded-[24px] sm:p-2">
                             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-5">
