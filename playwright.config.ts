@@ -14,7 +14,7 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   webServer: {
-    command: "npm run dev -- --hostname 127.0.0.1",
+    command: "npm run start -- --hostname 127.0.0.1",
     url: "http://127.0.0.1:3000/en/settings",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
