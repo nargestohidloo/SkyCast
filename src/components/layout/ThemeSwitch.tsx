@@ -38,11 +38,11 @@ export default function ThemeSwitch() {
     }
 
     return (
-        <div className="flex items-center gap-1" role="group" aria-label={t("appearance")}>
+        <div className="flex items-center rounded-full bg-blue-50 p-1" role="group" aria-label={t("appearance")}>
             {["light", "dark"].map(mode => (
                 <button key={mode} aria-pressed={theme === mode} aria-label={mode === "light" ? t("lightMode") : t("darkMode")}
                     onClick={() => choose(mode)}
-                    className="grid size-8 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 aria-pressed:border-blue-600 aria-pressed:bg-blue-600 aria-pressed:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:aria-pressed:border-blue-500 dark:aria-pressed:bg-blue-600 dark:aria-pressed:text-white sm:size-9">
+                    className="grid size-8 place-items-center rounded-full text-slate-600 transition hover:bg-blue-100 aria-pressed:bg-blue-600 aria-pressed:text-white sm:size-9">
                     {mode === "light" ? <Sun size={17} /> : <Moon size={17} />}
                 </button>
             ))}
