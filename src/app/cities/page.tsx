@@ -37,7 +37,7 @@ export default function Page() {
     }, [recentCities, history, historyKey]);
 
     return (
-        <MainLayout headerTitle={t("exploreCities")} headerIcon="cities">
+        <MainLayout headerTitle={t("cities")} headerSubtitle={t("exploreCitiesDescription")} headerIcon="cities">
             <CitiesPage recentCities={history ? recentCities : []} onSelectCity={setSubmittedQuery} />
             {submittedQuery && <CitySearchModal query={submittedQuery} onViewed={handleViewed} onClose={() => setSubmittedQuery("")} />}
         </MainLayout>
