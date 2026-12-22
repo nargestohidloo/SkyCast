@@ -6,7 +6,6 @@ import {
     LockKeyhole,
     SlidersHorizontal,
     UserRound,
-    ChevronRight,
     Settings2,
 } from "lucide-react";
 import { useState } from "react";
@@ -55,26 +54,24 @@ export default function SettingPage() {
                     </div>
                 </div>
 
-                <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[230px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)]">
-                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="min-w-0 rounded-[22px] border border-slate-200/80 bg-white p-2 shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-5">
-                        <p className="hidden px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 lg:block dark:text-slate-500">{t("SETTINGS MENU", "بخش‌های تنظیمات")}</p>
-                        <div className="flex gap-1.5 overflow-x-auto lg:flex-col lg:overflow-visible">
+                <div className="min-w-0">
+                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-5 rounded-[24px] border border-slate-200/80 bg-white/90 p-2 shadow-[0_8px_28px_rgba(15,35,70,0.045)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
                             {sections.map(({ id, label, fa: persian, hint, hintFa, icon: Icon }) => {
                                 const selected = page === id;
                                 return (
                                     <button key={id} type="button" aria-current={selected ? "page" : undefined} onClick={() => setPage(id)}
-                                        className={`group relative flex min-h-12 shrink-0 items-center gap-3 rounded-[15px] px-3 py-2.5 text-start transition-all duration-200 lg:w-full ${selected
-                                            ? "bg-blue-50 text-blue-800 ring-1 ring-inset ring-blue-100 dark:bg-blue-500/15 dark:text-blue-200 dark:ring-blue-400/20"
-                                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                                        className={`group relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-2 rounded-[18px] px-2 py-3 text-center transition-all duration-200 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-start ${selected
+                                            ? "bg-gradient-to-br from-blue-50 to-sky-50 text-blue-800 ring-1 ring-inset ring-blue-100 shadow-sm dark:from-blue-500/15 dark:to-cyan-500/10 dark:text-blue-200 dark:ring-blue-400/20"
+                                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white"
                                         }`}>
-                                        <span className={`grid size-9 shrink-0 place-items-center rounded-xl transition-colors ${selected ? "bg-white text-blue-600 shadow-sm dark:bg-blue-400/15 dark:text-blue-200" : "bg-slate-100 text-slate-500 group-hover:bg-white dark:bg-slate-800 dark:text-slate-400 dark:group-hover:bg-slate-700"}`}>
+                                        <span className={`grid size-9 shrink-0 place-items-center rounded-xl transition-all ${selected ? "bg-white text-blue-600 shadow-sm dark:bg-blue-400/15 dark:text-blue-200" : "bg-slate-100 text-slate-500 group-hover:bg-white dark:bg-slate-800 dark:text-slate-400 dark:group-hover:bg-slate-700"}`}>
                                             <Icon size={18} strokeWidth={selected ? 2.1 : 1.8} />
                                         </span>
                                         <span className="min-w-0 flex-1">
-                                            <span className="block whitespace-nowrap text-sm font-semibold">{fa ? persian : label}</span>
-                                            <span className={`mt-0.5 hidden truncate text-[11px] leading-4 lg:block ${selected ? "text-blue-600/80 dark:text-blue-200/70" : "text-slate-400 dark:text-slate-500"}`}>{fa ? hintFa : hint}</span>
+                                            <span className="block whitespace-nowrap text-xs font-semibold sm:text-sm">{fa ? persian : label}</span>
+                                            <span className={`mt-0.5 hidden truncate text-[10px] leading-4 sm:block ${selected ? "text-blue-600/80 dark:text-blue-200/70" : "text-slate-400 dark:text-slate-500"}`}>{fa ? hintFa : hint}</span>
                                         </span>
-                                        <ChevronRight size={15} className={`hidden shrink-0 lg:block ${selected ? "text-blue-500" : "text-slate-300 dark:text-slate-600"} ${fa ? "rotate-180" : ""}`} />
                                     </button>
                                 );
                             })}
