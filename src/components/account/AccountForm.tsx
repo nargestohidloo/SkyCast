@@ -133,14 +133,14 @@ export default function AccountForm({ login }: { login: boolean }) {
                         </div>
                         <div>
                             <p className="text-xl font-bold tracking-tight">SkyCast</p>
-                            <p className="text-xs text-blue-100/75">Weather, beautifully clear.</p>
+                            <p className="text-xs text-blue-100/75">{t("tagline")}</p>
                         </div>
                     </div>
 
                     <div className="max-w-md">
                         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-blue-50 backdrop-blur">
                             <Sparkles size={14} />
-                            {login ? "Your sky is waiting" : "A clearer view starts here"}
+                            {login ? t("welcomeBack") : t("createYourAccount")}
                         </div>
                         <h1 className="text-4xl font-semibold leading-[1.18] tracking-tight lg:text-[42px]">
                             {t("yourWeatherCityByCity")}
@@ -152,7 +152,7 @@ export default function AccountForm({ login }: { login: boolean }) {
 
                     <div className="flex items-center gap-2 text-xs text-blue-100/75">
                         <ShieldCheck size={15} />
-                        <span>Account access protected by SkyCast</span>
+                        <span>{t("accountSecurity")}</span>
                     </div>
                 </aside>
 
@@ -164,7 +164,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                                     <div className="mb-5 grid size-14 place-items-center rounded-2xl bg-blue-50 text-blue-600 ring-1 ring-blue-100 dark:bg-blue-400/10 dark:text-blue-300 dark:ring-blue-300/15">
                                         <CloudSun size={28} />
                                     </div>
-                                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-300">SkyCast account</p>
+                                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-300">{t("account")}</p>
                                     <h2 className="wrap-anywhere text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">{t("welcome")}, {user.name}</h2>
                                     <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{user.email}</p>
                                 </div>
@@ -193,7 +193,7 @@ export default function AccountForm({ login }: { login: boolean }) {
                         ) : (
                             <>
                                 <div className="mb-8">
-                                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-300">Welcome to SkyCast</p>
+                                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-300">{t("account")}</p>
                                     <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[34px]">
                                         {login ? t("welcomeBack") : t("createYourAccount")}
                                     </h2>
