@@ -41,7 +41,7 @@ export default function Profile() {
 
     return (
         <>
-            <section className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(15,35,70,0.05)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
+            <section className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(15,35,70,0.05)] dark:border-0 dark:bg-slate-900 dark:shadow-none">
                 <div className="relative isolate overflow-hidden bg-[#102744] px-5 py-7 text-white sm:px-8 sm:py-8">
                     <Image src="/images/mountain.png" alt="" fill sizes="100vw" quality={100} className="-z-30 object-cover object-[center_72%]" />
                     <div className="absolute inset-0 -z-20 bg-linear-to-r from-[#08182d]/95 via-[#12345a]/80 to-[#1d4d7a]/45" />
