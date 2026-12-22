@@ -233,6 +233,9 @@ export default function MapsPage() {
                                     <dt>{t("humidity")}</dt><dd>{fmt.number(current.relative_humidity_2m, 0)}%</dd>
                                     <dt>{t("wind")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
                                     <dt>{t("high")} / {t("low")}</dt><dd>{fmt.number(fmt.temp(data.daily.temperature_2m_max[0]))}° / {fmt.number(fmt.temp(data.daily.temperature_2m_min[0]))}°</dd>
+                                    <dt>UV index</dt><dd>{fmt.number(data.daily.uv_index_max[0], 1)}</dd>
+                                    <dt>Precipitation</dt><dd>{data.daily.precipitation_sum?.[0] != null ? `${fmt.number(data.daily.precipitation_sum[0], 1)} mm` : "—"}</dd>
+                                    <dt>Sunrise / Sunset</dt><dd>{[data.daily.sunrise[0], data.daily.sunset[0]].map(value => value ? new Date(value).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", timeZone: data.timezone }) : "—").join(" / ")}</dd>
                                 </dl>
                                 
                             </div>
