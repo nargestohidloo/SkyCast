@@ -1,4 +1,6 @@
 import { Search } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { useEffect, useState } from "react";
 import ThemeSwitch from "@/components/layout/ThemeSwitch";
 import { defaults, metrics, type Metric } from "@/hooks/usePreferences";
@@ -9,6 +11,9 @@ import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 
 export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?: string }) {
     const { settings, t, change, notice } = useSettings();
+    const { locale } = useLocale();
+    const pathname = usePathname();
+    const router = useRouter();
     const fmt = useWeatherFormat();
     const [query, setQuery] = useState(initialQuery);
     const [matches, setMatches] = useState<City[]>([]);
@@ -34,6 +39,22 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
         <>
             <Panel title={t("Preferences", "ترجیحات")} description={t("Changes are applied immediately on this browser.", "تغییرات بلافاصله در این مرورگر اعمال می‌شوند.")}>
                 <Row title={t("Theme", "ظاهر")}><ThemeSwitch /></Row>
+                <Row title={t("Language", "زبان")}>
+                    <select
+                        className={select}
+                        aria-label={t("Language", "زبان")}
+                        value={locale}
+                        onChange={e => {
+                            const nextLocale = e.target.value === "fa" ? "fa" : "en";
+                            if (nextLocale === locale) return;
+                            const nextPath = pathname.replace(/^\\/(en|fa)(?=\\/|$)/, `/${nextLocale}`);
+                            router.push(`${nextPath || `/${nextLocale}`}${window.location.search}`);
+                        }}
+                    >
+                        <option value="en">English</option>
+                        <option value="fa">فارسی</option>
+                    </select>
+                </Row>
                 <Row title={t("Units", "واحد اندازه‌گیری")}>
                     <select className={select} aria-label={t("Units", "واحد اندازه‌گیری")} value={settings.units} onChange={e => change({ units: e.target.value === "metric" ? "metric" : "imperial" })}>
                         <option value="metric">°C · km/h · mm</option><option value="imperial">°F · mph · in</option>
