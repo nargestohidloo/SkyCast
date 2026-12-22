@@ -17,7 +17,7 @@ export default function LanguageToggle() {
             return;
         }
 
-        const nextPath = pathname.replace(/^\\/(en|fa)(?=\\/|$)/, `/${nextLocale}`);
+        const nextPath = pathname.replace(/^\/(en|fa)(?=\/|$)/, `/${nextLocale}`);
         router.push(`${nextPath || `/${nextLocale}`}${window.location.search}`);
         setOpen(false);
     }
