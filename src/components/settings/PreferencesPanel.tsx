@@ -34,7 +34,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
         return () => { active = false; clearTimeout(timer); };
     }, [query]);
 
-    const select = "max-w-full w-40 rounded-xl border border-slate-200 bg-white p-2 text-sm";
+    const select = "max-w-full w-40 rounded-xl border border-slate-200 bg-white p-2 text-sm text-slate-800 outline-none transition hover:border-slate-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-500 dark:focus:border-blue-500";
     return (
         <>
             <Panel title={t("Preferences", "ترجیحات")} description={t("Changes are applied immediately on this browser.", "تغییرات بلافاصله در این مرورگر اعمال می‌شوند.")}>
@@ -68,9 +68,9 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                 <Notice>{notice}</Notice>
             </Panel>
             <Panel title={t("Home city & map", "شهر پیش‌فرض و نقشه")} description={t("Dashboard and Maps start in ", "داشبورد و نقشه با این شهر باز می‌شوند: ") + settings.home.name + ", " + settings.home.country}>
-                <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-3 focus-within:ring-2">
+                <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-3 transition focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950 dark:hover:border-slate-600 dark:focus-within:border-blue-500">
                     <Search size={17} className="text-blue-600" />
-                    <input className="min-w-0 flex-1 text-sm focus-visible:outline-none" aria-label={t("Home city", "شهر پیش‌فرض")} value={query} placeholder={t("Find another city", "جست‌وجوی شهر")}
+                    <input className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus-visible:outline-none dark:text-slate-100 dark:placeholder:text-slate-500" aria-label={t("Home city", "شهر پیش‌فرض")} value={query} placeholder={t("Find another city", "جست‌وجوی شهر")}
                         onChange={e => {
                             setQuery(e.target.value);
                             setMatches([]);
@@ -79,7 +79,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                 </label>
                 {status !== "idle" && <Notice>{status === "searching" ? t("Searching…", "در حال جست‌وجو…") : status === "none" ? t("No matches", "نتیجه‌ای نبود") : t("Try again", "دوباره تلاش کنید")}</Notice>}
                 <div className="max-h-48 overflow-auto empty:hidden">
-                    {matches.map(city => <button key={city.id} className="block w-full rounded-lg p-2 text-start text-sm hover:bg-blue-50"
+                    {matches.map(city => <button key={city.id} className="block w-full rounded-lg p-2 text-start text-sm text-slate-700 transition hover:bg-blue-50 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
                         onClick={() => { change({ home: city }); setQuery(""); setMatches([]); }}>
                         {city.name}, {city.country} · {fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}
                     </button>)}
