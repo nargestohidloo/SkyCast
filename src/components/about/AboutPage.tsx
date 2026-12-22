@@ -9,8 +9,6 @@ import {
     Github,
     Instagram,
     Linkedin,
-    Mail,
-    MapPin,
     Phone,
     Sparkles,
 } from "lucide-react";
@@ -54,7 +52,6 @@ export default function AboutPage() {
                 "A little about the person behind SkyCast.",
                 "آشنایی کوتاه با کسی که SkyCast رو ساخته."
             )}
-            headerIcon="user"
         >
             <div className="w-full min-w-0 space-y-4 pb-2">
                 <section className={`${cardClass} relative overflow-hidden`}>
