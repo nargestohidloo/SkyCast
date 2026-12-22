@@ -62,7 +62,7 @@ export default function Sessions() {
             <Panel title={t("Active devices", "دستگاه‌های فعال")} description={t("Each entry is a signed-in browser session.", "هر ردیف یک نشست مرورگر است.")}>
                 {sessions.map(session => (
                     <Row key={session.id} title={deviceName(session.userAgent || "", t("Unknown device", "دستگاه نامشخص"))} text={date(session.createdAt)}>
-                        {session.id === currentId ? <span className="text-sm text-blue-600">{t("This device", "این دستگاه")}</span> :
+                        {session.id === currentId ? <span className="text-sm font-medium text-blue-600 dark:text-sky-300">{t("This device", "این دستگاه")}</span> :
                             <button className={secondary} disabled={busy} onClick={() => revoke(session.token)}>{t("Sign out", "خروج")}</button>}
                     </Row>
                 ))}
@@ -70,11 +70,11 @@ export default function Sessions() {
                 <button className={secondary} disabled={busy} onClick={() => revoke()}>{t("Sign out of all devices", "خروج از همه دستگاه‌ها")}</button>
             </Panel>
             <Panel title={t("Login history", "تاریخچه ورود")} description={t("Last 20 successful sign-ins since tracking began.", "۲۰ ورود موفق اخیر از زمان شروع ثبت.")}>
-                {!logins.length && <p className="text-sm text-slate-500">{t("No entries available.", "سابقه‌ای موجود نیست.")}</p>}
-                <ul className="max-h-60 divide-y divide-slate-100 overflow-auto">
-                    {logins.map(({ device, signedIn }, i) => <li key={i} className="flex flex-wrap items-center gap-2 py-3 text-sm">
+                {!logins.length && <p className="text-sm text-slate-500 dark:text-slate-400">{t("No entries available.", "سابقه‌ای موجود نیست.")}</p>}
+                <ul className="max-h-60 divide-y divide-slate-100 overflow-auto dark:divide-[#2a405b]">
+                    {logins.map(({ device, signedIn }, i) => <li key={i} className="flex min-w-0 flex-wrap items-center gap-2 py-3 text-sm text-slate-700 dark:text-slate-200">
                         {/Android|iPhone|iPad/.test(device) ? <Smartphone size={17} /> : <Monitor size={17} />}
-                        {deviceName(device, t("Unknown device", "دستگاه نامشخص"))}<span className="ms-auto text-xs text-slate-500">{date(signedIn)}</span>
+                        {deviceName(device, t("Unknown device", "دستگاه نامشخص"))}<span className="ms-auto max-w-full text-end text-xs text-slate-500">{date(signedIn)}</span>
                     </li>)}
                 </ul>
             </Panel>

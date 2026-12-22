@@ -46,9 +46,9 @@ export default function AccountControls() {
                     </button>
                 </>
             ) : (
-                <div className="flex flex-wrap items-center gap-3">
-                    <Link href={`/${locale}/account`} className="rounded-xl bg-blue-600 px-4 py-2 font-medium text-white">{t("createAccount")}</Link>
-                    <Link href={`/${locale}/account?mode=login`} className="font-medium text-blue-600">{t("signIn")}</Link>
+                <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+                    <Link href={`/${locale}/account`} className="inline-flex w-full items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-center font-medium text-white sm:w-auto">{t("createAccount")}</Link>
+                    <Link href={`/${locale}/account?mode=login`} className="inline-flex w-full items-center justify-center py-2 text-center font-medium text-blue-600 sm:w-auto">{t("signIn")}</Link>
                 </div>
             )}
         </div>

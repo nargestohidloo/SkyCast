@@ -34,7 +34,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
         return () => { active = false; clearTimeout(timer); };
     }, [query]);
 
-    const select = "max-w-full w-40 rounded-xl border border-slate-200 bg-white p-2 text-sm text-slate-800 outline-none transition hover:border-slate-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-500 dark:focus:border-blue-500";
+    const select = "w-full max-w-full rounded-xl border border-slate-200 bg-white p-2 text-sm text-slate-800 outline-none transition hover:border-slate-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/10 dark:border-[#344963] dark:bg-[#0b1729] dark:text-slate-100 dark:hover:border-[#496486] dark:focus:border-blue-400";
     return (
         <>
             <Panel title={t("Preferences", "ترجیحات")} description={t("Changes are applied immediately on this browser.", "تغییرات بلافاصله در این مرورگر اعمال می‌شوند.")}>
@@ -68,7 +68,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                 <Notice>{notice}</Notice>
             </Panel>
             <Panel title={t("Home city & map", "شهر پیش‌فرض و نقشه")} description={t("Dashboard and Maps start in ", "داشبورد و نقشه با این شهر باز می‌شوند: ") + settings.home.name + ", " + settings.home.country}>
-                <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 transition focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-500/10 dark:border-[#344a66] dark:bg-[#101e32] dark:hover:border-[#496486] dark:focus-within:border-blue-400 dark:focus-within:ring-blue-400/15">
+                <label className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 transition focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-500/10 dark:border-[#344963] dark:bg-[#0b1729] dark:hover:border-[#496486] dark:focus-within:border-blue-400 dark:focus-within:ring-blue-400/15">
                     <Search size={17} className="text-blue-600" />
                     <input className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 caret-blue-600 selection:bg-blue-200 selection:text-slate-950 placeholder:text-slate-400 focus-visible:outline-none dark:text-[#e6efff] dark:caret-blue-300 dark:selection:bg-blue-500/35 dark:selection:text-white dark:placeholder:text-[#8296b2] dark:[color-scheme:dark]" aria-label={t("Home city", "شهر پیش‌فرض")} value={query} placeholder={t("Find another city", "جست‌وجوی شهر")}
                         onChange={e => {
@@ -78,8 +78,8 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                         }} />
                 </label>
                 {status !== "idle" && <Notice>{status === "searching" ? t("Searching…", "در حال جست‌وجو…") : status === "none" ? t("No matches", "نتیجه‌ای نبود") : t("Try again", "دوباره تلاش کنید")}</Notice>}
-                <div className="max-h-48 overflow-auto rounded-xl border border-transparent empty:hidden dark:border-[#293e59] dark:bg-[#101e32] dark:p-1">
-                    {matches.map(city => <button key={city.id} className="block w-full rounded-lg px-3 py-2.5 text-start text-sm text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-950 focus-visible:bg-blue-50 focus-visible:text-blue-950 focus-visible:outline-none active:bg-blue-100 dark:text-[#c7d6e9] dark:hover:bg-[#203b5b] dark:hover:text-white dark:focus-visible:bg-[#29496d] dark:focus-visible:text-white dark:focus-visible:ring-1 dark:focus-visible:ring-blue-400/50 dark:active:bg-[#29496d]"
+                <div className="max-h-48 overflow-auto rounded-xl border border-transparent empty:hidden dark:border-[#2b405b] dark:bg-[#101f34] dark:p-1">
+                    {matches.map(city => <button key={city.id} className="block w-full rounded-lg px-3 py-2.5 text-start text-sm text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-950 focus-visible:bg-blue-50 focus-visible:text-blue-950 focus-visible:outline-none active:bg-blue-100 dark:text-slate-300 dark:hover:bg-[#203b5b] dark:hover:text-white dark:focus-visible:bg-[#29496d] dark:focus-visible:text-white dark:focus-visible:ring-1 dark:focus-visible:ring-blue-400/50 dark:active:bg-[#29496d]"
                         onClick={() => { change({ home: city }); setQuery(""); setMatches([]); }}>
                         {city.name}, {city.country} · {fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}
                     </button>)}

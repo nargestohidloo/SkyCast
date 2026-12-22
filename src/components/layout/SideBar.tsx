@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { House, Map, MapPin, ChartNoAxesCombined, Settings } from "lucide-react";
+import { House, Map, MapPin, ChartNoAxesCombined, Settings, UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -14,6 +14,7 @@ export default function SideBar() {
         { id: 3, name: t("cities"), icon: MapPin, href: `/${locale}/cities` },
         { id: 4, name: t("reports"), icon: ChartNoAxesCombined, href: `/${locale}/reports` },
         { id: 5, name: t("settings"), icon: Settings, href: `/${locale}/settings` },
+        { id: 6, name: text("About me", "درباره من"), icon: UserRound, href: `/${locale}/about` },
     ];
     const pathname = usePathname();
 
