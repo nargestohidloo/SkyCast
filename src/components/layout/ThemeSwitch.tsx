@@ -13,7 +13,8 @@ function apply(theme: string) {
 
 function subscribe(update: () => void) {
     function sync(event: StorageEvent) {
-        if (event.key === key) apply(event.newValue === "dark" ? "dark" : "light");
+        if (event.key !== key) return;
+        apply(event.newValue === "dark" ? "dark" : "light");
     }
     window.addEventListener(key, update);
     window.addEventListener("storage", sync);
