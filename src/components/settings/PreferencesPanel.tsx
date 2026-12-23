@@ -18,6 +18,8 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
     const [query, setQuery] = useState(initialQuery);
     const [matches, setMatches] = useState<City[]>([]);
     const [status, setStatus] = useState<"searching" | "none" | "error" | "idle">(initialQuery ? "searching" : "idle");
+    const homeCityName = locale === "fa" && settings.home.name === "Tehran" ? "تهران" : settings.home.name;
+    const homeCountryName = locale === "fa" && settings.home.country === "Iran" ? "ایران" : settings.home.country;
 
     useEffect(() => {
         if (query.trim().length < 2) return;
@@ -67,7 +69,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                 </Row>
                 <Notice>{notice}</Notice>
             </Panel>
-            <Panel title={t("Home city & map", "شهر پیش‌فرض و نقشه")} description={t("Dashboard and Maps start in ", "داشبورد و نقشه با این شهر باز می‌شوند: ") + settings.home.name + ", " + settings.home.country}>
+            <Panel title={t("Home city & map", "شهر پیش‌فرض و نقشه")} description={t("Dashboard and Maps start in ", "داشبورد و نقشه با این شهر باز می‌شوند: ") + homeCityName + ", " + homeCountryName}>
                 <label className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 transition focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-500/10 dark:border-[#344963] dark:bg-[#0b1729] dark:hover:border-[#496486] dark:focus-within:border-blue-400 dark:focus-within:ring-blue-400/15">
                     <Search size={17} className="text-blue-600" />
                     <input className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 caret-blue-600 selection:bg-blue-200 selection:text-slate-950 placeholder:text-slate-400 focus-visible:outline-none dark:text-[#e6efff] dark:caret-blue-300 dark:selection:bg-blue-500/35 dark:selection:text-white dark:placeholder:text-[#8296b2] dark:[color-scheme:dark]" aria-label={t("Home city", "شهر پیش‌فرض")} value={query} placeholder={t("Find another city", "جست‌وجوی شهر")}
