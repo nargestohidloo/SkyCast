@@ -33,15 +33,15 @@ export default function SettingPage() {
             headerSubtitle={t("Manage your account and personalize SkyCast.", "حساب و تجربه شخصی خودت رو در اسکای‌کست مدیریت کن.")}
             headerIcon="settings"
         >
-            <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 py-2 sm:py-3">
+            <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 py-1.5 sm:py-2">
                 <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")}
-                    className="sticky top-2 z-30 mb-4 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur-md dark:border-[#2d4058] dark:bg-[#111f33]/95 sm:mb-5 sm:p-1.5">
+                    className="sticky top-2 z-30 mb-3 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur-md dark:border-[#2d4058] dark:bg-[#111f33]/95 sm:mb-4 sm:p-1.5">
                     <div className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {sections.map(({ id, label, fa: persian, icon: Icon }) => {
                             const selected = page === id;
                             const buttonClass = selected
-                                ? "relative flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-50 px-3 text-xs font-medium text-blue-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:bg-blue-500/15 dark:text-blue-200 sm:min-h-11 sm:flex-1 sm:px-2 sm:text-sm"
-                                : "relative flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-3 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:text-slate-400 dark:hover:bg-[#192b41] dark:hover:text-slate-100 sm:min-h-11 sm:flex-1 sm:px-2 sm:text-sm";
+                                ? "relative flex min-h-9 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-50 px-3 text-xs font-medium text-blue-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:bg-blue-500/15 dark:text-blue-200 sm:min-h-10 sm:flex-1 sm:px-2 sm:text-sm"
+                                : "relative flex min-h-9 shrink-0 items-center justify-center gap-2 rounded-lg px-3 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:text-slate-400 dark:hover:bg-[#192b41] dark:hover:text-slate-100 sm:min-h-10 sm:flex-1 sm:px-2 sm:text-sm";
                             return (
                                 <button key={id} type="button" aria-current={selected ? "page" : undefined}
                                     aria-label={fa ? persian : label} onClick={() => setPage(id)} className={buttonClass}>
@@ -55,7 +55,7 @@ export default function SettingPage() {
                 </nav>
 
                 <main className="min-w-0">
-                    <header className="mb-3 flex min-w-0 items-center gap-3 px-1 pb-2 sm:mb-4 sm:pb-3">
+                    <header className="mb-2 flex min-w-0 items-center gap-2.5 px-1 pb-1.5 sm:mb-3 sm:pb-2">
                         <div className="grid size-8 shrink-0 place-items-center rounded-lg border border-blue-100 bg-blue-50 text-blue-700 dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-blue-300">
                             <ActiveIcon size={17} strokeWidth={1.8} />
                         </div>
@@ -64,7 +64,7 @@ export default function SettingPage() {
                         </div>
                     </header>
 
-                    <div className="min-w-0 space-y-3 sm:space-y-4">
+                    <div className="min-w-0 space-y-2.5 sm:space-y-3">
                         {page === "account" && <Profile />}
                         {page === "security" && (user ? <Security user={user} /> : (
                             <Panel title={t("Account security", "امنیت حساب")} description={t("Sign in to manage your password and active sessions.", "برای مدیریت رمز عبور و نشست‌های فعال وارد حساب شو.")}>
