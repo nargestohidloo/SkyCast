@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { storageKey, useAccount } from "@/components/account/AccountProvider";
 import { readPreferences } from "./usePreferences";
-import { getAirQuality, getWeather, searchCities } from "@/services/weather";
+import { getAirQuality, getWeather, localizeCity, searchCities } from "@/services/weather";
 import type { AirQuality, HourlyAQI, MyCity, WeatherApiData } from "../types/types";
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Moon, Sun, } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -62,7 +62,7 @@ export function getWeatherIcon(code: number, isDay?: number): LucideIcon {
 }
 
 export function useWeather(includeAir = true) {
-    const { t } = useLocale();
+    const { t, locale } = useLocale();
     const userId = useAccount()?.id;
     const activeCityKey = storageKey("skycast.activeCity", userId);
     const [city, setCity] = useState<MyCity>();
@@ -87,7 +87,9 @@ export function useWeather(includeAir = true) {
         setAirLoading(includeAir);
         const airId = ++airRequest.current;
         try {
-            const location = typeof target === "string" ? (await searchCities(target))[0] : target;
+            const location = typeof target === "string"
+                ? (await searchCities(target, locale))[0]
+                : await localizeCity(target, locale);
             if (request.current !== id) return;
             if (!location) {
                 setError(t("cityNotFoundError"));
@@ -124,7 +126,7 @@ export function useWeather(includeAir = true) {
         } finally {
             if (request.current === id) setLoading(false);
         }
-    }, [activeCityKey, includeAir, t]);
+    }, [activeCityKey, includeAir, locale, t]);
 
     useEffect(() => {
         if (includeAir) {
