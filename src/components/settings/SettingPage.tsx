@@ -1,6 +1,6 @@
 "use client";
 
-import { CloudSun, CreditCard, Fingerprint, LockKeyhole, SlidersHorizontal, UserRound } from "lucide-react";
+import { Check, CloudSun, CreditCard, Fingerprint, LockKeyhole, SlidersHorizontal, UserRound } from "lucide-react";
 import { useState } from "react";
 import MainLayout from "@/components/layout/MainLayout";
 import AccountControls from "@/components/account/AccountControls";
@@ -34,13 +34,17 @@ export default function SettingPage() {
             headerIcon="settings"
         >
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 space-y-3 pb-2">
-                <section className="flex min-w-0 items-center gap-3 rounded-2xl border border-sky-100 bg-white px-4 py-3 shadow-sm shadow-blue-900/[0.03] dark:border-[#2d4562] dark:bg-[#111f33]">
+                <section className="flex min-w-0 flex-wrap items-center gap-3 rounded-2xl border border-sky-100 bg-white px-4 py-3 shadow-sm shadow-blue-900/[0.03] dark:border-[#2d4562] dark:bg-[#111f33]">
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sky-100 text-blue-700 dark:bg-blue-500/15 dark:text-sky-200">
                         <CloudSun size={21} />
                     </span>
                     <div className="min-w-0 flex-1">
                         <h2 className="text-sm font-bold text-slate-900 dark:text-white">{t("Make SkyCast yours", "اسکای‌کست رو مطابق سلیقه‌ات بچین")}</h2>
                         <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t("Your account, privacy and app preferences.", "حساب، حریم خصوصی و تنظیمات برنامه؛ همه یک‌جا.")}</p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-sky-100 bg-sky-50 px-3 py-1.5 text-[10px] font-semibold text-blue-700 dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-sky-200">
+                        <Check size={13} strokeWidth={2.4} />
+                        <span>{t("Changes are saved as you go.", "تغییراتت همون لحظه ذخیره می‌شن.")}</span>
                     </div>
                     <span className="hidden rounded-full bg-sky-50 px-3 py-1 text-[10px] font-semibold text-blue-700 sm:inline-flex dark:bg-blue-500/10 dark:text-sky-200">SKYCAST</span>
                 </section>
@@ -62,7 +66,6 @@ export default function SettingPage() {
                                 );
                             })}
                         </div>
-                        <p className="hidden px-3 pb-2 pt-3 text-[10px] text-slate-400 lg:block">{t("Changes are saved as you go.", "تغییراتت همون لحظه ذخیره می‌شن.")}</p>
                     </nav>
 
                     <main className="min-w-0 space-y-3">
