@@ -682,6 +682,16 @@ header form[role="search"] input[type="search"]:focus-visible {
 }
 
 
+/* City detail cards: match the compact 90% scale used across the app. */
+.city-current-weather-card,
+.city-detail-metric-card,
+.city-detail-info-card,
+.city-detail-forecast-card,
+.city-detail-hourly-card,
+.city-sun-air-card {
+  zoom: 0.9;
+}
+
 /* City details visual refresh: clean canvas and coordinated blue surfaces. */
 .city-detail-page {
   width: 100%;
