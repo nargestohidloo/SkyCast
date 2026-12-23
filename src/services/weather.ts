@@ -53,11 +53,11 @@ function getGeocodingLanguage(query: string): string {
     return "en";
 }
 
-export async function searchCities(city: string): Promise<City[]> {
+export async function searchCities(city: string, locale?: "en" | "fa"): Promise<City[]> {
     const query = city.trim();
     if (!query) return [];
 
-    const language = getGeocodingLanguage(query);
+    const language = locale ?? getGeocodingLanguage(query);
     const response = await fetch(
         `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=${language}&format=json`,
         { signal: AbortSignal.timeout(15000) }
@@ -80,6 +80,35 @@ export async function searchCities(city: string): Promise<City[]> {
         typeof result.longitude === "number" &&
         Number.isFinite(result.longitude)
     );
+}
+
+export async function localizeCity(city: City, locale: "en" | "fa"): Promise<City> {
+    if (locale === "en") return city;
+
+    try {
+        const matches = await searchCities(city.name, locale);
+        if (!matches.length) return city;
+
+        const nearest = matches.reduce((best, candidate) => {
+            const distance = Math.hypot(
+                candidate.latitude - city.latitude,
+                candidate.longitude - city.longitude
+            );
+            const bestDistance = Math.hypot(
+                best.latitude - city.latitude,
+                best.longitude - city.longitude
+            );
+            return distance < bestDistance ? candidate : best;
+        });
+
+        return {
+            ...city,
+            name: nearest.name,
+            country: nearest.country || city.country,
+        };
+    } catch {
+        return city;
+    }
 }
 
 export async function getWeather(latitude: number, longitude: number): Promise<WeatherApiData> {
