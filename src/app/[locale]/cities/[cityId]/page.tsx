@@ -102,6 +102,13 @@ export default function PopularCityDetailsPage() {
         }
     }, [city, weather, history, userId]);
 
+    const displayedCityName = locale === "fa"
+        ? ({ Tehran: "تهران", London: "لندن", Dubai: "دبی", Seoul: "سئول" } as Record<string, string>)[city?.name ?? ""] ?? city?.name
+        : city?.name;
+    const displayedCountryName = locale === "fa"
+        ? ({ Iran: "ایران", "United Kingdom": "بریتانیا", "United Arab Emirates": "امارات متحده عربی", "South Korea": "کره جنوبی" } as Record<string, string>)[city?.country ?? ""] ?? city?.country
+        : city?.country;
+
     const metricCards = weather ? [
         { label: text("Feels like", "دمای حسی"), value: `${fmt.number(fmt.temp(weather.current.apparent_temperature))}${fmt.degree}`, icon: Thermometer },
         { label: text("Humidity", "رطوبت"), value: `${fmt.number(weather.current.relative_humidity_2m, 0)}%`, icon: Droplets },
@@ -121,7 +128,7 @@ export default function PopularCityDetailsPage() {
     }
 
     return (
-        <MainLayout headerTitle={city.name} headerSubtitle={city.country} headerIcon="cities">
+        <MainLayout headerTitle={displayedCityName} headerSubtitle={displayedCountryName} headerIcon="cities">
             <div className="city-detail-page w-full min-w-0 space-y-5 pb-6 sm:space-y-6 lg:space-y-7">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <Link href={`/${locale}/cities`} className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-300">
