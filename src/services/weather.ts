@@ -37,18 +37,18 @@ function validateCoordinates(latitude: number, longitude: number) {
 }
 
 function getGeocodingLanguage(query: string): string {
-    // The query itself is matched against Open-Meteo's multilingual global gazetteer.
-    // This setting controls the language of returned place names when translations exist.
+    // Detect common writing systems without Unicode property escapes,
+    // keeping the check compatible with a wider range of JS runtimes.
     if (/[پچژگکی]/u.test(query)) return "fa";
-    if (/\p{Script=Arabic}/u.test(query)) return "ar";
-    if (/\p{Script=Cyrillic}/u.test(query)) return "ru";
-    if (/\p{Script=Japanese}/u.test(query)) return "ja";
-    if (/\p{Script=Han}/u.test(query)) return "zh";
-    if (/\p{Script=Hangul}/u.test(query)) return "ko";
-    if (/\p{Script=Greek}/u.test(query)) return "el";
-    if (/\p{Script=Hebrew}/u.test(query)) return "he";
-    if (/\p{Script=Devanagari}/u.test(query)) return "hi";
-    if (/\p{Script=Thai}/u.test(query)) return "th";
+    if (/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/u.test(query)) return "ar";
+    if (/[\\u0400-\\u052F]/u.test(query)) return "ru";
+    if (/[\\u3040-\\u30FF]/u.test(query)) return "ja";
+    if (/[\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF]/u.test(query)) return "zh";
+    if (/[\\u1100-\\u11FF\\uAC00-\\uD7AF]/u.test(query)) return "ko";
+    if (/[\\u0370-\\u03FF]/u.test(query)) return "el";
+    if (/[\\u0590-\\u05FF]/u.test(query)) return "he";
+    if (/[\\u0900-\\u097F]/u.test(query)) return "hi";
+    if (/[\\u0E00-\\u0E7F]/u.test(query)) return "th";
 
     return "en";
 }
