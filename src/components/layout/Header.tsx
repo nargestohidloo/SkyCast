@@ -27,8 +27,8 @@ export default function Header({
     const hasSearchInput = Boolean(setSearchQuery && handleSearch);
 
     return (
-        <header className="flex min-h-[64px] flex-wrap items-center gap-2.5 rounded-xl border border-blue-100 bg-white px-3 py-2.5 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:min-h-[68px] sm:px-4">
-            <div className={`flex min-w-0 items-center ${hasSearchInput ? "w-full flex-[1_1_100%] sm:w-auto sm:flex-1" : "flex-1"}`}>
+        <header className="flex min-h-[64px] flex-nowrap items-center gap-2 rounded-xl border border-blue-100 bg-white px-2.5 py-2.5 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:min-h-[68px] sm:gap-2.5 sm:px-4">
+            <div className="flex min-w-0 flex-1 items-center">
                 {hasSearchInput ? (
                     <form
                         role="search"
@@ -36,7 +36,7 @@ export default function Header({
                             event.preventDefault();
                             handleSearch?.();
                         }}
-                        className="flex h-10 w-full max-w-md items-center gap-2 rounded-full border border-blue-100 bg-blue-50/60 px-3 transition focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-100 dark:border-[#344764] dark:bg-[#17263b] dark:focus-within:border-blue-500 dark:focus-within:ring-blue-900/40"
+                        className="flex h-10 w-full min-w-0 max-w-md items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50/60 px-2.5 transition focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-100 sm:gap-2 sm:px-3 dark:border-[#344764] dark:bg-[#17263b] dark:focus-within:border-blue-500 dark:focus-within:ring-blue-900/40"
                     >
                         <Search size={17} className="shrink-0 text-blue-700 dark:text-blue-300" />
                         <input
@@ -78,7 +78,7 @@ export default function Header({
                     </div>
                 ) : null}
             </div>
-            <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div className="ms-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
                 <LanguageToggle /><ThemeSwitch />{inApp && <WeatherNotifications />}
                 <span aria-hidden="true" className="mx-1 hidden h-8 w-px bg-slate-200 dark:bg-slate-700 sm:block" />
                 <Link href={user ? `/${locale}/settings` : `/${locale}/account`} aria-label={user ? t("profileSettings") : t("signInOrCreate")}
