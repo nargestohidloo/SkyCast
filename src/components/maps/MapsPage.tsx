@@ -21,7 +21,6 @@ export default function MapsPage() {
     const userId = useAccount()?.id;
     const activeCityKey = storageKey("skycast.activeCity", userId);
     const [selected, setSelected] = useState<City>();
-    const [locationLoaded, setLocationLoaded] = useState(false);
 
     useEffect(() => {
         const readCity = (key: string): City | null => {
