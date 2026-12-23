@@ -126,7 +126,20 @@ export default function MapsPage() {
             const matches = await searchCities(query.trim(), locale);
             if (id !== request.current) return;
             setSearchResults(matches);
-            setMessage(matches.length ? t("selectCityResults") : t("noMatchingCity"));
+
+            // If the search has an exact city-name match, select it immediately.
+            // Ambiguous or partial searches keep the result list so the user can choose.
+            const normalizedQuery = query.trim().toLocaleLowerCase();
+            const exactMatch = matches.find(
+                location => location.name.trim().toLocaleLowerCase() === normalizedQuery
+            );
+
+            if (exactMatch) {
+                setSelected(exactMatch);
+                setMessage("");
+            } else {
+                setMessage(matches.length ? t("selectCityResults") : t("noMatchingCity"));
+            }
         } catch {
             if (id === request.current) setMessage(t("searchUnavailable"));
         }
