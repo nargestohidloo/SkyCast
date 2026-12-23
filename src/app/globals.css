@@ -684,8 +684,10 @@ header form[role="search"] input[type="search"]:focus-visible {
 
 /* City details visual refresh: clean canvas and coordinated blue surfaces. */
 .city-detail-page {
-  zoom: 0.9;
-  width: 111.111%;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
   color: #1e3a5f;
 }
 :root[data-theme="dark"] .city-detail-page {
