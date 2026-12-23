@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CreditCard, Fingerprint, LockKeyhole, SlidersHorizontal, UserRound } from "lucide-react";
+import { CreditCard, Fingerprint, LockKeyhole, SlidersHorizontal, UserRound } from "lucide-react";
 import { useState } from "react";
 import MainLayout from "@/components/layout/MainLayout";
 import AccountControls from "@/components/account/AccountControls";
@@ -30,16 +30,10 @@ export default function SettingPage() {
     return (
         <MainLayout
             headerTitle={t("Settings", "تنظیمات")}
+            headerSubtitle={t("Manage your account and personalize SkyCast.", "حساب و تجربه‌ی اسکای‌کست رو مدیریت کن.")}
             headerIcon="settings"
         >
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 space-y-3 pb-2">
-                <div className="flex justify-end px-1">
-                    <div className="flex items-center gap-1.5 rounded-full border border-sky-100 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-sky-200">
-                        <Check size={13} strokeWidth={2.4} />
-                        <span>{t("Changes are saved as you go.", "تغییراتت همون لحظه ذخیره می‌شن.")}</span>
-                    </div>
-                </div>
-
                 <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="min-w-0 rounded-2xl border border-sky-100 bg-white p-1.5 shadow-sm shadow-blue-900/[0.03] dark:border-[#2d4562] dark:bg-[#111f33]">
                     <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {sections.map(({ id, label, fa: persian, icon: Icon }) => {
@@ -48,8 +42,8 @@ export default function SettingPage() {
                                 <button key={id} type="button" aria-current={selected ? "page" : undefined}
                                     aria-label={fa ? persian : label} onClick={() => setPage(id)}
                                     className={selected
-                                        ? "flex min-h-10 shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-start text-white shadow-sm shadow-blue-600/20 transition-colors"
-                                        : "flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-start text-slate-600 transition-colors hover:bg-sky-50 hover:text-blue-700 dark:text-slate-300 dark:hover:bg-blue-500/10 dark:hover:text-sky-200"}>
+                                        ? "flex min-h-10 shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-start text-white shadow-sm shadow-blue-600/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                                        : "flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-start text-slate-600 transition-colors hover:bg-sky-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:text-slate-300 dark:hover:bg-blue-500/10 dark:hover:text-sky-200"}>
                                     <Icon size={16} strokeWidth={1.9} />
                                     <span className="whitespace-nowrap text-sm font-semibold">{fa ? persian : label}</span>
                                 </button>
