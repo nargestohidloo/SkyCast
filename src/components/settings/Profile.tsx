@@ -51,9 +51,9 @@ export default function Profile() {
 
     return (
         <>
-            <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-[#2d4058] dark:bg-[#111f33]">
+            <section className="min-w-0 overflow-hidden rounded-2xl border border-blue-100/80 bg-white dark:border-[#2d4058] dark:bg-[#111f33]">
                 <div className="flex min-w-0 flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
-                    <div className="size-[76px] shrink-0 overflow-hidden rounded-full border border-slate-200 bg-slate-100 dark:border-[#40536c] dark:bg-[#1b2b40] sm:size-[84px]">
+                    <div className="size-[76px] shrink-0 overflow-hidden rounded-full border border-blue-100 bg-slate-100 ring-4 ring-blue-50/70 dark:border-[#40536c] dark:bg-[#1b2b40] dark:ring-blue-400/10 sm:size-[84px]">
                         {image
                             ? <Image unoptimized src={image} alt={t("Profile photo", "عکس پروفایل")} width={256} height={256} className="size-full rounded-full object-contain" />
                             : user ? <span className="grid size-full place-items-center text-2xl font-semibold text-slate-600 dark:text-slate-200">{user.name.slice(0, 1).toUpperCase()}</span>
@@ -77,7 +77,7 @@ export default function Profile() {
                         {user ? t("Personal account", "حساب شخصی") : t("Browser profile", "پروفایل مرورگر")}
                     </div>
                 </div>
-                <div className="border-t border-slate-100 px-4 py-4 dark:border-[#293c54] sm:px-5">
+                <div className="border-t border-blue-100/70 px-4 py-4 dark:border-[#293c54] sm:px-5">
                     {!user && (
                         <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 dark:border-[#344963] dark:bg-[#17263b]">
                             <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{t("You’re using SkyCast as a guest", "الان به‌عنوان مهمان از اسکای‌کست استفاده می‌کنی")}</p>
