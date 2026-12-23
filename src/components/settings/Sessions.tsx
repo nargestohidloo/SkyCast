@@ -71,8 +71,8 @@ export default function Sessions() {
             </Panel>
             <Panel title={t("Login history", "تاریخچه ورود")} description={t("Last 20 successful sign-ins since tracking began.", "۲۰ ورود موفق اخیر از زمان شروع ثبت.")}>
                 {!logins.length && <p className="text-sm text-slate-500 dark:text-slate-400">{t("No entries available.", "سابقه‌ای موجود نیست.")}</p>}
-                <ul className="max-h-60 space-y-2 overflow-auto">
-                    {logins.map(({ device, signedIn }, i) => <li key={i} className="flex min-w-0 flex-wrap items-center gap-2 rounded-lg border border-slate-200/70 bg-slate-50/40 px-3 py-2.5 text-sm text-slate-700 dark:border-[#2d4058] dark:bg-[#0d1b2d]/35 dark:text-slate-200">
+                <ul className="max-h-60 divide-y divide-slate-100 overflow-auto dark:divide-[#263b55]">
+                    {logins.map(({ device, signedIn }, i) => <li key={i} className="flex min-w-0 flex-wrap items-center gap-2 py-3 text-sm text-slate-700 dark:text-slate-200">
                         {/Android|iPhone|iPad/.test(device) ? <Smartphone size={17} /> : <Monitor size={17} />}
                         {deviceName(device, t("Unknown device", "دستگاه نامشخص"))}<span className="ms-auto max-w-full text-end text-xs text-slate-500">{date(signedIn)}</span>
                     </li>)}
