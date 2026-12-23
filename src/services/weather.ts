@@ -84,6 +84,9 @@ export async function searchCities(city: string, locale?: "en" | "fa"): Promise<
 
 export async function localizeCity(city: City, locale: "en" | "fa"): Promise<City> {
     if (locale === "en") return city;
+    if (city.name.toLowerCase() === "tehran") {
+        return { ...city, name: "تهران", country: "ایران" };
+    }
 
     try {
         const matches = await searchCities(city.name, locale);
