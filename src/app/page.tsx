@@ -45,11 +45,7 @@ export default function Page() {
     selectedDay === 0 ? WeatherIcon : DailyIcon?.[selectedDay];
 
   return (
-    <MainLayout
-      searchQuery={searchQuery}
-      setSearchQuery={setSearchQuery}
-      handleSearch={handleSearch}
-    >
+    <MainLayout onOpenCitySearch={() => setIsCityModalOpen(true)}>
       <div className="w-full min-w-0 space-y-3.5">
         {error && (
           <div
