@@ -1,11 +1,14 @@
 import { useState, type ReactNode } from "react";
 import { useAccount } from "@/components/account/AccountProvider";
 import { savePreferences, usePreferences, type Preferences } from "@/hooks/usePreferences";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 export function useSettings() {
     const user = useAccount();
     const settings = usePreferences();
-    const fa = settings.language === "fa";
+    const { locale } = useLocale();
+    // The URL locale is the source of truth for the visible interface.
+    const fa = locale === "fa";
     const t = (en: string, persian: string) => fa ? persian : en;
     const [notice, setNotice] = useState("");
     function change(patch: Partial<Preferences>) {
