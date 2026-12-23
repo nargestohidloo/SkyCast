@@ -40,15 +40,15 @@ export default function ReportsPage() {
                 {error && <p role="alert">{error} <button className="underline" onClick={retry}>{t("reloadForecast")}</button></p>}
                 {daily && (
                     <>
-                        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+                        <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-4">
                             <StatCard title={t("warmest")} icon={ThermometerSun} value={fmt.number(high, 0) + fmt.degree} detail={dayLabel(daily.time[highs.indexOf(high)], fmt.locale)} />
                             <StatCard title={t("coldest")} icon={ThermometerSnowflake} value={fmt.number(low, 0) + fmt.degree} detail={dayLabel(daily.time[lows.indexOf(low)], fmt.locale)} />
                             <StatCard title={t("precipitation")} icon={CloudRain} value={fmt.number(rain.reduce((sum, n) => sum + n, 0), 2) + " " + fmt.depth} detail={t("sevenDayTotal")} />
                             <StatCard title={t("peakUv")} icon={Sun} value={fmt.number(peak, 0)} detail={dayLabel(daily.time[uv.indexOf(peak)], fmt.locale)} />
                         </div>
                         <ReportChart daily={daily} />
-                        <div className="overflow-x-auto rounded-2xl bg-white p-4 shadow-sm">
-                            <table className="w-full whitespace-nowrap text-end text-sm tabular-nums [&_th]:p-3 [&_td]:p-3">
+                        <div className="overflow-x-auto rounded-2xl bg-white p-3.5 shadow-sm">
+                            <table className="w-full whitespace-nowrap text-end text-sm tabular-nums [&_th]:p-2.5 [&_td]:p-2.5">
                                 <caption className="p-3 text-start text-lg font-semibold">{t("dailyBreakdown")}</caption>
                                 <thead className="bg-slate-50 text-slate-600">
                                     <tr><th className="text-start">{t("date")}</th><th>{t("high")}</th><th>{t("low")}</th><th>{t("precipitation")}</th><th>{t("uvMax")}</th><th>{t("sunrise")}</th><th>{t("sunset")}</th></tr>

@@ -101,7 +101,7 @@ export default function CitiesPage({ recentCities, onSelectCity }: CitiesPagePro
     }
 
     return (
-        <div className="space-y-6 font-sans text-[var(--ink)] sm:space-y-7 [&_button:enabled]:cursor-pointer">
+        <div className="space-y-4 font-sans text-[var(--ink)] sm:space-y-5 [&_button:enabled]:cursor-pointer">
             <CitiesBanner onAddCity={setIsOpen} />
             {storageError && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{t("browserStorageUnavailable")}</p>}
             <RecentlyCities cities={recentCities} onSelectCity={onSelectCity} />

@@ -19,21 +19,21 @@ export default function SideBar() {
     const pathname = usePathname();
 
     return (
-        <div className="relative flex h-full w-full flex-col rounded-2xl bg-white px-3 py-4 dark:bg-slate-900 lg:min-h-full lg:px-3 lg:py-5">
+        <div className="relative flex h-full w-full flex-col rounded-2xl bg-white px-3 py-4 dark:bg-slate-900 lg:min-h-full lg:px-2.5 lg:py-4">
             <div className="hidden lg:block">
                 <Link
                     href={`/${locale}`}
                     aria-label={text("SkyCast home", "صفحه اصلی اسکای‌کست")}
-                    className="flex items-center gap-3 rounded-2xl px-3 py-4 transition-colors duration-200 hover:bg-blue-50/70 dark:hover:bg-slate-800 dark:hover:ring-1 dark:hover:ring-slate-700"
+                    className="flex items-center gap-2.5 rounded-xl px-2.5 py-3 transition-colors duration-200 hover:bg-blue-50/70 dark:hover:bg-slate-800 dark:hover:ring-1 dark:hover:ring-slate-700"
                 >
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-slate-800">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-slate-800">
                         <Image
                             src="/images/sky.png"
                             alt="SkyCast logo"
-                            width={44}
-                            height={44}
+                            width={40}
+                            height={40}
                             priority
-                            className="h-11 w-11 object-contain"
+                            className="h-10 w-10 object-contain"
                         />
                     </span>
                     <span className="flex min-w-0 flex-col gap-1">
@@ -41,10 +41,10 @@ export default function SideBar() {
                         <span className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{t("tagline")}</span>
                     </span>
                 </Link>
-                <div className="mx-3 mb-5 mt-2 h-px bg-slate-100 dark:bg-slate-800" />
+                <div className="mx-3 mb-4 mt-1.5 h-px bg-slate-100 dark:bg-slate-800" />
             </div>
 
-            <nav aria-label={text("Main navigation", "ناوبری اصلی")} className="flex h-full w-full items-center justify-around gap-1 lg:h-auto lg:flex-col lg:items-stretch lg:justify-start lg:gap-2">
+            <nav aria-label={text("Main navigation", "ناوبری اصلی")} className="flex h-full w-full items-center justify-around gap-1 lg:h-auto lg:flex-col lg:items-stretch lg:justify-start lg:gap-1.5">
                 {MyData.map((val) => {
                     const Icon = val.icon;
                     const isActive = pathname === val.href || (val.id !== 1 && pathname.startsWith(`${val.href}/`));
@@ -54,7 +54,7 @@ export default function SideBar() {
                             href={val.href}
                             aria-label={val.name}
                             aria-current={isActive ? "page" : undefined}
-                            className={`group flex h-12 flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-transparent px-2 transition-all duration-200 lg:h-[50px] lg:flex-row lg:flex-none lg:justify-start lg:gap-3 lg:px-4 ${
+                            className={`group flex h-12 flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-transparent px-2 transition-all duration-200 lg:h-[46px] lg:flex-row lg:flex-none lg:justify-start lg:gap-2.5 lg:px-3 ${
                                 isActive
                                     ? "bg-blue-100 font-semibold text-blue-900 shadow-sm dark:border-blue-400/20 dark:bg-blue-500/20 dark:text-blue-200 dark:shadow-none"
                                     : "bg-transparent text-slate-600 hover:border-blue-100 hover:bg-blue-50 hover:text-blue-800 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-700/80 dark:hover:text-white"
@@ -65,7 +65,7 @@ export default function SideBar() {
                                 strokeWidth={isActive ? 2.3 : 1.9}
                                 className={isActive ? "" : "transition-colors group-hover:text-current"}
                             />
-                            <span className="text-[10px] sm:text-[11px] lg:text-[14px]">{val.name}</span>
+                            <span className="text-[10px] sm:text-[11px] lg:text-[13px]">{val.name}</span>
                         </Link>
                     );
                 })}

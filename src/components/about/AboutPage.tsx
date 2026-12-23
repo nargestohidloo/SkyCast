@@ -53,7 +53,7 @@ export default function AboutPage() {
     const [photoAvailable, setPhotoAvailable] = useState(true);
 
     const cardClass =
-        "rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.035)] dark:border-0 dark:bg-slate-900/90 dark:shadow-none sm:p-6";
+        "rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_8px_30px_rgba(15,23,42,0.035)] dark:border-0 dark:bg-slate-900/90 dark:shadow-none sm:p-5";
 
     return (
         <MainLayout
@@ -63,14 +63,14 @@ export default function AboutPage() {
                 "آشنایی کوتاه با کسی که SkyCast رو ساخته."
             )}
         >
-            <div className="w-full min-w-0 space-y-5 pb-4">
+            <div className="w-full min-w-0 space-y-4 pb-3">
                 <section className={`${cardClass} relative isolate overflow-hidden !p-0`}>
                     <div className="pointer-events-none absolute -right-20 -top-28 -z-10 size-80 rounded-full bg-blue-100/80 blur-3xl dark:bg-blue-500/[0.09]" />
                     <div className="pointer-events-none absolute -bottom-28 left-1/3 -z-10 size-72 rounded-full bg-indigo-100/50 blur-3xl dark:bg-indigo-500/[0.06]" />
-                    <div className="flex flex-col items-center gap-6 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8 lg:p-10">
+                    <div className="flex flex-col items-center gap-5 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6 lg:p-8">
                         <div className="relative shrink-0">
                             <div className="absolute -inset-2 rounded-[2rem] bg-gradient-to-br from-blue-400/30 via-indigo-400/15 to-transparent blur-md" />
-                            <div className="relative grid size-36 place-items-center overflow-hidden rounded-[1.7rem] bg-gradient-to-br from-blue-100 to-indigo-100 text-3xl font-bold text-blue-700 ring-1 ring-white/80 dark:from-blue-500/15 dark:to-indigo-500/10 dark:text-blue-200 dark:ring-white sm:size-44">
+                            <div className="relative grid size-36 place-items-center overflow-hidden rounded-[1.7rem] bg-gradient-to-br from-blue-100 to-indigo-100 text-3xl font-bold text-blue-700 ring-1 ring-white/80 dark:from-blue-500/15 dark:to-indigo-500/10 dark:text-blue-200 dark:ring-white sm:size-40">
                                 {photoAvailable ? (
                                     <Image
                                         src="/images/mi.png"
@@ -95,7 +95,7 @@ export default function AboutPage() {
                                 <Sparkles size={14} />
                                 {text("The person behind SkyCast", "سازنده SkyCast")}
                             </div>
-                            <h1 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+                            <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
                                 {text("Narges Tohidloo", "نرگس توحیدلو")}
                             </h1>
                             <p className="mt-2 text-sm font-semibold tracking-wide text-blue-700 dark:text-blue-300">
@@ -130,10 +130,10 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)]">
+                <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)]">
                     <section className={cardClass}>
-                        <div className="mb-5 flex items-center gap-3">
-                            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+                        <div className="mb-4 flex items-center gap-3">
+                            <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
                                 <Code2 size={20} />
                             </span>
                             <div>
@@ -239,7 +239,7 @@ export default function AboutPage() {
                             {text("Feel free to connect.", "خوشحال می‌شم باهام در ارتباط باشی.")}
                         </p>
                     </div>
-                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                    <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
                         {socialLinks.map(({ label, detail, href, icon: Icon }, index) => {
                             const accentStyles = [
                                 { icon: "text-slate-800 dark:text-slate-100", tile: "bg-slate-100 dark:bg-slate-800", hover: "group-hover:bg-slate-200 dark:group-hover:bg-slate-700" },

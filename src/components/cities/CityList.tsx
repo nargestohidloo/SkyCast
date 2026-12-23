@@ -21,7 +21,7 @@ export default function CityList({ data, favorites, onSelectCity, onToggle, onRe
     const showFavorites = onlyFavorites && favorites.length > 0;
     return (
         <section aria-label={t("savedCities")}>
-            <div className="mb-4 flex gap-6 border-b border-blue-200 text-sm font-medium text-slate-600 dark:border-slate-700 dark:text-slate-300">
+            <div className="mb-3 flex gap-4 border-b border-blue-200 text-sm font-medium text-slate-600 dark:border-slate-700 dark:text-slate-300">
                 <button type="button" aria-pressed={!showFavorites} onClick={() => setOnlyFavorites(false)}
                     className="border-b-2 border-transparent pb-3 transition aria-pressed:border-blue-600 aria-pressed:text-blue-700 dark:aria-pressed:text-blue-300">
                     {t("allCities")} ({fmt.number(data.length, 0)})
