@@ -42,6 +42,20 @@ export default function SettingPage() {
             headerIcon="settings"
         >
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 py-1.5 sm:py-2">
+                <section className="relative mb-3 overflow-hidden rounded-2xl border border-sky-200/70 bg-gradient-to-r from-sky-50 via-white to-violet-50 px-3.5 py-3 shadow-[0_5px_18px_rgba(59,130,246,0.06)] dark:border-sky-400/15 dark:from-[#122b43] dark:via-[#142238] dark:to-[#211d3b] sm:mb-4 sm:px-4">
+                    <div className="pointer-events-none absolute -end-8 -top-12 size-32 rounded-full bg-sky-200/40 blur-2xl dark:bg-sky-400/10" />
+                    <div className="pointer-events-none absolute -bottom-12 start-1/3 size-28 rounded-full bg-violet-200/40 blur-2xl dark:bg-violet-400/10" />
+                    <div className="relative flex min-w-0 items-center gap-3">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md shadow-blue-600/20">
+                            <CloudSun size={20} strokeWidth={1.8} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                            <p className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">{t("Make SkyCast yours", "اسکای‌کست رو برای خودت تنظیم کن")}</p>
+                            <p className="mt-0.5 text-[11px] leading-5 text-slate-600 dark:text-slate-300 sm:text-xs">{t("A few thoughtful settings for a better experience.", "چند تنظیم ساده برای تجربه‌ای بهتر و شخصی‌تر.")}</p>
+                        </div>
+                        <span className="hidden rounded-full border border-white/80 bg-white/70 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-sky-700 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-sky-200 sm:inline-flex">SKYCAST</span>
+                    </div>
+                </section>
                 <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")}
                     className="sticky top-2 z-30 mb-3 rounded-2xl border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_6px_20px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-[#30435e] dark:bg-[#111f33]/95 sm:mb-4 sm:p-2">
                     <div className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -66,7 +80,7 @@ export default function SettingPage() {
 
                 <main className="min-w-0">
                     <header className="mb-2 flex min-w-0 items-center gap-2.5 px-1 pb-1.5 sm:mb-3 sm:pb-2">
-                        <div className={`grid size-9 shrink-0 place-items-center rounded-xl shadow-sm ${tone.icon}`}
+                        <div className={`grid size-9 shrink-0 place-items-center rounded-xl shadow-sm ${tone.icon}`}>
                             <ActiveIcon size={18} strokeWidth={1.9} />
                         </div>
                         <div className="min-w-0">
