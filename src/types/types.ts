@@ -108,6 +108,7 @@ export interface MainLayoutProps {
   searchQuery?: string | undefined;
   setSearchQuery?: ((value: string) => void) | undefined;
   handleSearch?: (() => void) | undefined;
+  onOpenCitySearch?: (() => void) | undefined;
   headerTitle?: string;
   headerSubtitle?: string;
   headerMeta?: string;
@@ -118,6 +119,7 @@ export interface HeaderProps {
   searchQuery: string | undefined;
   setSearchQuery: ((value: string) => void) | undefined;
   handleSearch: (() => void) | undefined;
+  onOpenCitySearch?: (() => void) | undefined;
   headerTitle?: string;
   headerSubtitle?: string;
   headerMeta?: string;
