@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
-import { Camera, Check, CloudSun, ShieldCheck, Sparkles, UserRound } from "lucide-react";
+import { Camera, Check, ShieldCheck, UserRound } from "lucide-react";
 import AccountControls from "@/components/account/AccountControls";
 import { authClient } from "@/lib/auth-client";
 import { field, Notice, Panel, primary, secondary, useSettings } from "./Shared";
@@ -12,7 +12,7 @@ async function photoData(file: File) {
     canvas.width = canvas.height = 256;
     const context = canvas.getContext("2d");
     if (context) {
-        context.fillStyle = "#eaf2ff";
+        context.fillStyle = "#f1f5f9";
         context.fillRect(0, 0, 256, 256);
         const scale = Math.min(256 / image.width, 256 / image.height);
         const width = image.width * scale;
@@ -20,7 +20,7 @@ async function photoData(file: File) {
         context.drawImage(image, (256 - width) / 2, (256 - height) / 2, width, height);
     }
     image.close();
-    return canvas.toDataURL("image/jpeg", .88);
+    return canvas.toDataURL("image/jpeg", .9);
 }
 
 export default function Profile() {
@@ -51,50 +51,37 @@ export default function Profile() {
 
     return (
         <>
-            <section className="relative isolate min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(15,35,70,0.05)] dark:border-[#263b55] dark:bg-[#111f33] dark:shadow-none sm:rounded-[24px]">
-                <div className="relative isolate overflow-hidden bg-[#102744] px-4 py-5 text-white sm:px-7 sm:py-7">
-                    <Image src="/images/mountain.png" alt="" fill sizes="100vw" quality={90} className="-z-30 object-cover object-[center_72%]" />
-                    <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#08182d]/95 via-[#12345a]/85 to-[#1d4d7a]/65" />
-                    <div className="absolute -end-5 -bottom-8 -z-10 text-white/[0.08]"><CloudSun size={132} strokeWidth={0.8} /></div>
-
-                    <div className="relative flex min-w-0 flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:gap-5 sm:text-start">
-                        <div className="relative size-[88px] shrink-0 rounded-full bg-white/15 p-1 shadow-xl shadow-black/20 ring-1 ring-white/35 backdrop-blur-sm sm:size-[96px]">
-                            <div className="grid size-full place-items-center overflow-hidden rounded-full bg-[#dbeafe] text-2xl font-semibold text-[#17406b]">
-                                {image
-                                    ? <Image unoptimized src={image} alt={t("Profile photo", "عکس پروفایل")} width={256} height={256} className="size-full rounded-full object-cover object-center" />
-                                    : user ? user.name.slice(0, 1).toUpperCase() : <UserRound size={34} />}
-                            </div>
-                            {!user && <span className="absolute bottom-0 end-0 grid size-7 place-items-center rounded-full border-2 border-[#17395d] bg-sky-300 text-[#08213c]"><Sparkles size={13} /></span>}
+            <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-[#2d4058] dark:bg-[#111f33]">
+                <div className="flex min-w-0 flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
+                    <div className="size-[76px] shrink-0 overflow-hidden rounded-full border border-slate-200 bg-slate-100 dark:border-[#40536c] dark:bg-[#1b2b40] sm:size-[84px]">
+                        {image
+                            ? <Image unoptimized src={image} alt={t("Profile photo", "عکس پروفایل")} width={256} height={256} className="size-full rounded-full object-contain" />
+                            : user ? <span className="grid size-full place-items-center text-2xl font-semibold text-slate-600 dark:text-slate-200">{user.name.slice(0, 1).toUpperCase()}</span>
+                                : <span className="grid size-full place-items-center text-slate-400 dark:text-slate-400"><UserRound size={30} strokeWidth={1.6} /></span>}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                        <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{t("Your profile", "پروفایل شما")}</span>
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-medium text-slate-600 dark:border-[#344963] dark:bg-[#18283d] dark:text-slate-300">
+                                <span className={user ? "size-1.5 rounded-full bg-emerald-500" : "size-1.5 rounded-full bg-slate-400"} />
+                                {user ? t("Signed in", "واردشده") : t("Guest mode", "حالت مهمان")}
+                            </span>
                         </div>
-
-                        <div className="min-w-0 flex-1">
-                            <div className="mb-2 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-sky-200">{t("Your profile", "پروفایل شما")}</span>
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-blue-50 backdrop-blur">
-                                    <span className={user ? "size-1.5 rounded-full bg-emerald-300" : "size-1.5 rounded-full bg-sky-300"} />
-                                    {user ? t("Signed in", "واردشده") : t("Guest mode", "حالت مهمان")}
-                                </span>
-                            </div>
-                            <h2 className="wrap-anywhere text-xl font-semibold tracking-tight sm:text-2xl">{settings.name}</h2>
-                            <p className="mx-auto mt-1.5 max-w-lg truncate text-xs leading-5 text-blue-100/85 sm:mx-0 sm:text-sm">
-                                {user?.email || t("Your preferences are saved in this browser.", "تنظیماتت در همین مرورگر ذخیره می‌شن.")}
-                            </p>
-                        </div>
-                        <div className="hidden shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/10 px-3 py-2 text-xs font-medium text-blue-50 backdrop-blur sm:flex">
-                            <ShieldCheck size={15} className="text-sky-200" />
-                            {user ? t("Personal account", "حساب شخصی") : t("Browser profile", "پروفایل مرورگر")}
-                        </div>
+                        <h2 className="wrap-anywhere text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-xl">{settings.name}</h2>
+                        <p className="mt-1 truncate text-sm text-slate-500 dark:text-slate-400">
+                            {user?.email || t("Your preferences are saved in this browser.", "تنظیماتت در همین مرورگر ذخیره می‌شن.")}
+                        </p>
+                    </div>
+                    <div className="hidden shrink-0 items-center gap-2 text-xs text-slate-500 dark:text-slate-400 sm:flex">
+                        <ShieldCheck size={16} strokeWidth={1.7} />
+                        {user ? t("Personal account", "حساب شخصی") : t("Browser profile", "پروفایل مرورگر")}
                     </div>
                 </div>
-
-                <div className="bg-white px-4 py-4 dark:bg-[#111f33] sm:px-7 sm:py-5">
+                <div className="border-t border-slate-100 px-4 py-4 dark:border-[#293c54] sm:px-5">
                     {!user && (
-                        <div className="mb-4 flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/80 px-3.5 py-3 dark:border-blue-400/15 dark:bg-blue-400/[0.07] sm:px-4">
-                            <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl bg-white text-blue-600 shadow-sm dark:bg-blue-400/10 dark:text-blue-300"><Sparkles size={16} /></span>
-                            <div className="min-w-0">
-                                <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{t("You’re using SkyCast as a guest", "الان به‌عنوان مهمان از اسکای‌کست استفاده می‌کنی")}</p>
-                                <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">{t("Create an account to keep your profile and preferences with you when you sign in again.", "حساب بساز تا پروفایل و ترجیحاتت با ورود دوباره همراهت بمونن.")}</p>
-                            </div>
+                        <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 dark:border-[#344963] dark:bg-[#17263b]">
+                            <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{t("You’re using SkyCast as a guest", "الان به‌عنوان مهمان از اسکای‌کست استفاده می‌کنی")}</p>
+                            <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{t("Create an account to keep your profile and preferences when you sign in again.", "حساب بساز تا پروفایل و ترجیحاتت با ورود دوباره همراهت بمونن.")}</p>
                         </div>
                     )}
                     <AccountControls />
@@ -102,18 +89,18 @@ export default function Profile() {
             </section>
 
             <Panel title={t("Personal information", "اطلاعات شخصی")}
-                description={!user ? t("Sign in to add a photo, username and contact details.", "برای افزودن عکس، نام کاربری و اطلاعات تماس وارد شوید.") : t("Keep your account details and profile photo up to date.", "اطلاعات حساب و عکس پروفایلت رو به‌روز نگه دار.")}>
+                description={!user ? t("Your display name is saved in this browser. Sign in to manage contact details and a profile photo.", "نام نمایشی در همین مرورگر ذخیره می‌شه. برای مدیریت اطلاعات تماس و عکس پروفایل وارد شو.") : t("Manage the details connected to your SkyCast account.", "اطلاعات متصل به حساب اسکای‌کست رو مدیریت کن.")}>
                 <form onSubmit={save} className="space-y-4 sm:space-y-5">
                     {user && (
-                        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3 dark:border-[#2a405b] dark:bg-[#16283e]">
-                            <div className="size-12 shrink-0 overflow-hidden rounded-full bg-blue-100 ring-2 ring-white shadow-sm dark:bg-[#263f5e] dark:ring-[#1c3049]">
+                        <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-[#344963] dark:bg-[#17263b] sm:flex-row sm:items-center sm:p-3.5">
+                            <div className="size-11 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-slate-100 dark:border-[#40536c] dark:bg-[#1b2b40]">
                                 {image
-                                    ? <Image unoptimized src={image} alt="" width={48} height={48} className="size-full rounded-full object-cover" />
-                                    : <span className="grid size-full place-items-center text-lg font-semibold text-blue-700 dark:text-blue-200">{user.name.slice(0, 1).toUpperCase()}</span>}
+                                    ? <Image unoptimized src={image} alt="" width={48} height={48} className="size-full rounded-full object-contain" />
+                                    : <span className="grid size-full place-items-center text-base font-semibold text-slate-600 dark:text-slate-200">{user.name.slice(0, 1).toUpperCase()}</span>}
                             </div>
                             <div className="min-w-0 flex-1">
-                                <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{t("Profile photo", "عکس پروفایل")}</p>
-                                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t("Square images work best. JPG, PNG or WebP · up to 5 MB.", "عکس مربعی بهتر نمایش داده می‌شه. JPG، PNG یا WebP · حداکثر ۵ مگابایت")}</p>
+                                <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{t("Profile photo", "عکس پروفایل")}</p>
+                                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t("JPG, PNG or WebP · up to 5 MB", "JPG، PNG یا WebP · حداکثر ۵ مگابایت")}</p>
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
                                 <label className={secondary + " relative cursor-pointer overflow-hidden focus-within:ring-2 focus-within:ring-blue-500/30"}>
@@ -126,12 +113,12 @@ export default function Profile() {
                                             setBusy(true);
                                             try {
                                                 setImage(await photoData(file));
-                                                setNotice(t("Save changes to apply.", "برای اعمال تغییرات ذخیره کنید."));
-                                            } catch { setNotice(t("Choose a JPG, PNG or WebP under 5 MB.", "یک تصویر JPG، PNG یا WebP زیر ۵ مگابایت انتخاب کنید.")); }
+                                                setNotice(t("Save changes to apply.", "برای اعمال تغییرات ذخیره کن."));
+                                            } catch { setNotice(t("Choose a JPG, PNG or WebP under 5 MB.", "یک تصویر JPG، PNG یا WebP زیر ۵ مگابایت انتخاب کن.")); }
                                             finally { setBusy(false); }
                                         }} />
                                 </label>
-                                {image && <button type="button" className="rounded-xl px-2 py-2 text-xs font-medium text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-rose-400/10 dark:hover:text-rose-300" onClick={() => setImage(null)}>{t("Remove", "حذف")}</button>}
+                                {image && <button type="button" className="rounded-lg px-2.5 py-2 text-xs font-medium text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-rose-400/10 dark:hover:text-rose-300" onClick={() => setImage(null)}>{t("Remove", "حذف")}</button>}
                             </div>
                         </div>
                     )}
