@@ -36,11 +36,28 @@ function validateCoordinates(latitude: number, longitude: number) {
     }
 }
 
+function getGeocodingLanguage(query: string): string {
+    // The query itself is matched against Open-Meteo's multilingual global gazetteer.
+    // This setting controls the language of returned place names when translations exist.
+    if (/[پچژگکی]/u.test(query)) return "fa";
+    if (/\p{Script=Arabic}/u.test(query)) return "ar";
+    if (/\p{Script=Cyrillic}/u.test(query)) return "ru";
+    if (/\p{Script=Japanese}/u.test(query)) return "ja";
+    if (/\p{Script=Han}/u.test(query)) return "zh";
+    if (/\p{Script=Hangul}/u.test(query)) return "ko";
+    if (/\p{Script=Greek}/u.test(query)) return "el";
+    if (/\p{Script=Hebrew}/u.test(query)) return "he";
+    if (/\p{Script=Devanagari}/u.test(query)) return "hi";
+    if (/\p{Script=Thai}/u.test(query)) return "th";
+
+    return "en";
+}
+
 export async function searchCities(city: string): Promise<City[]> {
     const query = city.trim();
     if (!query) return [];
 
-    const language = /[\\u0600-\\u06FF]/.test(query) ? "fa" : "en";
+    const language = getGeocodingLanguage(query);
     const response = await fetch(
         `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=${language}&format=json`,
         { signal: AbortSignal.timeout(15000) }
