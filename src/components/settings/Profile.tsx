@@ -1,5 +1,5 @@
 ﻿import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Camera, Check, CloudSun, ShieldCheck, Sparkles, UserRound } from "lucide-react";
 import AccountControls from "@/components/account/AccountControls";
 import { authClient } from "@/lib/auth-client";
@@ -10,8 +10,15 @@ async function photoData(file: File) {
     const image = await createImageBitmap(file);
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 192;
-    const size = Math.min(image.width, image.height);
-    canvas.getContext("2d")?.drawImage(image, (image.width - size) / 2, (image.height - size) / 2, size, size, 0, 0, 192, 192);
+    const context = canvas.getContext("2d");
+    if (context) {
+        context.fillStyle = "#eaf2ff";
+        context.fillRect(0, 0, 192, 192);
+        const scale = Math.min(192 / image.width, 192 / image.height);
+        const width = image.width * scale;
+        const height = image.height * scale;
+        context.drawImage(image, (192 - width) / 2, (192 - height) / 2, width, height);
+    }
     image.close();
     return canvas.toDataURL("image/jpeg", .85);
 }
@@ -20,6 +27,10 @@ export default function Profile() {
     const { user, settings, change, t, notice, setNotice } = useSettings();
     const [image, setImage] = useState(user?.image ?? null);
     const [busy, setBusy] = useState(false);
+
+    useEffect(() => {
+        setImage(user?.image ?? null);
+    }, [user?.image]);
 
     async function save(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -47,8 +58,8 @@ export default function Profile() {
                     <div className="absolute inset-0 -z-20 bg-linear-to-r from-[#08182d]/95 via-[#12345a]/80 to-[#1d4d7a]/45" />
                     <div className="absolute bottom-5 end-8 -z-10 text-white/10"><CloudSun size={108} strokeWidth={0.8} /></div>
                     <div className="relative flex min-w-0 flex-wrap items-center gap-3 sm:gap-5">
-                        <div className="relative grid size-[76px] shrink-0 place-items-center overflow-hidden rounded-[26px] border-0 bg-white/15 text-2xl font-semibold shadow-xl shadow-black/15 backdrop-blur-md sm:size-[88px] sm:rounded-[30px]">
-                            {image ? <Image unoptimized src={image} alt="" width={88} height={88} className="size-full object-cover" /> : user ? user.name.slice(0, 1).toUpperCase() : <UserRound size={34} />}
+                        <div className="relative grid size-[84px] shrink-0 place-items-center overflow-hidden rounded-full border-4 border-white/35 bg-white/15 text-2xl font-semibold shadow-xl shadow-black/20 ring-4 ring-white/10 backdrop-blur-md sm:size-[96px]">
+                            {image ? <Image unoptimized src={image} alt="" width={88} height={88} className="size-full rounded-full object-contain" /> : user ? user.name.slice(0, 1).toUpperCase() : <UserRound size={34} />}
                             {!user && <span className="absolute -bottom-0.5 -end-0.5 grid size-6 place-items-center rounded-full border-0 bg-sky-400 text-[#08213c]"><Sparkles size={12} /></span>}
                         </div>
                         <div className="min-w-0 flex-1">
@@ -87,7 +98,10 @@ export default function Profile() {
                 description={!user ? t("Sign in to add a photo, username and contact details.", "برای افزودن عکس، نام کاربری و اطلاعات تماس وارد شوید.") : undefined}>
                 <form onSubmit={save} className="space-y-5">
                     {user && (
-                        <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-3 dark:border-[#2a405b] dark:bg-[#182a41]/70">
+                            <div className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white bg-blue-100 text-sm font-semibold text-blue-700 shadow-sm dark:border-[#344963] dark:bg-[#263b57] dark:text-blue-200">
+                                {image ? <Image unoptimized src={image} alt="" width={44} height={44} className="size-full rounded-full object-contain" /> : user.name.slice(0, 1).toUpperCase()}
+                            </div>
                             <label className={secondary + " relative cursor-pointer overflow-hidden focus-within:ring-2"}>
                                 <Camera size={16} />{t("Upload photo", "انتخاب تصویر")}
                                 <input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy}
