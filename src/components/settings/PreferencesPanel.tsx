@@ -38,8 +38,8 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
     return (
         <>
             <Panel title={t("General preferences", "تنظیمات عمومی")} description={t("Changes are applied immediately on this browser.", "تغییرات بلافاصله در این مرورگر اعمال می‌شوند.")}>
-                <Row title={t("Theme", "ظاهر")}><ThemeSwitch /></Row>
-                <Row title={t("Language", "زبان")}>
+                <Row title={t("Theme", "ظاهر")} text={t("Choose how SkyCast looks.", "حالت ظاهری اسکای‌کست را انتخاب کن.")}><ThemeSwitch /></Row>
+                <Row title={t("Language", "زبان")} text={t("Set the language used across the app.", "زبان نمایش بخش‌های مختلف برنامه را انتخاب کن.")}>
                     <select
                         className={select}
                         aria-label={t("Language", "زبان")}
@@ -55,12 +55,12 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                         <option value="fa">فارسی</option>
                     </select>
                 </Row>
-                <Row title={t("Units", "واحد اندازه‌گیری")}>
+                <Row title={t("Units", "واحد اندازه‌گیری")} text={t("Choose how weather measurements are displayed.", "واحد نمایش دما، سرعت باد و بارش را انتخاب کن.")}>
                     <select className={select} aria-label={t("Units", "واحد اندازه‌گیری")} value={settings.units} onChange={e => change({ units: e.target.value === "metric" ? "metric" : "imperial" })}>
                         <option value="metric">°C · km/h · mm</option><option value="imperial">°F · mph · in</option>
                     </select>
                 </Row>
-                <Row title={t("Time format", "قالب ساعت")}>
+                <Row title={t("Time format", "قالب ساعت")} text={t("Choose between 12-hour and 24-hour time.", "نحوه نمایش ساعت را بین حالت ۱۲ و ۲۴ ساعته انتخاب کن.")}>
                     <select className={select} aria-label={t("Time format", "قالب ساعت")} value={settings.clock} onChange={e => change({ clock: e.target.value === "12" ? "12" : "24" })}>
                         <option value="12">{t("1:30 PM", "۱:۳۰ ب.ظ")}</option><option value="24">{t("13:30", "۱۳:۳۰")}</option>
                     </select>
