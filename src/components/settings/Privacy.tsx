@@ -4,8 +4,6 @@ import { storageKey } from "@/components/account/AccountProvider";
 import { getLogins } from "./Sessions";
 import { Notice, Panel, Row, secondary, Toggle, useSettings } from "./Shared";
 
-const group = "rounded-xl border border-slate-200/80 bg-slate-50/35 px-1.5 py-1 dark:border-[#2d4058] dark:bg-[#0d1b2d]/35";
-
 export default function Privacy() {
     const { user, settings, change, t, notice, setNotice } = useSettings();
     const [busy, setBusy] = useState(false);
@@ -49,25 +47,17 @@ export default function Privacy() {
 
     return (
         <Panel title={t("Privacy & data", "حریم خصوصی و داده‌ها")} description={t("These controls apply to this profile on this browser. Manage identity and contact information in Account.", "این موارد مربوط به این پروفایل در همین مرورگر است. اطلاعات فردی در بخش حساب کاربری ویرایش می‌شود.")}>
-            <div className={group}>
-                <Toggle title={t("Search history", "تاریخچه جست‌وجو")} text={t("Remember the last five places opened in Cities. Turning this off pauses history without deleting it.", "پنج مکان اخیر در شهرها حفظ می‌شود. خاموش کردن، ثبت را متوقف می‌کند و سابقه را پاک نمی‌کند.")}
-                    checked={settings.history} onChange={history => change({ history })} />
-            </div>
-            <div className={group}>
-                <Row title={t("Recent places", "مکان‌های اخیر")}>
-                    <button className={secondary} onClick={() => clear(true)}><Trash2 size={15} />{t("Clear history", "پاک کردن تاریخچه")}</button>
-                </Row>
-            </div>
-            <div className={group}>
-                <Row title={t("Saved cities", "شهرهای ذخیره‌شده")} text={t("Includes favorites and cached forecasts.", "شامل علاقه‌مندی‌ها و پیش‌بینی‌های ذخیره‌شده.")}>
-                    <button className={secondary} onClick={() => clear(false)}>{t("Clear cities", "پاک کردن شهرها")}</button>
-                </Row>
-            </div>
-            <div className={group}>
-                <Row title={t("Download your data", "دریافت اطلاعات شخصی")} text={t("JSON file with profile, login history and local weather data. No credentials or session tokens.", "فایل JSON شامل پروفایل، سابقه ورود و داده‌های محلی، بدون رمز و توکن ورود.")}>
-                    <button className={secondary} disabled={busy} onClick={download}><Download size={15} />{t("Export JSON", "خروجی JSON")}</button>
-                </Row>
-            </div>
+            <Toggle title={t("Search history", "تاریخچه جست‌وجو")} text={t("Remember the last five places opened in Cities. Turning this off pauses history without deleting it.", "پنج مکان اخیر در شهرها حفظ می‌شود. خاموش کردن، ثبت را متوقف می‌کند و سابقه را پاک نمی‌کند.")}
+                checked={settings.history} onChange={history => change({ history })} />
+            <Row title={t("Recent places", "مکان‌های اخیر")}>
+                <button className={secondary} onClick={() => clear(true)}><Trash2 size={15} />{t("Clear history", "پاک کردن تاریخچه")}</button>
+            </Row>
+            <Row title={t("Saved cities", "شهرهای ذخیره‌شده")} text={t("Includes favorites and cached forecasts.", "شامل علاقه‌مندی‌ها و پیش‌بینی‌های ذخیره‌شده.")}>
+                <button className={secondary} onClick={() => clear(false)}>{t("Clear cities", "پاک کردن شهرها")}</button>
+            </Row>
+            <Row title={t("Download your data", "دریافت اطلاعات شخصی")} text={t("JSON file with profile, login history and local weather data. No credentials or session tokens.", "فایل JSON شامل پروفایل، سابقه ورود و داده‌های محلی، بدون رمز و توکن ورود.")}>
+                <button className={secondary} disabled={busy} onClick={download}><Download size={15} />{t("Export JSON", "خروجی JSON")}</button>
+            </Row>
             <Notice>{notice}</Notice>
         </Panel>
     );
