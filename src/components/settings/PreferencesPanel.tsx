@@ -34,12 +34,12 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
         return () => { active = false; clearTimeout(timer); };
     }, [query]);
 
-    const select = "w-full max-w-full rounded-xl border border-slate-200 bg-white p-2 text-sm text-slate-800 outline-none transition hover:border-slate-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/10 dark:border-[#344963] dark:bg-[#0b1729] dark:text-slate-100 dark:hover:border-[#496486] dark:focus:border-blue-400";
+    const select = "w-full max-w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition hover:border-blue-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-[#344963] dark:bg-[#0d1b2d] dark:text-slate-100 dark:hover:border-[#526985] dark:focus:border-blue-400";
     return (
         <>
-            <Panel title={t("Preferences", "ترجیحات")} description={t("Changes are applied immediately on this browser.", "تغییرات بلافاصله در این مرورگر اعمال می‌شوند.")}>
-                <Row title={t("Theme", "ظاهر")}><ThemeSwitch /></Row>
-                <Row title={t("Language", "زبان")}>
+            <Panel title={t("General preferences", "تنظیمات عمومی")} description={t("Changes are applied immediately on this browser.", "تغییرات بلافاصله در این مرورگر اعمال می‌شوند.")}>
+                <Row title={t("Theme", "ظاهر")} text={t("Choose how SkyCast looks.", "حالت ظاهری اسکای‌کست را انتخاب کن.")}><ThemeSwitch /></Row>
+                <Row title={t("Language", "زبان")} text={t("Set the language used across the app.", "زبان نمایش بخش‌های مختلف برنامه را انتخاب کن.")}>
                     <select
                         className={select}
                         aria-label={t("Language", "زبان")}
@@ -55,12 +55,12 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                         <option value="fa">فارسی</option>
                     </select>
                 </Row>
-                <Row title={t("Units", "واحد اندازه‌گیری")}>
+                <Row title={t("Units", "واحد اندازه‌گیری")} text={t("Choose how weather measurements are displayed.", "واحد نمایش دما، سرعت باد و بارش را انتخاب کن.")}>
                     <select className={select} aria-label={t("Units", "واحد اندازه‌گیری")} value={settings.units} onChange={e => change({ units: e.target.value === "metric" ? "metric" : "imperial" })}>
                         <option value="metric">°C · km/h · mm</option><option value="imperial">°F · mph · in</option>
                     </select>
                 </Row>
-                <Row title={t("Time format", "قالب ساعت")}>
+                <Row title={t("Time format", "قالب ساعت")} text={t("Choose between 12-hour and 24-hour time.", "نحوه نمایش ساعت را بین حالت ۱۲ و ۲۴ ساعته انتخاب کن.")}>
                     <select className={select} aria-label={t("Time format", "قالب ساعت")} value={settings.clock} onChange={e => change({ clock: e.target.value === "12" ? "12" : "24" })}>
                         <option value="12">{t("1:30 PM", "۱:۳۰ ب.ظ")}</option><option value="24">{t("13:30", "۱۳:۳۰")}</option>
                     </select>
@@ -68,7 +68,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                 <Notice>{notice}</Notice>
             </Panel>
             <Panel title={t("Home city & map", "شهر پیش‌فرض و نقشه")} description={t("Dashboard and Maps start in ", "داشبورد و نقشه با این شهر باز می‌شوند: ") + settings.home.name + ", " + settings.home.country}>
-                <label className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 transition focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-500/10 dark:border-[#344963] dark:bg-[#0b1729] dark:hover:border-[#496486] dark:focus-within:border-blue-400 dark:focus-within:ring-blue-400/15">
+                <label className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 transition focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-500/10 dark:border-[#344963] dark:bg-[#0b1729] dark:hover:border-[#496486] dark:focus-within:border-blue-400 dark:focus-within:ring-blue-400/15">
                     <Search size={17} className="text-blue-600" />
                     <input className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 caret-blue-600 selection:bg-blue-200 selection:text-slate-950 placeholder:text-slate-400 focus-visible:outline-none dark:text-[#e6efff] dark:caret-blue-300 dark:selection:bg-blue-500/35 dark:selection:text-white dark:placeholder:text-[#8296b2] dark:[color-scheme:dark]" aria-label={t("Home city", "شهر پیش‌فرض")} value={query} placeholder={t("Find another city", "جست‌وجوی شهر")}
                         onChange={e => {
@@ -84,12 +84,12 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                         {city.name}, {city.country} · {fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}
                     </button>)}
                 </div>
-                <Row title={t("Map reading", "شاخص نقشه")}>
+                <Row title={t("Map reading", "شاخص نقشه")} text={t("Choose which weather layer appears on the map.", "مشخص کن روی نقشه کدام شاخص آب‌وهوا نمایش داده شود.")}>
                     <select aria-label={t("Map reading", "شاخص نقشه")} className={select} value={settings.metric} onChange={e => change({ metric: e.target.value as Metric })}>
                         {Object.entries(metrics).map(([id, value], i) => <option key={id} value={id}>{t(value.title, ["دما", "رطوبت", "باد"][i])}</option>)}
                     </select>
                 </Row>
-                <Row title={t("Starting view", "نمای اولیه")}>
+                <Row title={t("Starting view", "نمای اولیه")} text={t("Set how closely the map is zoomed when it opens.", "میزان بزرگ‌نمایی نقشه هنگام باز شدن را انتخاب کن.")}>
                     <select aria-label={t("Starting view", "نمای اولیه")} className={select} value={settings.zoom} onChange={e => change({ zoom: Number(e.target.value) })}>
                         <option value={5}>{t("Region", "منطقه")}</option><option value={9}>{t("City", "شهر")}</option><option value={13}>{t("District", "محله")}</option>
                     </select>
