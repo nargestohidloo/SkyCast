@@ -1,15 +1,10 @@
 import { Trash2 } from "lucide-react";
-import { useState } from "react";
 import { storageKey } from "@/components/account/AccountProvider";
 import { Notice, Panel, Row, secondary, Toggle, useSettings } from "./Shared";
 
 export default function Privacy() {
     const { user, settings, change, t, notice, setNotice } = useSettings();
     const key = (name: string) => storageKey(name, user?.id);
-    function read(name: string) {
-        return JSON.parse(localStorage.getItem(key(name)) ?? "[]");
-    }
-
     function clear(history: boolean) {
         const question = history ? t("Clear recent searches?", "تاریخچه جست‌وجو پاک شود؟") :
             t("Remove all saved cities and favorites from this browser?", "همه شهرهای ذخیره‌شده و محبوب این مرورگر حذف شوند؟");
