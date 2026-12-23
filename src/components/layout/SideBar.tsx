@@ -37,7 +37,7 @@ export default function SideBar() {
                         />
                     </span>
                     <span className="flex min-w-0 flex-col gap-1">
-                        <span className="text-[19px] font-bold leading-tight tracking-tight text-blue-950 dark:text-slate-100">{locale === "fa" ? "اسکایکست" : "SkyCast"}</span>
+                        <span className="text-[19px] font-bold leading-tight tracking-tight text-blue-950 dark:text-slate-100">{locale === "fa" ? "اسکای کست" : "SkyCast"}</span>
                         <span className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{t("tagline")}</span>
                     </span>
                 </Link>
