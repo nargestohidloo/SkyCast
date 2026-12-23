@@ -18,11 +18,13 @@ export default function CityCard({ item, favorite, onSelectCity, onToggle, onRem
     const fmt = useWeatherFormat();
     const { t, locale } = useLocale();
     const { city, current, daily } = item;
+    const cityName = locale === "fa" && city.name === "Tehran" ? "تهران" : city.name;
+    const countryName = locale === "fa" && city.country === "Iran" ? "ایران" : city.country;
     return (
         <article className="relative rounded-2xl border border-[#cbdcf1] bg-[#f5f8fe] shadow-[0_8px_24px_rgba(41,76,122,0.10)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bbce5] hover:bg-white hover:shadow-[0_16px_34px_rgba(41,76,122,0.16)] dark:border-[#344b66] dark:bg-[#17283d] dark:hover:border-[#52739b] dark:hover:bg-[#1b3049]">
             <button onClick={() => onSelectCity(city)} className="block w-full rounded-2xl p-4 text-start">
-                <span className="block truncate pe-20 text-lg font-semibold">{city.name}</span>
-                <span className="block truncate pe-20 text-sm text-slate-500">{city.country}</span>
+                <span className="block truncate pe-20 text-lg font-semibold">{cityName}</span>
+                <span className="block truncate pe-20 text-sm text-slate-500">{countryName}</span>
                 <span className="block text-xs text-slate-500">{new Date(current.time).toLocaleDateString(fmt.locale, { year: "numeric", month: "short", day: "numeric" }) + " " + fmt.time(current.time)} {t("local")}</span>
                 <span className="my-3 flex items-center justify-between gap-2">
                     <span>
