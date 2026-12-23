@@ -40,8 +40,9 @@ export async function searchCities(city: string): Promise<City[]> {
     const query = city.trim();
     if (!query) return [];
 
+    const language = /[\\u0600-\\u06FF]/.test(query) ? "fa" : "en";
     const response = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=en&format=json`,
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=${language}&format=json`,
         { signal: AbortSignal.timeout(15000) }
     );
 

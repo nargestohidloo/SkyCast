@@ -1,5 +1,6 @@
 
 "use client";
+import { useEffect, useRef } from "react";
 import { MapPin, Wind, Droplets, Sunrise, Sunset, Search, CloudSun } from "lucide-react";
 import Link from "next/link";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
@@ -78,6 +79,20 @@ export default function CurrentWeather({
     //     );
     const fmt = useWeatherFormat();
     const { t, text, locale } = useLocale();
+    const citySearchRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!isCityModalOpen) return;
+
+        const closeOnOutsideClick = (event: PointerEvent) => {
+            if (event.target instanceof Node && !citySearchRef.current?.contains(event.target)) {
+                setIsCityModalOpen?.(false);
+            }
+        };
+
+        document.addEventListener("pointerdown", closeOnOutsideClick);
+        return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
+    }, [isCityModalOpen, setIsCityModalOpen]);
     const isToday = selectedDay === 0;                                                                       
     const selectedDate = daily?.time[selectedDay];
 
@@ -213,16 +228,19 @@ export default function CurrentWeather({
                     </div>
                 </div>
 
-                <button
-                    onClick={() => setIsCityModalOpen?.(!isCityModalOpen)}
-                    className="flex shrink-0 items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-2 text-[11px] text-blue-600 transition hover:bg-blue-100 sm:px-4 sm:text-xs"
-                >
-                    <MapPin size={15} />
-                    {t("changeCity")}
-                </button>
+                <div ref={citySearchRef} className="relative shrink-0">
+                    <button
+                        type="button"
+                        aria-expanded={Boolean(isCityModalOpen)}
+                        onClick={() => setIsCityModalOpen?.(!isCityModalOpen)}
+                        className="flex shrink-0 items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-2 text-[11px] text-blue-600 transition hover:bg-blue-100 sm:px-4 sm:text-xs"
+                    >
+                        <MapPin size={15} />
+                        {t("changeCity")}
+                    </button>
 
-                {isCityModalOpen && (
-                    <div className="absolute end-4 top-[75px] z-20 flex w-[calc(100%-2rem)] items-center gap-2 rounded-xl border border-slate-100 bg-white p-2 text-[12px] shadow-lg sm:end-6 sm:w-auto">
+                    {isCityModalOpen && (
+                    <div className="absolute end-0 top-full z-40 mt-2 flex w-[min(320px,calc(100vw-2.5rem))] items-center gap-2 rounded-xl border border-slate-100 bg-white p-2 text-[12px] shadow-xl sm:w-80">
                         <input
                             className="min-w-0 flex-1 outline-none"
                             value={searchQuery}
@@ -244,7 +262,8 @@ export default function CurrentWeather({
                             <Search size={16} strokeWidth={2.2} />
                         </button>
                     </div>
-                )}
+                    )}
+                </div>
 
             </div>
 
