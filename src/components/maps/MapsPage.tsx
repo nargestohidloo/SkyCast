@@ -182,7 +182,7 @@ export default function MapsPage() {
                 <div className="grid items-stretch gap-3 xl:grid-cols-[minmax(0,1fr)_280px]">
                     <WeatherMap city={city} label={label} zoom={settings.zoom} onSelect={selectCity}
                         onHome={() => selectCity({ ...settings.home })} />
-                    <aside aria-live="polite" className="maps-info-rail grid min-h-0 content-start gap-3 xl:h-[65dvh] xl:grid-rows-[auto_minmax(0,1fr)] xl:overflow-hidden">
+                    <aside aria-live="polite" className="maps-info-rail grid min-h-0 content-start gap-3 xl:h-[65dvh] xl:grid-rows-[auto_auto] xl:overflow-y-auto xl:pe-1">
                         <div className="maps-weather-card relative isolate flex flex-col justify-start overflow-hidden rounded-[22px] border border-[#d8e5f4] bg-gradient-to-br from-white via-white to-[#f0f6ff] p-3 text-[#172b46] shadow-[0_8px_22px_rgba(33,75,130,0.06)] sm:p-3.5 dark:border-[#304762] dark:bg-gradient-to-br dark:from-[#1b2c43] dark:via-[#17263a] dark:to-[#142238] dark:text-[#edf4ff] dark:shadow-black/25">
                             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 size-44 rounded-full bg-sky-400/15 blur-2xl dark:bg-blue-400/15" />
                             <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-8 -z-10 size-36 rounded-full bg-indigo-400/10 blur-2xl dark:bg-indigo-400/10" />
@@ -222,12 +222,12 @@ export default function MapsPage() {
                             )}
                         </div>
                         {current && data && (
-                            <div className="maps-conditions-card flex min-h-0 flex-col justify-center rounded-[20px] border border-[#dce6f1] bg-white px-3 py-2.5 shadow-[0_6px_18px_rgba(33,62,99,0.04)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
+                            <div className="maps-conditions-card flex min-h-0 flex-col justify-start rounded-[20px] border border-[#dce6f1] bg-white px-3 py-2.5 shadow-[0_6px_18px_rgba(33,62,99,0.04)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
                                 <div className="flex items-center gap-2">
                                     <span className="flex size-9 items-center justify-center rounded-xl border border-[#e1e9f2] bg-[#f4f7fb] text-[#587493] dark:border-[#344a65] dark:bg-[#20334c] dark:text-[#b6c9e2]"><RotateCw size={16} /></span>
                                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("currentConditions")}</h3>
                                 </div>
-                                <dl className="maps-current-conditions mt-2 grid grid-cols-2 gap-x-3 gap-y-0 text-[13px] leading-5 [&_dt]:min-w-0 [&_dt]:border-b [&_dt]:border-[#edf1f6] [&_dt]:py-1.5 [&_dd]:min-w-0 [&_dd]:border-b [&_dd]:border-[#edf1f6] [&_dd]:py-1.5 [&_dd]:text-end [&_dd]:font-semibold [&_dd]:tabular-nums [&_dd]:text-[#1b3555] [&_dt]:text-[#71839a] dark:[&_dt]:border-[#2a3e57] dark:[&_dd]:border-[#2a3e57] dark:[&_dd]:!text-[#f1f5fc] dark:[&_dt]:!text-[#aebfd5]">
+                                <dl className="maps-current-conditions mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-0 text-[13px] leading-5 [&_dt]:min-w-0 [&_dt]:border-b [&_dt]:border-[#edf1f6] [&_dt]:py-1.5 [&_dd]:min-w-0 [&_dd]:border-b [&_dd]:border-[#edf1f6] [&_dd]:py-1.5 [&_dd]:whitespace-nowrap [&_dd]:text-end [&_dd]:font-semibold [&_dd]:tabular-nums [&_dd]:text-[#1b3555] [&_dt]:text-[#71839a] dark:[&_dt]:border-[#2a3e57] dark:[&_dd]:border-[#2a3e57] dark:[&_dd]:!text-[#f1f5fc] dark:[&_dt]:!text-[#aebfd5]">
                                     <dt>{t("temperature")}</dt><dd>{fmt.number(fmt.temp(current.temperature_2m))}{fmt.degree}</dd>
                                     <dt>{t("feelsLike")}</dt><dd>{fmt.number(fmt.temp(current.apparent_temperature))}{fmt.degree}</dd>
                                     <dt>{t("humidity")}</dt><dd>{fmt.number(current.relative_humidity_2m, 0)}%</dd>
