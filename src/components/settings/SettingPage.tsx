@@ -34,7 +34,7 @@ export default function SettingPage() {
             headerIcon="settings"
         >
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 space-y-3 pb-2">
-                <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="min-w-0 rounded-2xl border border-sky-100 bg-white p-1.5 shadow-sm shadow-blue-900/[0.03] dark:border-[#2d4562] dark:bg-[#111f33]">
+                <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="sticky top-2 z-30 min-w-0 rounded-2xl border border-sky-100 bg-white/95 p-1.5 shadow-sm shadow-blue-900/[0.03] backdrop-blur dark:border-[#2d4562] dark:bg-[#111f33]/95">
                     <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {sections.map(({ id, label, fa: persian, icon: Icon }) => {
                             const selected = page === id;
