@@ -15,7 +15,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function MapsPage() {
     const fmt = useWeatherFormat();
-    const { t } = useLocale();
+    const { t, locale } = useLocale();
     const settings = usePreferences();
     const [selected, setSelected] = useState<City>();
     const [locationLoaded, setLocationLoaded] = useState(false);
@@ -123,7 +123,7 @@ export default function MapsPage() {
         setLocating(false);
         setMessage(t("searching"));
         try {
-            const matches = await searchCities(query.trim());
+            const matches = await searchCities(query.trim(), locale);
             if (id !== request.current) return;
             setSearchResults(matches);
             setMessage(matches.length ? t("selectCityResults") : t("noMatchingCity"));
