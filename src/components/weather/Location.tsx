@@ -63,8 +63,8 @@ export default function Location() {
                     return (
                         <article key={city.id} className="flex min-w-0 items-center justify-between gap-2 py-3 first:pt-1 last:pb-1">
                             <div className="min-w-0">
-                                <p className="truncate text-sm font-semibold text-slate-800">{city.name}</p>
-                                <p className="mt-0.5 truncate text-[11px] text-slate-400">{city.country}</p>
+                                <p className="truncate text-sm font-semibold text-slate-800">{locale === "fa" ? ({ Tehran: "تهران", London: "لندن", Dubai: "دبی", Seoul: "سئول" } as Record<string, string>)[city.name] ?? city.name : city.name}</p>
+                                <p className="mt-0.5 truncate text-[11px] text-slate-400">{locale === "fa" ? ({ Iran: "ایران", "United Kingdom": "بریتانیا", "United Arab Emirates": "امارات متحده عربی", "South Korea": "کره جنوبی" } as Record<string, string>)[city.country] ?? city.country : city.country}</p>
                             </div>
                             <div className="flex shrink-0 items-center gap-2 sm:gap-3">
                                 <Icon size={20} className="text-blue-500" aria-hidden="true" />
