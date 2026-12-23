@@ -37,7 +37,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
     const select = "w-full max-w-full rounded-xl border border-slate-200 bg-white p-2 text-sm text-slate-800 outline-none transition hover:border-slate-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/10 dark:border-[#344963] dark:bg-[#0b1729] dark:text-slate-100 dark:hover:border-[#496486] dark:focus:border-blue-400";
     return (
         <>
-            <Panel title={t("Preferences", "ترجیحات")} description={t("Changes are applied immediately on this browser.", "تغییرات بلافاصله در این مرورگر اعمال می‌شوند.")}>
+            <Panel title={t("General preferences", "تنظیمات عمومی")} description={t("Changes are applied immediately on this browser.", "تغییرات بلافاصله در این مرورگر اعمال می‌شوند.")}>
                 <Row title={t("Theme", "ظاهر")}><ThemeSwitch /></Row>
                 <Row title={t("Language", "زبان")}>
                     <select
