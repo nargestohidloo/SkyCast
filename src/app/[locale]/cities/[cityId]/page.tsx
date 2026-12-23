@@ -182,7 +182,7 @@ export default function PopularCityDetailsPage() {
                             </article>
                         </section>
 
-                        <section className="rounded-[26px] border-0 bg-white p-4 shadow-[0_10px_35px_rgba(30,64,120,0.055)] sm:p-6 dark:bg-[#14243a] dark:shadow-none">
+                        <section className="city-detail-forecast-card rounded-[26px] border-0 bg-white p-4 shadow-[0_10px_35px_rgba(30,64,120,0.055)] sm:p-6 dark:bg-[#14243a] dark:shadow-none">
                             <h2 className="mb-4 text-base font-bold text-slate-900">{text("7-day forecast", "پیش‌بینی ۷ روز آینده")}</h2>
                             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
                                 {weather.daily.time.map((date, index) => {
@@ -194,7 +194,7 @@ export default function PopularCityDetailsPage() {
                         </section>
 
                         <section className="grid min-w-0 gap-3 sm:gap-4 lg:grid-cols-2">
-                            <div className="rounded-[26px] border-0 bg-white p-4 shadow-[0_10px_35px_rgba(30,64,120,0.055)] sm:p-6 dark:bg-[#14243a] dark:shadow-none">
+                            <div className="city-detail-hourly-card rounded-[26px] border-0 bg-white p-4 shadow-[0_10px_35px_rgba(30,64,120,0.055)] sm:p-6 dark:bg-[#14243a] dark:shadow-none">
                                 <h2 className="mb-4 text-base font-bold text-slate-900">{t("nextHours")}</h2>
                                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                                     {weather.hourly.time.map((time, index) => ({ time, index })).filter(item => item.time >= weather.current.time).slice(0, 12).filter((_, index) => index % 2 === 0).map(({ time, index }) => (
