@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createElement } from "react";
-import { Locate, MapPin, RotateCw } from "lucide-react";
+import { CloudSun, Locate, MapPin, RotateCw } from "lucide-react";
 import { useWeatherFormat } from "@/hooks/useWeatherFormat";
 import MainLayout from "@/components/layout/MainLayout";
 import { usePreferences, type Metric } from "@/hooks/usePreferences";
@@ -223,9 +223,9 @@ export default function MapsPage() {
                         </div>
                         {current && data && (
                             <div className="maps-conditions-card flex min-h-0 flex-col justify-start rounded-[20px] border border-[#dce6f1] bg-white px-3 py-2.5 shadow-[0_6px_18px_rgba(33,62,99,0.04)] dark:border-[#30445e] dark:bg-[#17263a] dark:shadow-black/20">
-                                <div className="flex items-center gap-2">
-                                    <span className="flex size-9 items-center justify-center rounded-xl border border-[#e1e9f2] bg-[#f4f7fb] text-[#587493] dark:border-[#344a65] dark:bg-[#20334c] dark:text-[#b6c9e2]"><RotateCw size={16} /></span>
-                                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("currentConditions")}</h3>
+                                <div className="flex min-w-0 items-center gap-2.5">
+                                    <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#e1e9f2] bg-[#f4f7fb] text-[#587493] dark:border-[#344a65] dark:bg-[#20334c] dark:text-[#b6c9e2]"><CloudSun size={17} strokeWidth={1.8} /></span>
+                                    <h3 className="min-w-0 text-sm font-semibold leading-5 text-slate-900 dark:text-slate-100">{t("currentConditions")}</h3>
                                 </div>
                                 <dl className="maps-current-conditions mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-0 text-[13px] leading-5 [&_dt]:min-w-0 [&_dt]:border-b [&_dt]:border-[#edf1f6] [&_dt]:py-1.5 [&_dd]:min-w-0 [&_dd]:border-b [&_dd]:border-[#edf1f6] [&_dd]:py-1.5 [&_dd]:whitespace-nowrap [&_dd]:text-end [&_dd]:font-semibold [&_dd]:tabular-nums [&_dd]:text-[#1b3555] [&_dt]:text-[#71839a] dark:[&_dt]:border-[#2a3e57] dark:[&_dd]:border-[#2a3e57] dark:[&_dd]:!text-[#f1f5fc] dark:[&_dt]:!text-[#aebfd5]">
                                     <dt>{t("temperature")}</dt><dd>{fmt.number(fmt.temp(current.temperature_2m))}{fmt.degree}</dd>
