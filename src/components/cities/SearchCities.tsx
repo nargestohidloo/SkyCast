@@ -16,7 +16,7 @@ interface SearchCitiesProps {
 }
 
 export default function SearchCities({ onQuickAdd, favorites, onExplore }: SearchCitiesProps) {
-    const { t } = useLocale();
+    const { t, locale } = useLocale();
     const [message, setMessage] = useState("");
     const [pending, setPending] = useState("");
 
@@ -53,8 +53,8 @@ export default function SearchCities({ onQuickAdd, favorites, onExplore }: Searc
                                     </span>
                                 </span>
                                 <span className="block p-3 sm:p-4 sm:pe-16">
-                                    <span className="block font-semibold text-slate-900 dark:text-slate-100 sm:text-lg">{name}</span>
-                                    <span className="block text-xs text-slate-500 dark:text-slate-400 sm:text-sm">{country}</span>
+                                    <span className="block font-semibold text-slate-900 dark:text-slate-100 sm:text-lg">{locale === "fa" ? ({ Tehran: "تهران", London: "لندن", Tokyo: "توکیو", Paris: "پاریس", "New York": "نیویورک", Dubai: "دبی" } as Record<string, string>)[name] ?? name : name}</span>
+                                    <span className="block text-xs text-slate-500 dark:text-slate-400 sm:text-sm">{locale === "fa" ? ({ Iran: "ایران", "United Kingdom": "بریتانیا", Japan: "ژاپن", France: "فرانسه", "United States": "ایالات متحده", "United Arab Emirates": "امارات متحده عربی" } as Record<string, string>)[country] ?? country : country}</span>
                                 </span>
                             </button>
                             <button type="button" disabled={saved || !!pending} onClick={() => add(name)}
