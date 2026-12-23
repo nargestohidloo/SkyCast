@@ -59,7 +59,7 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
             closed = true;
             modal?.close();
         };
-    }, [query, onViewed, t]);
+    }, [query, onViewed, locale, t]);
 
     const current = result?.current;
 
