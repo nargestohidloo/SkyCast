@@ -62,13 +62,13 @@ export default function Profile() {
                     <div className="min-w-0 flex-1">
                         <div className="mb-1 flex flex-wrap items-center gap-2">
                             <span className="text-xs font-medium text-blue-700 dark:text-sky-300">{t("Profile overview", "نمای کلی پروفایل")}</span>
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2 py-1 text-[10px] font-medium text-slate-600 dark:bg-blue-500/10 dark:text-slate-300">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2 py-1 text-xs font-medium text-slate-600 dark:bg-blue-500/10 dark:text-slate-300">
                                 <span className={user ? "size-1.5 rounded-full bg-emerald-500" : "size-1.5 rounded-full bg-slate-400"} />
                                 {user ? t("Signed in", "واردشده") : t("Guest mode", "حالت مهمان")}
                             </span>
                         </div>
                         <h2 className="text-lg font-bold text-slate-900 dark:text-white">{settings.name}</h2>
-                        <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{user?.email || t("Your preferences are saved in this browser.", "تنظیماتت در همین مرورگر ذخیره می‌شن.")}</p>
+                        <p className="mt-1 truncate text-sm text-slate-500 dark:text-slate-400">{user?.email || t("Your preferences are saved in this browser.", "تنظیماتت در همین مرورگر ذخیره می‌شن.")}</p>
                     </div>
                     <div className="hidden items-center gap-1.5 text-xs text-slate-400 sm:flex">
                         <ShieldCheck size={15} />{user ? t("Personal account", "حساب شخصی") : t("Browser profile", "پروفایل مرورگر")}
@@ -94,7 +94,7 @@ export default function Profile() {
                             </div>
                             <div className="min-w-0 flex-1">
                                 <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{t("Profile photo", "عکس پروفایل")}</p>
-                                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t("JPG, PNG or WebP · up to 5 MB", "JPG، PNG یا WebP · حداکثر ۵ مگابایت")}</p>
+                                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t("JPG, PNG or WebP · up to 5 MB", "JPG، PNG یا WebP · حداکثر ۵ مگابایت")}</p>
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
                                 <label className={secondary + " relative cursor-pointer overflow-hidden focus-within:ring-2 focus-within:ring-blue-500/30"}>
