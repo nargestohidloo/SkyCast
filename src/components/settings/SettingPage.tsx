@@ -33,7 +33,7 @@ export default function SettingPage() {
             headerSubtitle={t("Manage your account and personalize SkyCast.", "حساب و تجربه شخصی خودت رو در اسکای‌کست مدیریت کن.")}
             headerIcon="settings"
         >
-            <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 space-y-3.5 pb-2 sm:space-y-4">
+            <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-[111.111%] min-w-0 space-y-3.5 pb-2 [zoom:0.9] sm:space-y-4">
                 <section className="relative isolate overflow-hidden rounded-2xl border border-blue-200/80 bg-gradient-to-br from-white via-sky-50 to-blue-100/80 px-4 py-4 shadow-[0_8px_24px_rgba(47,112,190,0.09)] dark:border-blue-400/20 dark:from-[#172d47] dark:via-[#142a43] dark:to-[#19385a] sm:px-5 sm:py-4.5">
                     <div aria-hidden="true" className="pointer-events-none absolute -end-10 -top-16 -z-10 size-44 rounded-full bg-sky-300/25 blur-3xl dark:bg-sky-400/10" />
                     <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 start-1/3 -z-10 size-40 rounded-full bg-blue-400/20 blur-3xl dark:bg-blue-400/10" />
