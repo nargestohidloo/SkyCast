@@ -24,7 +24,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
         let active = true;
         const timer = setTimeout(async () => {
             try {
-                const cities = await searchCities(query.trim());
+                const cities = await searchCities(query.trim(), locale);
                 if (active) {
                     setMatches(cities);
                     setStatus(cities.length ? "idle" : "none");
