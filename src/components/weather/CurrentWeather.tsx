@@ -240,7 +240,7 @@ export default function CurrentWeather({
                     </button>
 
                     {isCityModalOpen && (
-                    <div className="absolute end-0 top-full z-40 mt-2 flex w-[min( min( calc(100vw - 2.5rem), 320px), 320px)] items-center gap-2 rounded-xl border border-slate-100 bg-white p-2 text-[12px] shadow-xl sm:w-80">
+                    <div className="absolute end-0 top-full z-40 mt-2 flex w-[min(320px,calc(100vw-2.5rem))] items-center gap-2 rounded-xl border border-slate-100 bg-white p-2 text-[12px] shadow-xl sm:w-80">
                         <input
                             className="min-w-0 flex-1 outline-none"
                             value={searchQuery}
