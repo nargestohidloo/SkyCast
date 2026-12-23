@@ -34,7 +34,7 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
             } catch { if (active) setStatus("error"); }
         }, 300);
         return () => { active = false; clearTimeout(timer); };
-    }, [query]);
+    }, [query, locale]);
 
     const select = "w-full max-w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition hover:border-blue-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-[#344963] dark:bg-[#0d1b2d] dark:text-slate-100 dark:hover:border-[#526985] dark:focus:border-blue-400";
     return (
