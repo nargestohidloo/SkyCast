@@ -83,10 +83,15 @@ export async function searchCities(city: string, locale?: "en" | "fa"): Promise<
 }
 
 export async function localizeCity(city: City, locale: "en" | "fa"): Promise<City> {
-    if (locale === "en") return city;
-    if (city.name.toLowerCase() === "tehran") {
-        return { ...city, name: "تهران", country: "ایران" };
+    const normalizedName = city.name.trim().toLowerCase();
+    if (normalizedName === "tehran" || city.name.trim() === "تهران") {
+        return locale === "fa"
+            ? { ...city, name: "تهران", country: "ایران" }
+            : { ...city, name: "Tehran", country: "Iran" };
     }
+
+    const containsArabicScript = /[\\u0600-\\u06FF]/.test(city.name);
+    if (locale === "en" && !containsArabicScript) return city;
 
     try {
         const matches = await searchCities(city.name, locale);
