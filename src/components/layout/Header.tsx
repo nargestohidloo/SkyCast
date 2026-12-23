@@ -11,16 +11,51 @@ import ThemeSwitch from "./ThemeSwitch";
 import LanguageToggle from "./LanguageToggle";
 import { useLocale } from "@/i18n/LocaleProvider";
 
-export default function Header({ onOpenCitySearch, headerTitle, headerSubtitle, headerMeta, headerIcon }: HeaderProps) {
+export default function Header({
+    searchQuery,
+    setSearchQuery,
+    handleSearch,
+    onOpenCitySearch,
+    headerTitle,
+    headerSubtitle,
+    headerMeta,
+    headerIcon,
+}: HeaderProps) {
     const user = useAccount();
     const { name, inApp } = usePreferences();
     const { locale, t } = useLocale();
-    const hasSearch = Boolean(onOpenCitySearch);
+    const hasSearchInput = Boolean(setSearchQuery && handleSearch);
 
     return (
         <header className="flex min-h-[64px] flex-wrap items-center gap-2.5 rounded-xl border border-blue-100 bg-white px-3 py-2.5 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:min-h-[68px] sm:px-4">
-            <div className="flex min-w-0 flex-1 items-center">
-                {hasSearch ? (
+            <div className={`flex min-w-0 items-center ${hasSearchInput ? "w-full flex-[1_1_100%] sm:w-auto sm:flex-1" : "flex-1"}`}>
+                {hasSearchInput ? (
+                    <form
+                        role="search"
+                        onSubmit={(event) => {
+                            event.preventDefault();
+                            handleSearch?.();
+                        }}
+                        className="flex h-10 w-full max-w-md items-center gap-2 rounded-full border border-blue-100 bg-blue-50/60 px-3 transition focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-100 dark:border-[#344764] dark:bg-[#17263b] dark:focus-within:border-blue-500 dark:focus-within:ring-blue-900/40"
+                    >
+                        <Search size={17} className="shrink-0 text-blue-700 dark:text-blue-300" />
+                        <input
+                            type="search"
+                            value={searchQuery ?? ""}
+                            onChange={(event) => setSearchQuery?.(event.target.value)}
+                            placeholder={t("searchCity")}
+                            aria-label={t("searchCity")}
+                            className="min-w-0 flex-1 bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-500 dark:text-slate-100 dark:placeholder:text-slate-400"
+                        />
+                        <button
+                            type="submit"
+                            aria-label={t("search")}
+                            className="grid size-7 shrink-0 place-items-center rounded-full bg-blue-600 text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                        >
+                            <Search size={14} />
+                        </button>
+                    </form>
+                ) : onOpenCitySearch ? (
                     <button
                         type="button"
                         onClick={onOpenCitySearch}
