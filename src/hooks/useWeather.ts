@@ -129,11 +129,6 @@ export function useWeather(includeAir = true) {
     }, [activeCityKey, includeAir, locale, t]);
 
     useEffect(() => {
-        if (includeAir) {
-            const timer = setTimeout(() => load(readPreferences(userId).home), 0);
-            return () => clearTimeout(timer);
-        }
-
         const readActiveCity = () => {
             try {
                 const saved = localStorage.getItem(activeCityKey);
@@ -147,9 +142,12 @@ export function useWeather(includeAir = true) {
             if (selectedCity) load(selectedCity);
         };
 
+        // Restore the last city selected by the user on both Home and Reports.
+        // Use the configured default only when no active city has been saved.
         const timer = setTimeout(() => {
             load(readActiveCity() ?? readPreferences(userId).home);
         }, 0);
+
         window.addEventListener("skycast.activeCity.changed", syncActiveCity);
         window.addEventListener("storage", syncActiveCity);
         return () => {
