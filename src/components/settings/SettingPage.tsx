@@ -56,7 +56,7 @@ export default function SettingPage() {
 
                 <main className="min-w-0">
                     <header className="mb-3 flex min-w-0 items-center gap-3 px-1 pb-2 sm:mb-4 sm:pb-3">
-                        <div className="grid size-8 shrink-0 place-items-center rounded-lg bg-white text-slate-600 dark:bg-[#17283e] dark:text-slate-300">
+                        <div className="grid size-8 shrink-0 place-items-center rounded-lg border border-blue-100 bg-blue-50 text-blue-700 dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-blue-300">
                             <ActiveIcon size={17} strokeWidth={1.8} />
                         </div>
                         <div className="min-w-0">
