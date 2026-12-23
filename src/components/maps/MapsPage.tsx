@@ -220,7 +220,7 @@ export default function MapsPage() {
                                     <MapPin size={19} strokeWidth={2} />
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <p className="mb-0.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#7890ad] dark:text-[#91a9c7]">Your location</p>
+                                    <p className="mb-0.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#7890ad] dark:text-[#91a9c7]">{t("yourLocation")}</p>
                                     <h2 className="truncate text-[15px] font-semibold tracking-tight text-[#1b3555] dark:text-[#f1f6ff]">{cityName}</h2>
                                     <p className="mt-0.5 truncate text-[10px] font-medium text-[#8293a8] dark:text-[#9aacc4]">{cityCountry && cityCountry + " · "}{fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}</p>
                                 </div>
@@ -262,9 +262,9 @@ export default function MapsPage() {
                                     <dt>{t("humidity")}</dt><dd>{fmt.number(current.relative_humidity_2m, 0)}%</dd>
                                     <dt>{t("wind")}</dt><dd>{fmt.wind(current.wind_speed_10m)}</dd>
                                     <dt>{t("high")} / {t("low")}</dt><dd>{fmt.number(fmt.temp(data.daily.temperature_2m_max[0]))}° / {fmt.number(fmt.temp(data.daily.temperature_2m_min[0]))}°</dd>
-                                    <dt>UV index</dt><dd>{fmt.number(data.daily.uv_index_max[0], 1)}</dd>
-                                    <dt>Precipitation</dt><dd>{data.daily.precipitation_sum?.[0] != null ? `${fmt.number(data.daily.precipitation_sum[0], 1)} mm` : "—"}</dd>
-                                    <dt>Sunrise / Sunset</dt><dd>{[data.daily.sunrise[0], data.daily.sunset[0]].map(value => value ? new Date(value).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", timeZone: data.timezone }) : "—").join(" / ")}</dd>
+                                    <dt>{t("uvIndex")}</dt><dd>{fmt.number(data.daily.uv_index_max[0], 1)}</dd>
+                                    <dt>{t("precipitation")}</dt><dd>{data.daily.precipitation_sum?.[0] != null ? `${fmt.number(data.daily.precipitation_sum[0], 1)} ${fmt.depth}` : "—"}</dd>
+                                    <dt>{t("sunrise")} / {t("sunset")}</dt><dd dir="ltr">{[data.daily.sunrise[0], data.daily.sunset[0]].map(value => fmt.time(value)).join(" / ")}</dd>
                                 </dl>
                                 
                             </div>
@@ -275,4 +275,3 @@ export default function MapsPage() {
         </MainLayout>
     );
 }
-
