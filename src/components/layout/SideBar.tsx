@@ -65,7 +65,7 @@ export default function SideBar() {
                                 strokeWidth={isActive ? 2.3 : 1.9}
                                 className={isActive ? "" : "transition-colors group-hover:text-current"}
                             />
-                            <span className="text-[10px] sm:text-[11px] lg:text-[13px]">{val.name}</span>
+                            <span className="whitespace-nowrap text-[10px] sm:text-[11px] lg:text-[13px]">{val.id === 6 ? <><span className="lg:hidden">{text("About", "درباره")}</span><span className="hidden lg:inline">{val.name}</span></> : val.name}</span>
                         </Link>
                     );
                 })}
