@@ -89,7 +89,7 @@ export function useWeather(includeAir = true) {
         try {
             const location = typeof target === "string"
                 ? (await searchCities(target, locale))[0]
-                : await localizeCity(target, locale);
+                : await localizeCity({ ...target, country: target.country ?? "" }, locale);
             if (request.current !== id) return;
             if (!location) {
                 setError(t("cityNotFoundError"));
