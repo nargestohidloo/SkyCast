@@ -144,19 +144,19 @@ export default function PopularCityDetailsPage() {
                     </div>
                 ) : weather ? (
                     <>
-                        <section className="city-current-weather-card relative isolate overflow-hidden rounded-[30px] bg-gradient-to-br from-[#dceeff] via-[#edf6ff] to-[#f8fbff] p-5 shadow-[0_18px_55px_rgba(54,116,190,0.12)] sm:rounded-[36px] sm:p-9 lg:p-11 dark:from-[#142b49] dark:via-[#10233d] dark:to-[#0d1b30] dark:shadow-[0_20px_60px_rgba(0,0,0,0.22)]">
-                            <div className="pointer-events-none absolute -end-12 -top-20 size-64 rounded-full bg-blue-300/25 blur-3xl dark:bg-blue-400/10" /><div className="pointer-events-none absolute -bottom-28 start-1/3 size-72 rounded-full bg-sky-300/20 blur-3xl dark:bg-sky-400/10" /><div className="relative flex flex-col items-start justify-between gap-7 sm:flex-row sm:items-center sm:gap-8">
+                        <section className="city-current-weather-card relative isolate overflow-hidden rounded-[26px] bg-gradient-to-br from-[#dceeff] via-[#edf6ff] to-[#f8fbff] p-4 shadow-[0_14px_42px_rgba(54,116,190,0.10)] sm:rounded-[30px] sm:p-7 lg:p-8 dark:from-[#142b49] dark:via-[#10233d] dark:to-[#0d1b30] dark:shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
+                            <div className="pointer-events-none absolute -end-12 -top-20 size-64 rounded-full bg-blue-300/25 blur-3xl dark:bg-blue-400/10" /><div className="pointer-events-none absolute -bottom-28 start-1/3 size-72 rounded-full bg-sky-300/20 blur-3xl dark:bg-sky-400/10" /><div className="relative flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center sm:gap-6">
                                 <div>
                                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t("currentWeather")}</p>
-                                    <div className="mt-5 flex items-center gap-4 sm:gap-6">
-                                        {createElement(getWeatherIcon(weather.current.weather_code, weather.current.is_day), { size: 76, strokeWidth: 1.35, className: "text-blue-600 drop-shadow-[0_8px_18px_rgba(37,99,235,0.18)] dark:text-sky-300 sm:!h-24 sm:!w-24" })}
+                                    <div className="mt-4 flex items-center gap-3 sm:gap-5">
+                                        {createElement(getWeatherIcon(weather.current.weather_code, weather.current.is_day), { size: 64, strokeWidth: 1.35, className: "text-blue-600 drop-shadow-[0_8px_18px_rgba(37,99,235,0.18)] dark:text-sky-300 sm:!h-20 sm:!w-20" })}
                                         <div>
-                                            <p className="text-6xl font-semibold tracking-[-0.06em] text-[#17385f] tabular-nums dark:text-white sm:text-7xl lg:text-8xl">{fmt.number(fmt.temp(weather.current.temperature_2m))}{fmt.degree}</p>
-                                            <p className="mt-2 text-sm font-semibold text-blue-700/80 dark:text-sky-200/80">{getCondition(weather.current.weather_code, text)}</p>
+                                            <p className="text-5xl font-semibold tracking-[-0.06em] text-[#17385f] tabular-nums dark:text-white sm:text-6xl lg:text-7xl">{fmt.number(fmt.temp(weather.current.temperature_2m))}{fmt.degree}</p>
+                                            <p className="mt-1.5 text-sm font-semibold text-blue-700/80 dark:text-sky-200/80">{getCondition(weather.current.weather_code, text)}</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="w-full min-w-0 rounded-[22px] bg-white/65 p-4 text-sm shadow-[inset_0_1px_0_rgba(255,255,255,.75)] backdrop-blur-md sm:w-60 sm:p-5 dark:bg-white/[0.06] dark:shadow-none">
+                                <div className="w-full min-w-0 rounded-[20px] bg-white/65 p-3.5 text-[13px] shadow-[inset_0_1px_0_rgba(255,255,255,.75)] backdrop-blur-md sm:w-56 sm:p-4 dark:bg-white/[0.06] dark:shadow-none">
                                     <p className="flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{t("todaysHigh")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[0]))}{fmt.degree}</strong></p>
                                     <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{t("todaysLow")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[0]))}{fmt.degree}</strong></p>
                                     <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{text("Local time", "ساعت محلی")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", timeZone: weather.timezone }).format(new Date())}</strong></p>
