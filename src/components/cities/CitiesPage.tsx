@@ -21,7 +21,7 @@ function uniqueCities(items: CityWeatherData[]) {
 }
 
 export default function CitiesPage({ recentCities, onSelectCity }: CitiesPageProps) {
-    const { t } = useLocale();
+    const { t, locale } = useLocale();
     const userId = useAccount()?.id;
     const savedKey = storageKey("cities", userId);
     const favoritesKey = storageKey("cities2", userId);
@@ -91,7 +91,7 @@ export default function CitiesPage({ recentCities, onSelectCity }: CitiesPagePro
     }
 
     async function quickAdd(name: string) {
-        const [city] = await searchCities(name);
+        const [city] = await searchCities(name, locale);
         if (!city) return t("noCityFound");
         const weather = await getWeather(city.latitude, city.longitude);
         const item = { ...weather, city };
