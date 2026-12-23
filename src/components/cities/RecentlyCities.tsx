@@ -10,7 +10,7 @@ interface RecentlyCitiesProps {
 }
 
 export default function RecentlyCities({ cities, onSelectCity }: RecentlyCitiesProps) {
-    const { text } = useLocale();
+    const { text, locale } = useLocale();
 
     return (
         <section aria-label={text("Recently visited cities", "شهرهای بازدیدشده")} className="space-y-3">
@@ -34,8 +34,8 @@ export default function RecentlyCities({ cities, onSelectCity }: RecentlyCitiesP
                             className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-start transition hover:border-blue-300 hover:bg-blue-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-600 dark:hover:bg-slate-800"
                         >
                             <span className="min-w-0">
-                                <span className="block truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{city.name}</span>
-                                <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{city.country}</span>
+                                <span className="block truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{locale === "fa" && city.name === "Tehran" ? "تهران" : city.name}</span>
+                                <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{locale === "fa" && city.country === "Iran" ? "ایران" : city.country}</span>
                             </span>
                         </button>
                     ))}
