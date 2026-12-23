@@ -15,7 +15,7 @@ export function Subscription() {
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
                 {[t("Seven-day forecasts and CSV reports", "پیش‌بینی هفتگی و گزارش CSV"), t("Interactive weather maps", "نقشه‌های تعاملی"), t("Saved cities and favorites", "شهرهای ذخیره‌شده و محبوب")].map(feature => (
-                    <p className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2.5 text-sm text-slate-700 dark:bg-[#17263b] dark:text-slate-200" key={feature}>
+                    <p className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/60 px-3 py-2.5 text-sm text-slate-700 transition-colors hover:border-blue-100 hover:bg-blue-50/30 dark:border-[#2d4058] dark:bg-[#0d1b2d]/45 dark:text-slate-200 dark:hover:border-[#405c7e]" key={feature}>
                         <CheckCircle2 size={16} className="shrink-0 text-blue-600 dark:text-blue-400" />{feature}
                     </p>
                 ))}
