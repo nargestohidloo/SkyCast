@@ -122,7 +122,7 @@ export default function PopularCityDetailsPage() {
 
     return (
         <MainLayout headerTitle={city.name} headerSubtitle={city.country} headerIcon="cities">
-            <div className="w-full min-w-0 space-y-4">
+            <div className="city-detail-page w-full min-w-0 space-y-3 rounded-3xl border border-[#dce7f5] bg-[#f5f8fd] p-3 shadow-[0_10px_35px_rgba(37,76,130,0.045)] sm:space-y-4 sm:p-4 lg:p-5 dark:border-slate-800 dark:bg-[#101c2d]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <Link href={`/${locale}/cities`} className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-300">
                         <ArrowLeft size={16} /> {t("backToCities")}
@@ -144,8 +144,8 @@ export default function PopularCityDetailsPage() {
                     </div>
                 ) : weather ? (
                     <>
-                        <section className="city-current-weather-card overflow-hidden rounded-[28px] border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
-                            <div className="flex flex-wrap items-center justify-between gap-8">
+                        <section className="city-current-weather-card overflow-hidden rounded-[24px] border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:rounded-[28px] sm:p-8">
+                            <div className="flex flex-col items-stretch justify-between gap-5 sm:flex-row sm:items-center sm:gap-8">
                                 <div>
                                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t("currentWeather")}</p>
                                     <div className="mt-4 flex items-center gap-5">
@@ -156,7 +156,7 @@ export default function PopularCityDetailsPage() {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="min-w-56 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 text-sm dark:border-slate-700 dark:bg-slate-950/70">
+                                <div className="w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50/80 p-3 text-sm dark:border-slate-700 dark:bg-slate-950/70 sm:w-56 sm:p-4">
                                     <p className="flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{t("todaysHigh")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[0]))}{fmt.degree}</strong></p>
                                     <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{t("todaysLow")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[0]))}{fmt.degree}</strong></p>
                                     <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{text("Local time", "ساعت محلی")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", timeZone: weather.timezone }).format(new Date())}</strong></p>
@@ -164,7 +164,7 @@ export default function PopularCityDetailsPage() {
                             </div>
                         </section>
 
-                        <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                        <section className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
                             {metricCards.map(item => {
                                 const Icon = item.icon;
                                 return <article key={item.label} className="city-detail-metric-card rounded-2xl border bg-white p-4 shadow-sm transition-colors"><div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"><span className="city-detail-icon-tile flex size-8 items-center justify-center rounded-lg"><Icon size={16} /></span>{item.label}</div><p className="mt-3 text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">{item.value}</p></article>;
@@ -182,7 +182,7 @@ export default function PopularCityDetailsPage() {
                             </article>
                         </section>
 
-                        <section className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5">
+                        <section className="rounded-2xl border border-slate-100 bg-white p-3 shadow-sm sm:p-5">
                             <h2 className="mb-4 text-base font-bold text-slate-900">{text("7-day forecast", "پیش‌بینی ۷ روز آینده")}</h2>
                             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
                                 {weather.daily.time.map((date, index) => {
@@ -193,7 +193,7 @@ export default function PopularCityDetailsPage() {
                             </div>
                         </section>
 
-                        <section className="grid gap-4 lg:grid-cols-2">
+                        <section className="grid min-w-0 gap-3 sm:gap-4 lg:grid-cols-2">
                             <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5">
                                 <h2 className="mb-4 text-base font-bold text-slate-900">{t("nextHours")}</h2>
                                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
