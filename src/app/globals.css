@@ -320,7 +320,12 @@ dialog { color: var(--ink); }
   .sky-loader *,
   .sky-loader *::before,
   .sky-loader *::after {
-    animation-duration: 3s !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sky-loader-dots {
+    width: auto;
   }
 }
 /* Maps card dark mode details */
