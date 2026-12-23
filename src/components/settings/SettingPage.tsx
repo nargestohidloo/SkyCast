@@ -33,7 +33,7 @@ export default function SettingPage() {
             headerSubtitle={t("Manage your account and personalize SkyCast.", "حساب و تجربه‌ی اسکای‌کست رو مدیریت کن.")}
             headerIcon="settings"
         >
-            <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-[111.111%] min-w-0 space-y-3 pb-2 [zoom:0.9]">
+            <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 space-y-3 pb-2">
                 <section className="flex min-w-0 items-center gap-3 rounded-2xl border border-sky-100 bg-white px-4 py-3 shadow-sm shadow-blue-900/[0.03] dark:border-[#2d4562] dark:bg-[#111f33]">
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sky-100 text-blue-700 dark:bg-blue-500/15 dark:text-sky-200">
                         <CloudSun size={21} />
