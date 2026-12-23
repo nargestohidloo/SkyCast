@@ -5,11 +5,11 @@ export function Subscription() {
     const { t } = useSettings();
     return (
         <Panel title={t("Subscription", "اشتراک")} description={t("Your current SkyCast plan and included features.", "طرح فعلی اسکای‌کست و امکانات در دسترس.")}>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-[#344963] dark:bg-[#17263b] sm:p-5">
+            <div className="rounded-xl border border-blue-100 bg-blue-50/40 p-4 dark:border-blue-400/20 dark:bg-blue-500/[0.06] sm:p-5">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{t("Current plan", "طرح فعلی")}</p>
                 <div className="mt-1 flex flex-wrap items-baseline gap-2">
                     <h3 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">SkyCast {t("Free", "رایگان")}</h3>
-                    <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500 dark:border-[#40536c] dark:bg-[#1b2b40] dark:text-slate-300">{t("Active", "فعال")}</span>
+                    <span className="rounded-md border border-blue-100 bg-white px-2 py-0.5 text-[11px] font-medium text-blue-700 dark:border-blue-400/20 dark:bg-[#1b2b40] dark:text-blue-300">{t("Active", "فعال")}</span>
                 </div>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t("All current features are included.", "همه قابلیت‌های فعلی در دسترس هستند.")}</p>
             </div>
