@@ -84,12 +84,12 @@ export default function PreferencesPanel({ initialQuery = "" }: { initialQuery?:
                         {city.name}, {city.country} · {fmt.number(city.latitude, 2)}, {fmt.number(city.longitude, 2)}
                     </button>)}
                 </div>
-                <Row title={t("Map reading", "شاخص نقشه")}>
+                <Row title={t("Map reading", "شاخص نقشه")} text={t("Choose which weather layer appears on the map.", "مشخص کن روی نقشه کدام شاخص آب‌وهوا نمایش داده شود.")}>
                     <select aria-label={t("Map reading", "شاخص نقشه")} className={select} value={settings.metric} onChange={e => change({ metric: e.target.value as Metric })}>
                         {Object.entries(metrics).map(([id, value], i) => <option key={id} value={id}>{t(value.title, ["دما", "رطوبت", "باد"][i])}</option>)}
                     </select>
                 </Row>
-                <Row title={t("Starting view", "نمای اولیه")}>
+                <Row title={t("Starting view", "نمای اولیه")} text={t("Set how closely the map is zoomed when it opens.", "میزان بزرگ‌نمایی نقشه هنگام باز شدن را انتخاب کن.")}>
                     <select aria-label={t("Starting view", "نمای اولیه")} className={select} value={settings.zoom} onChange={e => change({ zoom: Number(e.target.value) })}>
                         <option value={5}>{t("Region", "منطقه")}</option><option value={9}>{t("City", "شهر")}</option><option value={13}>{t("District", "محله")}</option>
                     </select>
