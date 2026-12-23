@@ -26,8 +26,8 @@ export const danger = "inline-flex items-center justify-center rounded-lg border
 
 export function Panel({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
     return (
-        <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 dark:border-[#2d4058] dark:bg-[#111f33] sm:p-5">
-            <div className="mb-4 border-b border-slate-100 pb-3 dark:border-[#293c54] sm:mb-5 sm:pb-4">
+        <section className="min-w-0 rounded-2xl border border-blue-100/70 bg-white p-4 dark:border-[#2d4058] dark:bg-[#111f33] sm:p-5">
+            <div className="mb-4 border-b border-blue-100/70 pb-3 dark:border-[#293c54] sm:mb-5 sm:pb-4">
                 <h2 className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">{title}</h2>
                 {description && <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400 sm:text-sm">{description}</p>}
             </div>
