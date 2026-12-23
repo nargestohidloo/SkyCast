@@ -12,38 +12,55 @@ import type { City, WeatherApiData } from "@/types/types";
 import WeatherMap from "./WeatherMap";
 import MapToolbar from "./MapToolbar";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { storageKey, useAccount } from "@/components/account/AccountProvider";
 
 export default function MapsPage() {
     const fmt = useWeatherFormat();
     const { t, locale } = useLocale();
     const settings = usePreferences();
+    const userId = useAccount()?.id;
+    const activeCityKey = storageKey("skycast.activeCity", userId);
     const [selected, setSelected] = useState<City>();
     const [locationLoaded, setLocationLoaded] = useState(false);
 
     useEffect(() => {
-        try {
-            const saved = localStorage.getItem("skycast-map-selected-location");
-            if (saved) {
-                const parsed = JSON.parse(saved) as City;
-                if (
-                    typeof parsed.name === "string" &&
+        const readCity = (key: string): City | null => {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw) as City;
+                return typeof parsed.name === "string" &&
                     typeof parsed.latitude === "number" &&
-                    typeof parsed.longitude === "number"
-                ) {
-                    queueMicrotask(() => setSelected(parsed));
-                }
+                    typeof parsed.longitude === "number" ? parsed : null;
+            } catch {
+                return null;
             }
-        } catch {
-            localStorage.removeItem("skycast-map-selected-location");
-        } finally {
-            setLocationLoaded(true);
+        };
+
+        // Prefer the active Home city so Maps opens at the same location.
+        const syncHomeCity = () => {
+            const homeCity = readCity(activeCityKey);
+            if (homeCity) setSelected(homeCity);
+        };
+
+        syncHomeCity();
+        if (!readCity(activeCityKey)) {
+            const previousMapCity = readCity("skycast-map-selected-location");
+            if (previousMapCity) setSelected(previousMapCity);
         }
-    }, []);
+
+        window.addEventListener("skycast.activeCity.changed", syncHomeCity);
+        window.addEventListener("storage", syncHomeCity);
+        return () => {
+            window.removeEventListener("skycast.activeCity.changed", syncHomeCity);
+            window.removeEventListener("storage", syncHomeCity);
+        };
+    }, [activeCityKey]);
 
     useEffect(() => {
-        if (!locationLoaded || !selected) return;
+        if (!selected) return;
         localStorage.setItem("skycast-map-selected-location", JSON.stringify(selected));
-    }, [selected, locationLoaded]);
+    }, [selected]);
     const [layer, setLayer] = useState<Metric>();
     const [query, setQuery] = useState("");
     const [message, setMessage] = useState("");
