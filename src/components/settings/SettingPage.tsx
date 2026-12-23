@@ -12,11 +12,11 @@ import PreferencesPanel from "./PreferencesPanel";
 import { Subscription } from "./Services";
 
 const sections = [
-    { id: "account", label: "Account", fa: "حساب کاربری", icon: UserRound },
-    { id: "security", label: "Security", fa: "امنیت", icon: LockKeyhole },
-    { id: "privacy", label: "Privacy", fa: "حریم خصوصی", icon: Fingerprint },
-    { id: "preferences", label: "Preferences", fa: "ترجیحات", icon: SlidersHorizontal },
-    { id: "subscription", label: "Subscription", fa: "اشتراک", icon: CreditCard },
+    { id: "account", label: "Account", fa: "حساب کاربری", description: "Your profile and sign-in details", descriptionFa: "اطلاعات پروفایل و ورود به حساب", icon: UserRound },
+    { id: "security", label: "Security", fa: "امنیت", description: "Keep your account protected", descriptionFa: "از حساب کاربریت محافظت کن", icon: LockKeyhole },
+    { id: "privacy", label: "Privacy", fa: "حریم خصوصی", description: "Control your data and history", descriptionFa: "مدیریت اطلاعات و تاریخچه", icon: Fingerprint },
+    { id: "preferences", label: "Preferences", fa: "ترجیحات", description: "Make SkyCast work your way", descriptionFa: "اسکای‌کست رو مطابق سلیقه‌ات تنظیم کن", icon: SlidersHorizontal },
+    { id: "subscription", label: "Subscription", fa: "اشتراک", description: "Your plan and features", descriptionFa: "وضعیت اشتراک و امکانات", icon: CreditCard },
 ] as const;
 
 type SectionId = (typeof sections)[number]["id"];
@@ -26,14 +26,6 @@ export default function SettingPage() {
     const [page, setPage] = useState<SectionId>("account");
     const active = sections.find(item => item.id === page) ?? sections[0];
     const ActiveIcon = active.icon;
-    const tones: Record<SectionId, { active: string; icon: string; marker: string }> = {
-        account: { active: "bg-gradient-to-br from-sky-50 to-blue-100/80 text-sky-800 ring-1 ring-sky-200/80 dark:from-sky-500/20 dark:to-blue-500/10 dark:text-sky-200 dark:ring-sky-400/20", icon: "bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300", marker: "bg-sky-500" },
-        security: { active: "bg-gradient-to-br from-violet-50 to-purple-100/80 text-violet-800 ring-1 ring-violet-200/80 dark:from-violet-500/20 dark:to-purple-500/10 dark:text-violet-200 dark:ring-violet-400/20", icon: "bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300", marker: "bg-violet-500" },
-        privacy: { active: "bg-gradient-to-br from-emerald-50 to-teal-100/80 text-emerald-800 ring-1 ring-emerald-200/80 dark:from-emerald-500/20 dark:to-teal-500/10 dark:text-emerald-200 dark:ring-emerald-400/20", icon: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300", marker: "bg-emerald-500" },
-        preferences: { active: "bg-gradient-to-br from-amber-50 to-orange-100/80 text-amber-800 ring-1 ring-amber-200/80 dark:from-amber-500/20 dark:to-orange-500/10 dark:text-amber-200 dark:ring-amber-400/20", icon: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300", marker: "bg-amber-500" },
-        subscription: { active: "bg-gradient-to-br from-rose-50 to-pink-100/80 text-rose-800 ring-1 ring-rose-200/80 dark:from-rose-500/20 dark:to-pink-500/10 dark:text-rose-200 dark:ring-rose-400/20", icon: "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300", marker: "bg-rose-500" },
-    };
-    const tone = tones[page];
 
     return (
         <MainLayout
@@ -41,65 +33,88 @@ export default function SettingPage() {
             headerSubtitle={t("Manage your account and personalize SkyCast.", "حساب و تجربه شخصی خودت رو در اسکای‌کست مدیریت کن.")}
             headerIcon="settings"
         >
-            <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 py-1.5 sm:py-2">
-                <section className="relative mb-3 overflow-hidden rounded-2xl border border-sky-200/70 bg-gradient-to-r from-sky-50 via-white to-violet-50 px-3.5 py-3 shadow-[0_5px_18px_rgba(59,130,246,0.06)] dark:border-sky-400/15 dark:from-[#122b43] dark:via-[#142238] dark:to-[#211d3b] sm:mb-4 sm:px-4">
-                    <div className="pointer-events-none absolute -end-8 -top-12 size-32 rounded-full bg-sky-200/40 blur-2xl dark:bg-sky-400/10" />
-                    <div className="pointer-events-none absolute -bottom-12 start-1/3 size-28 rounded-full bg-violet-200/40 blur-2xl dark:bg-violet-400/10" />
-                    <div className="relative flex min-w-0 items-center gap-3">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md shadow-blue-600/20">
-                            <CloudSun size={20} strokeWidth={1.8} />
+            <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 space-y-3.5 pb-2 sm:space-y-4">
+                <section className="relative isolate overflow-hidden rounded-2xl border border-blue-200/80 bg-gradient-to-br from-white via-sky-50 to-blue-100/80 px-4 py-4 shadow-[0_8px_24px_rgba(47,112,190,0.09)] dark:border-blue-400/20 dark:from-[#172d47] dark:via-[#142a43] dark:to-[#19385a] sm:px-5 sm:py-4.5">
+                    <div aria-hidden="true" className="pointer-events-none absolute -end-10 -top-16 -z-10 size-44 rounded-full bg-sky-300/25 blur-3xl dark:bg-sky-400/10" />
+                    <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 start-1/3 -z-10 size-40 rounded-full bg-blue-400/20 blur-3xl dark:bg-blue-400/10" />
+                    <div className="relative flex min-w-0 items-center gap-3.5">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 text-white shadow-lg shadow-blue-700/20 ring-1 ring-white/60 dark:ring-white/10">
+                            <CloudSun size={22} strokeWidth={1.8} />
                         </span>
                         <div className="min-w-0 flex-1">
-                            <p className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">{t("Make SkyCast yours", "اسکای‌کست رو برای خودت تنظیم کن")}</p>
-                            <p className="mt-0.5 text-[11px] leading-5 text-slate-600 dark:text-slate-300 sm:text-xs">{t("A few thoughtful settings for a better experience.", "چند تنظیم ساده برای تجربه‌ای بهتر و شخصی‌تر.")}</p>
+                            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600 dark:text-sky-300">SKYCAST / {t("PERSONAL SPACE", "فضای شخصی")}</p>
+                            <h2 className="mt-0.5 text-base font-bold tracking-tight text-slate-900 dark:text-white sm:text-lg">{t("Your settings, your SkyCast", "اسکای‌کست، مطابق سلیقه‌ی تو")}</h2>
+                            <p className="mt-0.5 text-xs leading-5 text-slate-600 dark:text-blue-100/75">{t("Everything you need to shape your experience in one place.", "همه‌ی تنظیمات تجربه‌ی اسکای‌کست، یک‌جا و مرتب.")}</p>
                         </div>
-                        <span className="hidden rounded-full border border-white/80 bg-white/70 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-sky-700 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-sky-200 sm:inline-flex">SKYCAST</span>
+                        <div className="hidden shrink-0 items-center gap-1.5 rounded-full border border-blue-200/80 bg-white/70 px-3 py-1.5 text-[10px] font-semibold text-blue-700 shadow-sm backdrop-blur sm:flex dark:border-blue-300/15 dark:bg-white/5 dark:text-blue-100">
+                            <span className="size-1.5 rounded-full bg-sky-500 shadow-[0_0_0_3px_rgba(56,189,248,0.14)]" />
+                            {t("PERSONALIZED", "شخصی‌سازی")}
+                        </div>
+                    </div>
+                    <div className="relative mt-3.5 h-1 overflow-hidden rounded-full bg-blue-200/70 dark:bg-blue-950/60">
+                        <div className="h-full w-2/5 rounded-full bg-gradient-to-r from-sky-400 via-blue-500 to-blue-700 shadow-[0_0_10px_rgba(59,130,246,0.28)]" />
                     </div>
                 </section>
-                <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")}
-                    className="sticky top-2 z-30 mb-3 rounded-2xl border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_6px_20px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-[#30435e] dark:bg-[#111f33]/95 sm:mb-4 sm:p-2">
-                    <div className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                        {sections.map(({ id, label, fa: persian, icon: Icon }) => {
-                            const selected = page === id;
-                            const buttonClass = selected
-                                ? `relative flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl px-3 text-xs font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 sm:min-h-10 sm:flex-1 sm:px-2 sm:text-sm ${tones[id].active}`
-                                : "relative flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl px-3 text-xs font-medium text-slate-500 transition-all hover:bg-slate-50 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:text-slate-400 dark:hover:bg-[#192b41] dark:hover:text-slate-100 sm:min-h-10 sm:flex-1 sm:px-2 sm:text-sm";
-                            return (
-                                <button key={id} type="button" aria-current={selected ? "page" : undefined}
-                                    aria-label={fa ? persian : label} onClick={() => setPage(id)} className={buttonClass}>
-                                    <span className={`grid size-6 shrink-0 place-items-center rounded-lg transition-colors ${selected ? "bg-white/75 dark:bg-white/10" : "bg-slate-100 text-slate-500 dark:bg-[#20334b] dark:text-slate-300"}`}>
-                                        <Icon size={14} strokeWidth={selected ? 2.2 : 1.7} />
-                                    </span>
-                                    <span className="whitespace-nowrap">{fa ? persian : label}</span>
-                                    {selected && <span className={`absolute inset-x-3 bottom-0 h-0.5 rounded-full ${tones[id].marker}`} />}
-                                </button>
-                            );
-                        })}
-                    </div>
-                </nav>
 
-                <main className="min-w-0">
-                    <header className="mb-2 flex min-w-0 items-center gap-2.5 px-1 pb-1.5 sm:mb-3 sm:pb-2">
-                        <div className={`grid size-9 shrink-0 place-items-center rounded-xl shadow-sm ${tone.icon}`}>
-                            <ActiveIcon size={18} strokeWidth={1.9} />
+                <div className="grid min-w-0 gap-3 lg:grid-cols-[190px_minmax(0,1fr)] lg:items-start lg:gap-3.5">
+                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="min-w-0 rounded-2xl border border-blue-100/90 bg-white/90 p-1.5 shadow-[0_5px_18px_rgba(30,64,120,0.045)] backdrop-blur lg:sticky lg:top-3 lg:p-2 dark:border-[#2d4562] dark:bg-[#111f33]/95 dark:shadow-none">
+                        <p className="hidden px-2.5 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-blue-500/80 dark:text-blue-300/70 lg:block">{t("PREFERENCES", "تنظیمات")}</p>
+                        <div className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col">
+                            {sections.map(({ id, label, fa: persian, description, descriptionFa, icon: Icon }, index) => {
+                                const selected = page === id;
+                                return (
+                                    <button key={id} type="button" aria-current={selected ? "page" : undefined}
+                                        aria-label={fa ? persian : label} onClick={() => setPage(id)}
+                                        className={selected
+                                            ? "group relative flex min-h-10 shrink-0 items-center gap-2.5 rounded-xl border border-blue-200/80 bg-gradient-to-r from-sky-100/90 to-blue-50 px-2.5 py-2 text-start text-blue-900 shadow-sm shadow-blue-900/[0.04] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 lg:min-h-[58px] lg:w-full lg:px-2.5 dark:border-blue-400/20 dark:from-blue-500/20 dark:to-sky-500/[0.08] dark:text-blue-50"
+                                            : "group flex min-h-10 shrink-0 items-center gap-2.5 rounded-xl border border-transparent px-2.5 py-2 text-start text-slate-600 transition-all hover:border-blue-100 hover:bg-sky-50/80 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 lg:min-h-[58px] lg:w-full dark:text-slate-300 dark:hover:border-blue-400/15 dark:hover:bg-blue-400/[0.07] dark:hover:text-blue-100"}>
+                                        <span className={selected
+                                            ? "grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 text-white shadow-sm shadow-blue-700/20"
+                                            : "grid size-8 shrink-0 place-items-center rounded-lg border border-slate-200/80 bg-slate-50 text-slate-500 transition-colors group-hover:border-blue-200 group-hover:bg-white group-hover:text-blue-600 dark:border-[#344963] dark:bg-[#1a2b41] dark:text-slate-300 dark:group-hover:border-blue-400/30 dark:group-hover:bg-[#203a58] dark:group-hover:text-sky-200"}>
+                                            <Icon size={16} strokeWidth={selected ? 2.1 : 1.8} />
+                                        </span>
+                                        <span className="min-w-0 flex-1">
+                                            <span className="block whitespace-nowrap text-xs font-semibold sm:text-[13px]">{fa ? persian : label}</span>
+                                            <span className="mt-0.5 hidden truncate text-[10px] leading-4 text-slate-500 dark:text-slate-400 lg:block">{fa ? descriptionFa : description}</span>
+                                        </span>
+                                        <span className={selected ? "hidden size-1.5 shrink-0 rounded-full bg-blue-600 shadow-[0_0_0_3px_rgba(59,130,246,0.12)] lg:block dark:bg-sky-300" : "hidden"} />
+                                        {index < sections.length - 1 && <span className="sr-only">{t("Next category", "دسته بعدی")}</span>}
+                                    </button>
+                                );
+                            })}
                         </div>
-                        <div className="min-w-0">
-                            <h2 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white sm:text-base">{fa ? active.fa : active.label}</h2>
+                        <div className="mt-2 hidden rounded-xl border border-blue-100/80 bg-gradient-to-br from-sky-50/80 to-white px-3 py-2.5 dark:border-blue-400/10 dark:from-blue-500/[0.08] dark:to-[#13243a] lg:block">
+                            <p className="text-[10px] font-semibold text-blue-800 dark:text-blue-200">{t("Need a fresh start?", "نیاز به شروع دوباره داری؟")}</p>
+                            <p className="mt-0.5 text-[10px] leading-4 text-slate-500 dark:text-slate-400">{t("Your preferences stay saved on this browser.", "تنظیماتت روی همین مرورگر ذخیره می‌شن.")}</p>
                         </div>
-                    </header>
+                    </nav>
 
-                    <div className="min-w-0 space-y-2.5 sm:space-y-3">
-                        {page === "account" && <Profile />}
-                        {page === "security" && (user ? <Security user={user} /> : (
-                            <Panel title={t("Account security", "امنیت حساب")} description={t("Sign in to manage your password and active sessions.", "برای مدیریت رمز عبور و نشست‌های فعال وارد حساب شو.")}>
-                                <AccountControls />
-                            </Panel>
-                        ))}
-                        {page === "privacy" && <Privacy />}
-                        {page === "preferences" && <PreferencesPanel />}
-                        {page === "subscription" && <Subscription />}
-                    </div>
-                </main>
+                    <main className="min-w-0 space-y-3">
+                        <header className="relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-blue-100/90 bg-gradient-to-r from-white via-white to-sky-50/80 px-3.5 py-3 shadow-[0_4px_14px_rgba(30,64,120,0.035)] dark:border-[#2d4562] dark:from-[#132238] dark:via-[#132238] dark:to-[#172e49]">
+                            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-100 to-blue-100 text-blue-700 ring-1 ring-blue-200/70 dark:from-blue-500/20 dark:to-sky-500/10 dark:text-sky-200 dark:ring-blue-300/15">
+                                <ActiveIcon size={18} strokeWidth={1.9} />
+                            </span>
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-500 dark:text-sky-300">{t("SETTINGS SECTION", "بخش تنظیمات")}</p>
+                                <h2 className="mt-0.5 text-sm font-bold tracking-tight text-slate-900 dark:text-white sm:text-base">{fa ? active.fa : active.label}</h2>
+                            </div>
+                            <span className="hidden rounded-full border border-blue-100 bg-blue-50/80 px-2.5 py-1 text-[10px] font-semibold text-blue-700 sm:inline-flex dark:border-blue-300/15 dark:bg-blue-400/10 dark:text-blue-200">0{sections.findIndex(item => item.id === page) + 1} / 0{sections.length}</span>
+                            <span aria-hidden="true" className="absolute bottom-0 start-0 h-0.5 w-16 rounded-full bg-gradient-to-r from-sky-400 to-blue-600" />
+                        </header>
+
+                        <div className="min-w-0 space-y-2.5 sm:space-y-3">
+                            {page === "account" && <Profile />}
+                            {page === "security" && (user ? <Security user={user} /> : (
+                                <Panel title={t("Account security", "امنیت حساب")} description={t("Sign in to manage your password and active sessions.", "برای مدیریت رمز عبور و نشست‌های فعال وارد حساب شو.")}>
+                                    <AccountControls />
+                                </Panel>
+                            ))}
+                            {page === "privacy" && <Privacy />}
+                            {page === "preferences" && <PreferencesPanel />}
+                            {page === "subscription" && <Subscription />}
+                        </div>
+                    </main>
+                </div>
             </div>
         </MainLayout>
     );
