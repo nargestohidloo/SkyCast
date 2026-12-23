@@ -680,3 +680,26 @@ header form[role="search"] input[type="search"]:focus-visible {
   background-color: #203650 !important;
   color: #9bc8ff !important;
 }
+
+
+/* City details visual refresh: clean canvas and coordinated blue surfaces. */
+.city-detail-page {
+  color: #1e3a5f;
+}
+:root[data-theme="dark"] .city-detail-page {
+  color: #e2edfb;
+}
+.city-detail-page .city-detail-metric-card,
+.city-detail-page .city-detail-info-card {
+  border: 0 !important;
+  outline: 0 !important;
+}
+:root[data-theme="dark"] .city-detail-page .city-detail-metric-card,
+:root[data-theme="dark"] .city-detail-page .city-detail-info-card {
+  border: 0 !important;
+  background: #14243a !important;
+  box-shadow: none !important;
+}
+.city-detail-page section > h2 {
+  letter-spacing: -.015em;
+}
