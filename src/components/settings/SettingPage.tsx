@@ -12,11 +12,11 @@ import PreferencesPanel from "./PreferencesPanel";
 import { Subscription } from "./Services";
 
 const sections = [
-    { id: "account", label: "Account", fa: "حساب کاربری", hint: "Profile and personal details", hintFa: "پروفایل و اطلاعات شخصی", icon: UserRound },
-    { id: "security", label: "Security", fa: "امنیت", hint: "Password and active sessions", hintFa: "رمز عبور و نشست‌های فعال", icon: LockKeyhole },
-    { id: "privacy", label: "Privacy", fa: "حریم خصوصی", hint: "Your data and activity", hintFa: "داده‌ها و فعالیت‌های حساب", icon: Fingerprint },
-    { id: "preferences", label: "Preferences", fa: "ترجیحات", hint: "Personalize SkyCast", hintFa: "شخصی‌سازی اسکای‌کست", icon: SlidersHorizontal },
-    { id: "subscription", label: "Subscription", fa: "اشتراک", hint: "Plan and included features", hintFa: "طرح و امکانات فعلی", icon: CreditCard },
+    { id: "account", label: "Account", fa: "حساب کاربری", icon: UserRound },
+    { id: "security", label: "Security", fa: "امنیت", icon: LockKeyhole },
+    { id: "privacy", label: "Privacy", fa: "حریم خصوصی", icon: Fingerprint },
+    { id: "preferences", label: "Preferences", fa: "ترجیحات", icon: SlidersHorizontal },
+    { id: "subscription", label: "Subscription", fa: "اشتراک", icon: CreditCard },
 ] as const;
 
 type SectionId = (typeof sections)[number]["id"];
@@ -61,7 +61,6 @@ export default function SettingPage() {
                         </div>
                         <div className="min-w-0">
                             <h2 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white sm:text-base">{fa ? active.fa : active.label}</h2>
-                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{fa ? active.hintFa : active.hint}</p>
                         </div>
                     </header>
 
