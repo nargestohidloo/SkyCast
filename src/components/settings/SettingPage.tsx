@@ -41,7 +41,7 @@ export default function SettingPage() {
         >
             <div dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="w-full min-w-0 py-2 sm:py-3">
                 <div className="min-w-0">
-                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="mb-4 min-w-0 sm:mb-5">
+                    <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="sticky top-2 z-30 mb-4 min-w-0 rounded-2xl bg-[var(--canvas)]/90 py-1 backdrop-blur-md sm:mb-5">
                         <div className="sm:hidden">
                             <div className="-mx-1 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                                 <div className="flex w-max min-w-full gap-2">
