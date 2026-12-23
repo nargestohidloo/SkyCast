@@ -148,12 +148,19 @@ export function useWeather(includeAir = true) {
             load(readActiveCity() ?? readPreferences(userId).home);
         }, 0);
 
-        window.addEventListener("skycast.activeCity.changed", syncActiveCity);
-        window.addEventListener("storage", syncActiveCity);
+        // Home (includeAir=true) writes this event itself after loading a city.
+        // Listening to the same event here would trigger an endless reload loop.
+        // Only secondary weather views should react to the active-city event.
+        if (!includeAir) {
+            window.addEventListener("skycast.activeCity.changed", syncActiveCity);
+            window.addEventListener("storage", syncActiveCity);
+        }
         return () => {
             clearTimeout(timer);
-            window.removeEventListener("skycast.activeCity.changed", syncActiveCity);
-            window.removeEventListener("storage", syncActiveCity);
+            if (!includeAir) {
+                window.removeEventListener("skycast.activeCity.changed", syncActiveCity);
+                window.removeEventListener("storage", syncActiveCity);
+            }
         };
     }, [load, userId, includeAir, activeCityKey]);
 
