@@ -51,9 +51,9 @@ export default function Profile() {
 
     return (
         <>
-            <section className="min-w-0 overflow-hidden rounded-2xl border border-blue-100/80 bg-white dark:border-[#2d4058] dark:bg-[#111f33]">
-                <div className="flex min-w-0 flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
-                    <div className="size-[76px] shrink-0 overflow-hidden rounded-full border border-blue-100 bg-slate-100 ring-4 ring-blue-50/70 dark:border-[#40536c] dark:bg-[#1b2b40] dark:ring-blue-400/10 sm:size-[84px]">
+            <section className="relative min-w-0 overflow-hidden rounded-2xl border border-blue-100/90 bg-gradient-to-br from-white via-sky-50/70 to-blue-50/80 shadow-[0_6px_20px_rgba(30,64,120,0.05)] dark:border-[#2d4562] dark:from-[#132238] dark:via-[#14263d] dark:to-[#172f4b]">
+                <div className="relative flex min-w-0 flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
+                    <div className="size-[76px] shrink-0 overflow-hidden rounded-full border-2 border-white bg-slate-100 ring-4 ring-sky-200/70 shadow-md shadow-blue-900/10 dark:border-[#496585] dark:bg-[#1b2b40] dark:ring-blue-400/20 sm:size-[84px]">
                         {image
                             ? <Image unoptimized src={image} alt={t("Profile photo", "عکس پروفایل")} width={256} height={256} className="size-full rounded-full object-contain" />
                             : user ? <span className="grid size-full place-items-center text-2xl font-semibold text-slate-600 dark:text-slate-200">{user.name.slice(0, 1).toUpperCase()}</span>
@@ -77,9 +77,9 @@ export default function Profile() {
                         {user ? t("Personal account", "حساب شخصی") : t("Browser profile", "پروفایل مرورگر")}
                     </div>
                 </div>
-                <div className="border-t border-blue-100/70 px-4 py-4 dark:border-[#293c54] sm:px-5">
+                <div className="border-t border-blue-100/80 bg-white/65 px-4 py-4 backdrop-blur-sm dark:border-[#2d4562] dark:bg-[#101f33]/45 sm:px-5">
                     {!user && (
-                        <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 dark:border-[#344963] dark:bg-[#17263b]">
+                        <div className="mb-4 rounded-xl border border-blue-100 bg-gradient-to-r from-sky-50 to-white px-3.5 py-3 dark:border-blue-400/15 dark:from-blue-500/10 dark:to-[#17263b]">
                             <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{t("You’re using SkyCast as a guest", "الان به‌عنوان مهمان از اسکای‌کست استفاده می‌کنی")}</p>
                             <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{t("Create an account to keep your profile and preferences when you sign in again.", "حساب بساز تا پروفایل و ترجیحاتت با ورود دوباره همراهت بمونن.")}</p>
                         </div>
@@ -92,8 +92,8 @@ export default function Profile() {
                 description={!user ? t("Your display name is saved in this browser. Sign in to manage contact details and a profile photo.", "نام نمایشی در همین مرورگر ذخیره می‌شه. برای مدیریت اطلاعات تماس و عکس پروفایل وارد شو.") : t("Manage the details connected to your SkyCast account.", "اطلاعات متصل به حساب اسکای‌کست رو مدیریت کن.")}>
                 <form onSubmit={save} className="space-y-4 sm:space-y-5">
                     {user && (
-                        <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-[#344963] dark:bg-[#17263b] sm:flex-row sm:items-center sm:p-3.5">
-                            <div className="size-11 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-slate-100 dark:border-[#40536c] dark:bg-[#1b2b40]">
+                        <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-blue-100/80 bg-gradient-to-r from-sky-50/70 to-white p-3 dark:border-[#344963] dark:from-[#172d47] dark:to-[#14243a] sm:flex-row sm:items-center sm:p-3.5">
+                            <div className="size-11 shrink-0 overflow-hidden rounded-full border border-blue-100 bg-white shadow-sm dark:border-[#40536c] dark:bg-[#1b2b40]">
                                 {image
                                     ? <Image unoptimized src={image} alt="" width={48} height={48} className="size-full rounded-full object-contain" />
                                     : <span className="grid size-full place-items-center text-base font-semibold text-slate-600 dark:text-slate-200">{user.name.slice(0, 1).toUpperCase()}</span>}
