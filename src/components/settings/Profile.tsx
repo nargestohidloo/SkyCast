@@ -45,58 +45,52 @@ export default function Profile() {
             const result = await authClient.updateUser({ name, image, phone, ...(username ? { username } : {}) });
             setNotice(result.error ? result.error.message || t("Check your details.", "اطلاعات را بررسی کنید.") : t("Profile saved.", "پروفایل ذخیره شد."));
         } catch {
-            setNotice(t("Unable to save. Try again.", "ذخیره نشد. دوباره تلاش کنید."));
+            setNotice(t("Unable to save. Try again.", "ذخیره نشد. دوباره تلاش کن."));
         } finally { setBusy(false); }
     }
 
     return (
         <>
-            <section className="relative min-w-0 overflow-hidden rounded-2xl border border-blue-100/90 bg-gradient-to-br from-white via-sky-50/70 to-blue-50/80 shadow-[0_6px_20px_rgba(30,64,120,0.05)] dark:border-[#2d4562] dark:from-[#132238] dark:via-[#14263d] dark:to-[#172f4b]">
-                <div className="relative flex min-w-0 flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
-                    <div className="size-[76px] shrink-0 overflow-hidden rounded-full border-2 border-white bg-slate-100 ring-4 ring-sky-200/70 shadow-md shadow-blue-900/10 dark:border-[#496585] dark:bg-[#1b2b40] dark:ring-blue-400/20 sm:size-[84px]">
+            <section className="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm shadow-slate-900/[0.025] dark:border-[#2d4562] dark:bg-[#111f33]">
+                <div className="flex min-w-0 flex-col gap-3 p-4 sm:flex-row sm:items-center sm:p-5">
+                    <div className="size-[72px] shrink-0 overflow-hidden rounded-full border-2 border-white bg-sky-50 shadow-sm ring-2 ring-sky-100 dark:border-[#496585] dark:bg-[#1b2b40] dark:ring-blue-400/20">
                         {image
                             ? <Image unoptimized src={image} alt={t("Profile photo", "عکس پروفایل")} width={256} height={256} className="size-full rounded-full object-contain" />
-                            : user ? <span className="grid size-full place-items-center text-2xl font-semibold text-slate-600 dark:text-slate-200">{user.name.slice(0, 1).toUpperCase()}</span>
-                                : <span className="grid size-full place-items-center text-slate-400 dark:text-slate-400"><UserRound size={30} strokeWidth={1.6} /></span>}
+                            : user ? <span className="grid size-full place-items-center text-2xl font-semibold text-blue-700 dark:text-sky-200">{user.name.slice(0, 1).toUpperCase()}</span>
+                                : <span className="grid size-full place-items-center text-slate-400"><UserRound size={28} /></span>}
                     </div>
                     <div className="min-w-0 flex-1">
-                        <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{t("Your profile", "پروفایل شما")}</span>
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-medium text-slate-600 dark:border-[#344963] dark:bg-[#18283d] dark:text-slate-300">
+                        <div className="mb-1 flex flex-wrap items-center gap-2">
+                            <span className="text-xs font-medium text-blue-700 dark:text-sky-300">{t("Profile overview", "نمای کلی پروفایل")}</span>
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2 py-1 text-[10px] font-medium text-slate-600 dark:bg-blue-500/10 dark:text-slate-300">
                                 <span className={user ? "size-1.5 rounded-full bg-emerald-500" : "size-1.5 rounded-full bg-slate-400"} />
                                 {user ? t("Signed in", "واردشده") : t("Guest mode", "حالت مهمان")}
                             </span>
                         </div>
-                        <h2 className="wrap-anywhere text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-xl">{settings.name}</h2>
-                        <p className="mt-1 truncate text-sm text-slate-500 dark:text-slate-400">
-                            {user?.email || t("Your preferences are saved in this browser.", "تنظیماتت در همین مرورگر ذخیره می‌شن.")}
-                        </p>
+                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">{settings.name}</h2>
+                        <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{user?.email || t("Your preferences are saved in this browser.", "تنظیماتت در همین مرورگر ذخیره می‌شن.")}</p>
                     </div>
-                    <div className="hidden shrink-0 items-center gap-2 text-xs text-slate-500 dark:text-slate-400 sm:flex">
-                        <ShieldCheck size={16} strokeWidth={1.7} />
-                        {user ? t("Personal account", "حساب شخصی") : t("Browser profile", "پروفایل مرورگر")}
+                    <div className="hidden items-center gap-1.5 text-xs text-slate-400 sm:flex">
+                        <ShieldCheck size={15} />{user ? t("Personal account", "حساب شخصی") : t("Browser profile", "پروفایل مرورگر")}
                     </div>
                 </div>
-                <div className="border-t border-blue-100/80 bg-white/65 px-4 py-4 backdrop-blur-sm dark:border-[#2d4562] dark:bg-[#101f33]/45 sm:px-5">
-                    {!user && (
-                        <div className="mb-4 rounded-xl border border-blue-100 bg-gradient-to-r from-sky-50 to-white px-3.5 py-3 dark:border-blue-400/15 dark:from-blue-500/10 dark:to-[#17263b]">
-                            <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{t("You’re using SkyCast as a guest", "الان به‌عنوان مهمان از اسکای‌کست استفاده می‌کنی")}</p>
-                            <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{t("Create an account to keep your profile and preferences when you sign in again.", "حساب بساز تا پروفایل و ترجیحاتت با ورود دوباره همراهت بمونن.")}</p>
-                        </div>
-                    )}
+                <div className="border-t border-slate-100 bg-sky-50/50 p-3.5 dark:border-[#263b55] dark:bg-[#14263d]">
+                    {!user && <div className="mb-3 text-xs leading-5 text-slate-600 dark:text-slate-300">
+                        {t("Create an account to keep your profile and preferences when you sign in again.", "حساب بساز تا پروفایل و تنظیماتت با ورود دوباره همراهت بمونن.")}
+                    </div>}
                     <AccountControls />
                 </div>
             </section>
 
             <Panel title={t("Personal information", "اطلاعات شخصی")}
                 description={!user ? t("Your display name is saved in this browser. Sign in to manage contact details and a profile photo.", "نام نمایشی در همین مرورگر ذخیره می‌شه. برای مدیریت اطلاعات تماس و عکس پروفایل وارد شو.") : t("Manage the details connected to your SkyCast account.", "اطلاعات متصل به حساب اسکای‌کست رو مدیریت کن.")}>
-                <form onSubmit={save} className="space-y-4 sm:space-y-5">
+                <form onSubmit={save} className="space-y-4">
                     {user && (
-                        <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-blue-100/80 bg-gradient-to-r from-sky-50/70 to-white p-3 dark:border-[#344963] dark:from-[#172d47] dark:to-[#14243a] sm:flex-row sm:items-center sm:p-3.5">
-                            <div className="size-11 shrink-0 overflow-hidden rounded-full border border-blue-100 bg-white shadow-sm dark:border-[#40536c] dark:bg-[#1b2b40]">
+                        <div className="flex min-w-0 flex-col gap-3 rounded-xl bg-sky-50/70 p-3 dark:bg-blue-500/[0.07] sm:flex-row sm:items-center">
+                            <div className="size-10 shrink-0 overflow-hidden rounded-full border border-sky-100 bg-white dark:border-[#40536c] dark:bg-[#1b2b40]">
                                 {image
                                     ? <Image unoptimized src={image} alt="" width={48} height={48} className="size-full rounded-full object-contain" />
-                                    : <span className="grid size-full place-items-center text-base font-semibold text-slate-600 dark:text-slate-200">{user.name.slice(0, 1).toUpperCase()}</span>}
+                                    : <span className="grid size-full place-items-center text-sm font-semibold text-blue-700 dark:text-sky-200">{user.name.slice(0, 1).toUpperCase()}</span>}
                             </div>
                             <div className="min-w-0 flex-1">
                                 <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{t("Profile photo", "عکس پروفایل")}</p>
@@ -131,7 +125,7 @@ export default function Profile() {
                         </>}
                     </div>
                     <Notice>{notice}</Notice>
-                    <div className="flex justify-end border-t border-slate-100 pt-4 dark:border-slate-800">
+                    <div className="flex justify-end border-t border-slate-100 pt-3 dark:border-slate-800">
                         <button className={primary} disabled={busy}><Check size={16} />{t("Save changes", "ذخیره تغییرات")}</button>
                     </div>
                 </form>
