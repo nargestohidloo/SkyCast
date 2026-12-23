@@ -27,24 +27,24 @@ export const danger = "inline-flex items-center justify-center gap-2 rounded-lg 
 export function Panel({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
     return (
         <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm shadow-slate-900/[0.025] dark:border-[#2d4562] dark:bg-[#111f33] dark:shadow-none">
-            <div className="flex items-start gap-2.5 border-b border-slate-100 px-4 py-3.5 dark:border-[#263b55] sm:px-5">
+            <div className="flex items-start gap-2.5 border-b border-slate-100 px-4 py-3.5 dark:border-[#263b55] sm:px-5 sm:py-4">
                 <span className="mt-1 h-5 w-1 shrink-0 rounded-full bg-blue-500" />
                 <div className="min-w-0">
                     <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">{title}</h2>
-                    {description && <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{description}</p>}
+                    {description && <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{description}</p>}
                 </div>
             </div>
-            <div className="space-y-3 p-3.5 sm:p-4">{children}</div>
+            <div className="space-y-3.5 p-4 sm:p-5">{children}</div>
         </section>
     );
 }
 
 export function Row({ title, text, children }: { title: string; text?: string; children: ReactNode }) {
     return (
-        <div className="flex min-w-0 flex-col items-stretch justify-between gap-2.5 border-b border-slate-100 py-3 first:pt-1 last:border-0 last:pb-1 sm:flex-row sm:items-center sm:gap-4 dark:border-[#263b55]">
+        <div className="flex min-w-0 flex-col items-stretch justify-between gap-3 border-b border-slate-100 py-3.5 first:pt-1 last:border-0 last:pb-1 sm:flex-row sm:items-center sm:gap-4 dark:border-[#263b55]">
             <div className="min-w-0 flex-1">
                 <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{title}</h3>
-                {text && <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{text}</p>}
+                {text && <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{text}</p>}
             </div>
             <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:justify-end [&>button:not([role=switch])]:w-full [&>select]:w-full sm:[&>button:not([role=switch])]:w-auto sm:[&>select]:w-40">{children}</div>
         </div>
