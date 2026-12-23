@@ -40,13 +40,13 @@ export default function SettingPage() {
                     </span>
                     <div className="min-w-0 flex-1">
                         <h2 className="text-sm font-bold text-slate-900 dark:text-white">{t("Make SkyCast yours", "اسکای‌کست رو مطابق سلیقه‌ات بچین")}</h2>
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t("Your account, privacy and app preferences.", "حساب، حریم خصوصی و تنظیمات برنامه؛ همه یک‌جا.")}</p>
+                        <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{t("Your account, privacy and app preferences.", "حساب، حریم خصوصی و تنظیمات برنامه؛ همه یک‌جا.")}</p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-sky-100 bg-sky-50 px-3 py-1.5 text-[10px] font-semibold text-blue-700 dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-sky-200">
+                    <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-sky-100 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-sky-200">
                         <Check size={13} strokeWidth={2.4} />
                         <span>{t("Changes are saved as you go.", "تغییراتت همون لحظه ذخیره می‌شن.")}</span>
                     </div>
-                    <span className="hidden rounded-full bg-sky-50 px-3 py-1 text-[10px] font-semibold text-blue-700 sm:inline-flex dark:bg-blue-500/10 dark:text-sky-200">SKYCAST</span>
+                    <span className="hidden rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-blue-700 sm:inline-flex dark:bg-blue-500/10 dark:text-sky-200">SKYCAST</span>
                 </section>
 
                 <nav aria-label={t("Settings categories", "دسته‌های تنظیمات")} className="min-w-0 rounded-2xl border border-sky-100 bg-white p-1.5 shadow-sm shadow-blue-900/[0.03] dark:border-[#2d4562] dark:bg-[#111f33]">
@@ -60,7 +60,7 @@ export default function SettingPage() {
                                         ? "flex min-h-10 shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-start text-white shadow-sm shadow-blue-600/20 transition-colors"
                                         : "flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-start text-slate-600 transition-colors hover:bg-sky-50 hover:text-blue-700 dark:text-slate-300 dark:hover:bg-blue-500/10 dark:hover:text-sky-200"}>
                                     <Icon size={16} strokeWidth={1.9} />
-                                    <span className="whitespace-nowrap text-xs font-semibold">{fa ? persian : label}</span>
+                                    <span className="whitespace-nowrap text-sm font-semibold">{fa ? persian : label}</span>
                                 </button>
                             );
                         })}
@@ -73,7 +73,7 @@ export default function SettingPage() {
                             <ActiveIcon size={17} />
                         </span>
                         <h2 className="text-sm font-bold text-slate-800 dark:text-white">{fa ? active.fa : active.label}</h2>
-                        <span className="ms-auto text-[10px] font-medium text-slate-400">{String(sections.findIndex(item => item.id === page) + 1).padStart(2, "0")} / 05</span>
+                        <span className="ms-auto text-xs font-medium text-slate-400">{String(sections.findIndex(item => item.id === page) + 1).padStart(2, "0")} / 05</span>
                     </header>
                     <div className="min-w-0 space-y-3">
                         {page === "account" && <Profile />}
