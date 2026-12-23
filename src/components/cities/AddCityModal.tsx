@@ -7,7 +7,7 @@ import { getWeather, searchCities } from "@/services/weather";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerProps) {
-    const { t } = useLocale();
+    const { t, locale } = useLocale();
     const dialog = useRef<HTMLDialogElement>(null);
     const [query, setQuery] = useState("");
     const [cities, setCities] = useState<City[]>([]);
@@ -26,7 +26,7 @@ export default function AddCityModal({ onAddCity, handleAddCity }: CitiesBannerP
         let active = true;
         const timer = setTimeout(async () => {
             try {
-                const results = await searchCities(query.trim());
+                const results = await searchCities(query.trim(), locale);
                 if (!active) return;
                 setCities(results);
                 setMessage(results.length ? "" : t("noSearchResults"));
