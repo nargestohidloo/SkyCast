@@ -122,12 +122,12 @@ export default function PopularCityDetailsPage() {
 
     return (
         <MainLayout headerTitle={city.name} headerSubtitle={city.country} headerIcon="cities">
-            <div className="city-detail-page w-full min-w-0 space-y-3 rounded-3xl border border-[#dce7f5] bg-[#f5f8fd] p-3 shadow-[0_10px_35px_rgba(37,76,130,0.045)] sm:space-y-4 sm:p-4 lg:p-5 dark:border-slate-800 dark:bg-[#101c2d]">
+            <div className="city-detail-page w-full min-w-0 space-y-5 pb-6 sm:space-y-6 lg:space-y-7">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <Link href={`/${locale}/cities`} className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-300">
                         <ArrowLeft size={16} /> {t("backToCities")}
                     </Link>
-                    <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-800 dark:hover:bg-slate-800">
+                    <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100 disabled:opacity-60 dark:bg-blue-400/10 dark:text-blue-200 dark:hover:bg-blue-400/15">
                         <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
                         {t("refresh")}
                     </button>
@@ -144,19 +144,19 @@ export default function PopularCityDetailsPage() {
                     </div>
                 ) : weather ? (
                     <>
-                        <section className="city-current-weather-card overflow-hidden rounded-[24px] border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:rounded-[28px] sm:p-8">
-                            <div className="flex flex-col items-stretch justify-between gap-5 sm:flex-row sm:items-center sm:gap-8">
+                        <section className="city-current-weather-card relative isolate overflow-hidden rounded-[30px] bg-gradient-to-br from-[#dceeff] via-[#edf6ff] to-[#f8fbff] p-5 shadow-[0_18px_55px_rgba(54,116,190,0.12)] sm:rounded-[36px] sm:p-9 lg:p-11 dark:from-[#142b49] dark:via-[#10233d] dark:to-[#0d1b30] dark:shadow-[0_20px_60px_rgba(0,0,0,0.22)]">
+                            <div className="pointer-events-none absolute -end-12 -top-20 size-64 rounded-full bg-blue-300/25 blur-3xl dark:bg-blue-400/10" /><div className="pointer-events-none absolute -bottom-28 start-1/3 size-72 rounded-full bg-sky-300/20 blur-3xl dark:bg-sky-400/10" /><div className="relative flex flex-col items-start justify-between gap-7 sm:flex-row sm:items-center sm:gap-8">
                                 <div>
                                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t("currentWeather")}</p>
-                                    <div className="mt-4 flex items-center gap-5">
-                                        {createElement(getWeatherIcon(weather.current.weather_code, weather.current.is_day), { size: 54, strokeWidth: 1.5, className: "text-blue-500 dark:text-blue-400" })}
+                                    <div className="mt-5 flex items-center gap-4 sm:gap-6">
+                                        {createElement(getWeatherIcon(weather.current.weather_code, weather.current.is_day), { size: 76, strokeWidth: 1.35, className: "text-blue-600 drop-shadow-[0_8px_18px_rgba(37,99,235,0.18)] dark:text-sky-300 sm:!h-24 sm:!w-24" })}
                                         <div>
-                                            <p className="text-5xl font-semibold tracking-tight text-slate-950 tabular-nums dark:text-white sm:text-6xl">{fmt.number(fmt.temp(weather.current.temperature_2m))}{fmt.degree}</p>
-                                            <p className="mt-2 text-sm font-medium text-slate-500 dark:text-slate-400">{getCondition(weather.current.weather_code, text)}</p>
+                                            <p className="text-6xl font-semibold tracking-[-0.06em] text-[#17385f] tabular-nums dark:text-white sm:text-7xl lg:text-8xl">{fmt.number(fmt.temp(weather.current.temperature_2m))}{fmt.degree}</p>
+                                            <p className="mt-2 text-sm font-semibold text-blue-700/80 dark:text-sky-200/80">{getCondition(weather.current.weather_code, text)}</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50/80 p-3 text-sm dark:border-slate-700 dark:bg-slate-950/70 sm:w-56 sm:p-4">
+                                <div className="w-full min-w-0 rounded-[22px] bg-white/65 p-4 text-sm shadow-[inset_0_1px_0_rgba(255,255,255,.75)] backdrop-blur-md sm:w-60 sm:p-5 dark:bg-white/[0.06] dark:shadow-none">
                                     <p className="flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{t("todaysHigh")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[0]))}{fmt.degree}</strong></p>
                                     <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{t("todaysLow")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[0]))}{fmt.degree}</strong></p>
                                     <p className="mt-3 flex items-center justify-between gap-5 text-slate-500 dark:text-slate-400"><span>{text("Local time", "ساعت محلی")}</span><strong className="font-semibold text-slate-800 dark:text-slate-100">{new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", timeZone: weather.timezone }).format(new Date())}</strong></p>
@@ -167,12 +167,12 @@ export default function PopularCityDetailsPage() {
                         <section className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
                             {metricCards.map(item => {
                                 const Icon = item.icon;
-                                return <article key={item.label} className="city-detail-metric-card rounded-2xl border bg-white p-4 shadow-sm transition-colors"><div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"><span className="city-detail-icon-tile flex size-8 items-center justify-center rounded-lg"><Icon size={16} /></span>{item.label}</div><p className="mt-3 text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">{item.value}</p></article>;
+                                return <article key={item.label} className="city-detail-metric-card rounded-[22px] border-0 bg-white p-4 shadow-[0_8px_28px_rgba(30,64,120,0.055)] transition-all hover:-translate-y-0.5 sm:p-5 dark:bg-[#14243a]"><div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"><span className="city-detail-icon-tile flex size-8 items-center justify-center rounded-lg"><Icon size={16} /></span>{item.label}</div><p className="mt-3 text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">{item.value}</p></article>;
                             })}
                         </section>
 
                         <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <article className="city-detail-info-card flex items-center gap-3 rounded-2xl border bg-white px-4 py-3.5">
+                            <article className="city-detail-info-card flex items-center gap-3 rounded-[22px] border-0 bg-white px-4 py-4 shadow-[0_8px_28px_rgba(30,64,120,0.05)] dark:bg-[#14243a]">
                                 <span className="city-detail-icon-tile flex size-9 shrink-0 items-center justify-center rounded-xl"><Clock3 size={17} /></span>
                                 <span className="min-w-0"><span className="block text-xs text-slate-500 dark:text-slate-400">{text("Time zone", "منطقه زمانی")}</span><strong className="mt-1 block truncate text-sm font-medium text-slate-800 dark:text-slate-100">{weather.timezone}</strong></span>
                             </article>
@@ -182,33 +182,33 @@ export default function PopularCityDetailsPage() {
                             </article>
                         </section>
 
-                        <section className="rounded-2xl border border-slate-100 bg-white p-3 shadow-sm sm:p-5">
+                        <section className="rounded-[26px] border-0 bg-white p-4 shadow-[0_10px_35px_rgba(30,64,120,0.055)] sm:p-6 dark:bg-[#14243a] dark:shadow-none">
                             <h2 className="mb-4 text-base font-bold text-slate-900">{text("7-day forecast", "پیش‌بینی ۷ روز آینده")}</h2>
                             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
                                 {weather.daily.time.map((date, index) => {
                                     const Icon = getWeatherIcon(weather.daily.weather_code[index], 1);
                                     const label = index === 0 ? text("Today", "امروز") : new Date(date + "T12:00:00").toLocaleDateString(fmt.locale, { weekday: "short", timeZone: weather.timezone });
-                                    return <article key={date} className="rounded-xl bg-slate-50 p-3 text-center"><p className="text-xs font-semibold text-slate-500">{label}</p><Icon size={24} className="mx-auto my-3 text-blue-500" /><p className="text-sm font-bold text-slate-800">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[index]))}{fmt.degree}</p><p className="mt-1 text-xs text-slate-400">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[index]))}{fmt.degree}</p><p className="mt-2 text-[10px] text-slate-500">{fmt.number(weather.daily.precipitation_sum?.[index] ?? 0)} {fmt.depth}</p></article>;
+                                    return <article key={date} className="rounded-2xl bg-[#f1f7ff] p-3 text-center dark:bg-[#1b3553]"><p className="text-xs font-semibold text-slate-500">{label}</p><Icon size={24} className="mx-auto my-3 text-blue-500" /><p className="text-sm font-bold text-slate-800">{fmt.number(fmt.temp(weather.daily.temperature_2m_max[index]))}{fmt.degree}</p><p className="mt-1 text-xs text-slate-400 dark:text-slate-500">{fmt.number(fmt.temp(weather.daily.temperature_2m_min[index]))}{fmt.degree}</p><p className="mt-2 text-[10px] text-slate-500">{fmt.number(weather.daily.precipitation_sum?.[index] ?? 0)} {fmt.depth}</p></article>;
                                 })}
                             </div>
                         </section>
 
                         <section className="grid min-w-0 gap-3 sm:gap-4 lg:grid-cols-2">
-                            <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5">
+                            <div className="rounded-[26px] border-0 bg-white p-4 shadow-[0_10px_35px_rgba(30,64,120,0.055)] sm:p-6 dark:bg-[#14243a] dark:shadow-none">
                                 <h2 className="mb-4 text-base font-bold text-slate-900">{t("nextHours")}</h2>
                                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                                     {weather.hourly.time.map((time, index) => ({ time, index })).filter(item => item.time >= weather.current.time).slice(0, 12).filter((_, index) => index % 2 === 0).map(({ time, index }) => (
-                                        <div key={time} className="rounded-xl bg-slate-50 px-2 py-3 text-center"><p className="text-[11px] text-slate-500">{fmt.time(time)}</p><p className="mt-2 text-sm font-bold text-slate-800">{fmt.number(fmt.temp(weather.hourly.temperature_2m[index]))}{fmt.degree}</p><p className="mt-1 text-[10px] text-slate-500">{fmt.number(weather.hourly.wind_speed_10m[index], 0)} km/h</p></div>
+                                        <div key={time} className="rounded-xl bg-slate-50 px-2 py-3 text-center"><p className="text-[11px] text-slate-500">{fmt.time(time)}</p><p className="mt-2 text-sm font-bold text-slate-800 dark:text-slate-100">{fmt.number(fmt.temp(weather.hourly.temperature_2m[index]))}{fmt.degree}</p><p className="mt-1 text-[10px] text-slate-500">{fmt.number(weather.hourly.wind_speed_10m[index], 0)} km/h</p></div>
                                     ))}
                                 </div>
                             </div>
-                            <div className="city-sun-air-card rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5">
+                            <div className="city-sun-air-card rounded-[26px] border-0 bg-white p-4 shadow-[0_10px_35px_rgba(30,64,120,0.055)] sm:p-6 dark:bg-[#14243a] dark:shadow-none">
                                 <h2 className="mb-4 text-base font-bold text-slate-900">{t("sunAndAir")}</h2>
                                 <div className="grid grid-cols-2 gap-3">
-                                    <div className="city-sun-air-tile rounded-xl bg-amber-50 p-3"><Sunrise size={18} className="text-amber-600" /><p className="mt-2 text-xs text-slate-500">{text("Sunrise", "طلوع آفتاب")}</p><p className="mt-1 font-bold text-slate-800">{fmt.time(weather.daily.sunrise[0])}</p></div>
-                                    <div className="city-sun-air-tile rounded-xl bg-orange-50 p-3"><Sunset size={18} className="text-orange-600" /><p className="mt-2 text-xs text-slate-500">{text("Sunset", "غروب آفتاب")}</p><p className="mt-1 font-bold text-slate-800">{fmt.time(weather.daily.sunset[0])}</p></div>
-                                    <div className="city-sun-air-tile rounded-xl bg-sky-50 p-3"><Gauge size={18} className="text-sky-600" /><p className="mt-2 text-xs text-slate-500">{t("uvIndex")}</p><p className="mt-1 font-bold text-slate-800">{air?.uv_index != null ? fmt.number(air.uv_index, 0) : "—"}</p><p className="mt-1 text-[10px] text-slate-500">{t("current")}</p></div>
-                                    <div className="city-sun-air-tile rounded-xl bg-emerald-50 p-3"><Droplets size={18} className="text-emerald-600" /><p className="mt-2 text-xs text-slate-500">{t("europeanAqi")}</p><p className="mt-1 font-bold text-slate-800">{air?.european_aqi != null ? fmt.number(air.european_aqi, 0) : "—"}</p><p className="mt-1 text-[10px] text-slate-500">{t("current")}</p></div>
+                                    <div className="city-sun-air-tile rounded-2xl bg-[#eff6ff] p-3 dark:bg-[#1b3553]"><Sunrise size={18} className="text-blue-600 dark:text-sky-300" /><p className="mt-2 text-xs text-slate-500">{text("Sunrise", "طلوع آفتاب")}</p><p className="mt-1 font-bold text-slate-800 dark:text-slate-100">{fmt.time(weather.daily.sunrise[0])}</p></div>
+                                    <div className="city-sun-air-tile rounded-2xl bg-[#eff6ff] p-3 dark:bg-[#1b3553]"><Sunset size={18} className="text-blue-600 dark:text-sky-300" /><p className="mt-2 text-xs text-slate-500">{text("Sunset", "غروب آفتاب")}</p><p className="mt-1 font-bold text-slate-800">{fmt.time(weather.daily.sunset[0])}</p></div>
+                                    <div className="city-sun-air-tile rounded-2xl bg-[#eff6ff] p-3 dark:bg-[#1b3553]"><Gauge size={18} className="text-blue-600 dark:text-sky-300" /><p className="mt-2 text-xs text-slate-500">{t("uvIndex")}</p><p className="mt-1 font-bold text-slate-800">{air?.uv_index != null ? fmt.number(air.uv_index, 0) : "—"}</p><p className="mt-1 text-[10px] text-slate-500">{t("current")}</p></div>
+                                    <div className="city-sun-air-tile rounded-2xl bg-[#eff6ff] p-3 dark:bg-[#1b3553]"><Droplets size={18} className="text-blue-600 dark:text-sky-300" /><p className="mt-2 text-xs text-slate-500">{t("europeanAqi")}</p><p className="mt-1 font-bold text-slate-800">{air?.european_aqi != null ? fmt.number(air.european_aqi, 0) : "—"}</p><p className="mt-1 text-[10px] text-slate-500">{t("current")}</p></div>
                                 </div>
                             </div>
                         </section>
