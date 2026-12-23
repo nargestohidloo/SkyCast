@@ -33,7 +33,7 @@ export default function CitySearchModal({ query, onClose, onViewed }: CitySearch
             try {
                 let city: City | undefined;
                 if (typeof query === "string") {
-                    const cities = await searchCities(query);
+                    const cities = await searchCities(query, locale);
                     if (closed) return;
                     city = cities.find(item => item.name.toLowerCase() === query.toLowerCase()) ?? cities[0];
                 } else {
