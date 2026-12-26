@@ -176,8 +176,11 @@ SkyCast includes automated end-to-end testing with **Playwright**, alongside cod
 
 ## 🌐 Live Demo
 
-\<p align="center">   \<a href="[https://sky-cast-swart-rho.vercel.app/](https://sky-cast-swart-rho.vercel.app/)">     \<strong>[https://sky-cast-swart-rho.vercel.app/](https://sky-cast-swart-rho.vercel.app/)\</strong>   \</a> \</p>
-
+<p align="center">
+  <a href="https://sky-cast-swart-rho.vercel.app/">
+    <strong>https://sky-cast-swart-rho.vercel.app/</strong>
+  </a>
+</p>
 ---
 
 ## 👩‍💻 About the Developer
