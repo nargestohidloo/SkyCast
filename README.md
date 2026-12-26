@@ -10,15 +10,15 @@ It brings together real-time weather conditions, forecasts, air quality informat
 
 Designed with a clean interface and a focus on user experience, SkyCast makes it easy to explore weather conditions across different locations.
 
-\<p align="center">
-&#x20; \<a href="[https://sky-cast-swart-rho.vercel.app/](https://sky-cast-swart-rho.vercel.app/)">
-&#x20;   \<strong>🌐 Explore Live Demo\</strong>
-&#x20; \</a>
-&#x20; \&nbsp; · \&nbsp;
-&#x20; \<a href="[https://github.com/nargestohidloo/SkyCast](https://github.com/nargestohidloo/SkyCast)">
-&#x20;   \<strong>💻 View Repository\</strong>
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://sky-cast-swart-rho.vercel.app/">
+    <strong>🌐 Explore Live Demo</strong>
+  </a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/nargestohidloo/SkyCast">
+    <strong>💻 View Repository</strong>
+  </a>
+</p>
 
 ---
 
@@ -181,7 +181,6 @@ SkyCast includes automated end-to-end testing with **Playwright**, alongside cod
     <strong>https://sky-cast-swart-rho.vercel.app/</strong>
   </a>
 </p>
----
 
 ## 👩‍💻 About the Developer
 
