@@ -25,13 +25,15 @@ Designed with a clean interface and a focus on user experience, SkyCast makes it
 
 ## 📸 Preview
 
-\<p align="center">
-&#x20; \<img
-&#x20;   src="[https://github.com/user-attachments/assets/d9799c89-6be5-4dc0-b4fe-049c33ef95fe](https://github.com/user-attachments/assets/d9799c89-6be5-4dc0-b4fe-049c33ef95fe)"
-&#x20;   alt="SkyCast Dashboard Preview"
-&#x20;   width="700"
-&#x20; />
-\</p>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/d9799c89-6be5-4dc0-b4fe-049c33ef95fe"
+    alt="SkyCast Dashboard Preview"
+    width="700"
+  />
+</p>
+
 
 ---
 
