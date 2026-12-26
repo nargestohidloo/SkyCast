@@ -199,7 +199,12 @@ The GitHub Actions CI workflow validates the application through:
 
 ## 🌐 Live Demo
 
-\<p align="center">   \<a href="[https://sky-cast-swart-rho.vercel.app/](https://sky-cast-swart-rho.vercel.app/)">     \<strong>Explore SkyCast →\</strong>   \</a> \</p>
+
+<p align="center">
+  <a href="https://sky-cast-swart-rho.vercel.app/">
+    <strong>Explore SkyCast →</strong>
+  </a>
+</p>
 
 ---
 
