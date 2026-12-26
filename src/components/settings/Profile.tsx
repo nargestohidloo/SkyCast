@@ -25,12 +25,11 @@ async function photoData(file: File) {
 
 export default function Profile() {
     const { user, settings, change, t, notice, setNotice } = useSettings();
-    const [image, setImage] = useState(user?.image ?? null);
+    const baseImage = user?.image ?? null;
+    const [imageDraft, setImageDraft] = useState<{ base: string | null; value: string | null } | null>(null);
+    const image = imageDraft?.base === baseImage ? imageDraft.value : baseImage;
+    const updateImage = (value: string | null) => setImageDraft({ base: baseImage, value });
     const [busy, setBusy] = useState(false);
-
-    useEffect(() => {
-        setImage(user?.image ?? null);
-    }, [user?.image]);
 
     async function save(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -106,13 +105,13 @@ export default function Profile() {
                                             if (!file) return;
                                             setBusy(true);
                                             try {
-                                                setImage(await photoData(file));
+                                                updateImage(await photoData(file));
                                                 setNotice(t("Save changes to apply.", "برای اعمال تغییرات ذخیره کن."));
                                             } catch { setNotice(t("Choose a JPG, PNG or WebP under 5 MB.", "یک تصویر JPG، PNG یا WebP زیر ۵ مگابایت انتخاب کن.")); }
                                             finally { setBusy(false); }
                                         }} />
                                 </label>
-                                {image && <button type="button" className="rounded-lg px-2.5 py-2 text-xs font-medium text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-rose-400/10 dark:hover:text-rose-300" onClick={() => setImage(null)}>{t("Remove", "حذف")}</button>}
+                                {image && <button type="button" className="rounded-lg px-2.5 py-2 text-xs font-medium text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-rose-400/10 dark:hover:text-rose-300" onClick={() => updateImage(null)}>{t("Remove", "حذف")}</button>}
                             </div>
                         </div>
                     )}
