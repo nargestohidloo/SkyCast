@@ -6,26 +6,33 @@
 
 SkyCast is a modern, responsive weather dashboard built with **Next.js, React, and TypeScript**.
 
-It brings together real-time weather conditions, forecasts, air quality information, interactive maps, city exploration, and weather insights in one place.
+It brings together weather forecasts, air quality information, interactive maps, city exploration, and weather insights in one application.
 
 Designed with a clean interface and a focus on user experience, SkyCast makes it easy to explore weather conditions across different locations.
 
-<p align="center">
-  <a href="https://sky-cast-swart-rho.vercel.app/">
-    <strong>🌐 Explore Live Demo</strong>
-  </a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/nargestohidloo/SkyCast">
-    <strong>💻 View Repository</strong>
-  </a>
-</p>
+\<p align="center">
+&#x20; \<a href="[https://sky-cast-swart-rho.vercel.app/](https://sky-cast-swart-rho.vercel.app/)">
+&#x20;   \<strong>🌐 Explore Live Demo\</strong>
+&#x20; \</a>
+&#x20; \&nbsp; · \&nbsp;
+&#x20; \<a href="[https://github.com/nargestohidloo/SkyCast](https://github.com/nargestohidloo/SkyCast)">
+&#x20;   \<strong>💻 View Repository\</strong>
+&#x20; \</a>
+\</p>
 
 ---
 
 ## 📸 Preview
 
-<img width="1254" height="1254" alt="59e92921-b7f9-4198-a6ad-f9292b915626" src="https://github.com/user-attachments/assets/d9799c89-6be5-4dc0-b4fe-049c33ef95fe" />
+\<p align="center">
+&#x20; \<img
+&#x20;   src="[https://github.com/user-attachments/assets/d9799c89-6be5-4dc0-b4fe-049c33ef95fe](https://github.com/user-attachments/assets/d9799c89-6be5-4dc0-b4fe-049c33ef95fe)"
+&#x20;   alt="SkyCast Dashboard Preview"
+&#x20;   width="700"
+&#x20; />
+\</p>
 
+---
 
 ## ✨ Features
 
@@ -47,10 +54,10 @@ Designed with a clean interface and a focus on user experience, SkyCast makes it
 
 ### 🌫️ Air Quality & UV Index
 
-- Explore air quality information.
-- View the European Air Quality Index (European AQI).
-- Monitor UV index levels.
-- View environmental condition indicators.
+- European Air Quality Index (European AQI).
+- Current UV index information.
+- Hourly air quality information.
+- Environmental condition indicators.
 
 ### 🗺️ Interactive Weather Maps
 
@@ -61,11 +68,12 @@ Designed with a clean interface and a focus on user experience, SkyCast makes it
 
 ### 📊 Reports & Insights
 
-- Visualize weather data through interactive charts.
-- Explore daily temperature variations.
-- Identify the warmest and coldest days.
-- Review precipitation totals and UV index information.
-- Explore daily weather breakdowns.
+- Interactive weather charts.
+- Daily temperature variations.
+- Warmest and coldest days.
+- Precipitation summaries.
+- Peak UV index information.
+- Daily weather breakdowns.
 
 ### ⚙️ Personalization & Accounts
 
@@ -121,7 +129,7 @@ public/
 
 ### Prerequisites
 
-- Node.js
+- Node.js 24.x
 - npm
 - Git
 
@@ -151,7 +159,9 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-**Note:** Weather features can be explored without an account. Account and authentication features require the appropriate database and authentication configuration.
+**Note:** Weather features can be explored without an account. Account and authentication features require database and authentication environment variables to be configured locally.
+
+Never commit private credentials or environment files to GitHub.
 
 ---
 
@@ -167,19 +177,25 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 🧪 Testing
+## 🧪 Testing & Continuous Integration
 
-SkyCast includes automated end-to-end testing with **Playwright**, alongside code quality and TypeScript checks.
+SkyCast uses **Playwright** for end-to-end testing.
+
+The GitHub Actions CI workflow validates the application through:
+
+- Application TypeScript checks.
+- End-to-end test TypeScript checks.
+- ESLint.
+- Production build.
+- Playwright end-to-end tests.
 
 ---
 
 ## 🌐 Live Demo
 
-<p align="center">
-  <a href="https://sky-cast-swart-rho.vercel.app/">
-    <strong>https://sky-cast-swart-rho.vercel.app/</strong>
-  </a>
-</p>
+\<p align="center">   \<a href="[https://sky-cast-swart-rho.vercel.app/](https://sky-cast-swart-rho.vercel.app/)">     \<strong>Explore SkyCast →\</strong>   \</a> \</p>
+
+---
 
 ## 👩‍💻 About the Developer
 
@@ -190,12 +206,12 @@ SkyCast is my first project built with React and Next.js.
 
 I created it to challenge myself, put my frontend development knowledge into practice, and gain hands-on experience with modern web technologies.
 
-Building SkyCast gave me the opportunity to work with APIs, reusable components, TypeScript, responsive interfaces, authentication, and application architecture.
+Throughout this project, I worked with APIs, reusable components, TypeScript, responsive interfaces, authentication, and application architecture.
 
 ### Connect with me
 
 - GitHub: [@nargestohidloo](https://github.com/nargestohidloo)
-- Repository: [SkyCast](https://github.com/nargestohidloo/SkyCast)
+- Project: [SkyCast Repository](https://github.com/nargestohidloo/SkyCast)
 
 ---
 
