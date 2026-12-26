@@ -4,7 +4,9 @@
 
 **Explore the weather. Understand your world.**
 
-SkyCast is a modern, responsive weather dashboard built with **Next.js, React, and TypeScript**. It brings weather forecasts, air quality information, interactive maps, city exploration, and weather insights together in one place.
+SkyCast is a modern, responsive weather dashboard built with **Next.js, React, and TypeScript**.
+
+It brings together real-time weather conditions, forecasts, air quality information, interactive maps, city exploration, and weather insights in one place.
 
 Designed with a clean interface and a focus on user experience, SkyCast makes it easy to explore weather conditions across different locations.
 
@@ -22,11 +24,7 @@ Designed with a clean interface and a focus on user experience, SkyCast makes it
 
 ## 📸 Preview
 
-\<!-- Add your actual SkyCast screenshots here -->
-
-\<p align="center">
-&#x20; \<img src="public/Figma/home.png" alt="SkyCast Home Dashboard" width="100%" />
-\</p>
+\<!-- Add actual SkyCast screenshots here -->
 
 ---
 
@@ -51,9 +49,9 @@ Designed with a clean interface and a focus on user experience, SkyCast makes it
 ### 🌫️ Air Quality & UV Index
 
 - Explore air quality information.
-- View European Air Quality Index (European AQI).
+- View the European Air Quality Index (European AQI).
 - Monitor UV index levels.
-- Get environmental condition indicators.
+- View environmental condition indicators.
 
 ### 🗺️ Interactive Weather Maps
 
@@ -115,8 +113,7 @@ src/
 └── types/        # TypeScript definitions
 
 public/
-├── Figma/
-└── images/
+└── images/       # Static images and assets
 ```
 
 ---
@@ -125,7 +122,7 @@ public/
 
 ### Prerequisites
 
-- Node.js 24.x
+- Node.js
 - npm
 - Git
 
@@ -144,39 +141,18 @@ cd SkyCast
 ### 3. Install dependencies
 
 ```bash
-npm ci
+npm install
 ```
 
-### 4. Configure environment variables
-
-Weather browsing works without an account.
-
-Account features require a PostgreSQL database and a private authentication secret.
-
-Copy the example environment file:
-
-```bash
-cp .env.example .env.local
-```
-
-Configure your own credentials:
-
-```env
-DATABASE_URL="your_postgresql_connection_string"
-BETTER_AUTH_SECRET="your_private_auth_secret"
-```
-
-For additional account setup and deployment information, see [ACCOUNTS.md](./ACCOUNTS.md).
-
-**Important:** Never commit `.env.local` or expose private credentials.
-
-### 5. Start the development server
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+**Note:** Weather features can be explored without an account. Account and authentication features require the appropriate database and authentication configuration.
 
 ---
 
@@ -194,7 +170,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 🧪 Testing
 
-SkyCast includes automated end-to-end testing with **Playwright**, alongside code quality and type-checking workflows.
+SkyCast includes automated end-to-end testing with **Playwright**, alongside code quality and TypeScript checks.
 
 ---
 
