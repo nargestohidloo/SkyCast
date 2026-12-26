@@ -226,6 +226,7 @@ Throughout this project, I worked with APIs, reusable components, TypeScript, re
 
 ---
 
-\<p align="center">
-&#x20; \<strong>Built with passion, curiosity, and a love for creating. 💙\</strong>
-\</p>
+
+<p align="center">
+  <strong>Built with passion, curiosity, and a love for creating. 💙</strong>
+</p>
