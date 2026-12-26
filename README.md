@@ -24,7 +24,7 @@ Designed with a clean interface and a focus on user experience, SkyCast makes it
 
 ## 📸 Preview
 
-\<!-- Add actual SkyCast screenshots here -->
+![Uploading 59e92921-b7f9-4198-a6ad-f9292b915626.png…]()
 
 ---
 
