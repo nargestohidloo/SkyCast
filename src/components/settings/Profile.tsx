@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Camera, Check, ShieldCheck, UserRound } from "lucide-react";
 import AccountControls from "@/components/account/AccountControls";
 import { authClient } from "@/lib/auth-client";

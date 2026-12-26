@@ -2,103 +2,128 @@
 
 ### Modern Weather Dashboard
 
-A modern, responsive weather dashboard built with **Next.js, React, and TypeScript**, designed to make weather information easy to explore through a clean and intuitive interface.
+**Explore the weather. Understand your world.**
 
-SkyCast brings together current weather conditions, forecasts, air quality information, interactive maps, and weather insights in one application.
+SkyCast is a modern, responsive weather dashboard built with **Next.js, React, and TypeScript**.
+
+It brings together weather forecasts, air quality information, interactive maps, city exploration, and weather insights in one application.
+
+Designed with a clean interface and a focus on user experience, SkyCast makes it easy to explore weather conditions across different locations.
+
 
 <p align="center">
   <a href="https://sky-cast-swart-rho.vercel.app/">
-    <strong>🌐 Explore the Live Demo</strong>
+    <strong>🌐 Explore Live Demo</strong>
+  </a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/nargestohidloo/SkyCast">
+    <strong>💻 View Repository</strong>
   </a>
 </p>
 
 ---
 
+## 📸 Preview
+
+<img width="1672" height="941" alt="48e3233b-5849-4954-83dc-710905c64063" src="https://github.com/user-attachments/assets/3363166f-0d93-48e2-82f7-095d2ec3b710" />
+<img width="1672" height="941" alt="39da4baa-a82d-4cf9-bbfb-8e313b270642" src="https://github.com/user-attachments/assets/700c089a-dcc1-4964-a9e5-bc20864b1c80" />
+
+---
+
 ## ✨ Features
 
-### 🌡️ Weather Information
-- **Current Weather:** Explore current temperature and weather conditions.
-- **Feels Like Temperature:** View the perceived temperature.
-- **Weather Details:** Access information such as humidity and wind speed.
-- **Daily Forecast:** Explore upcoming weather conditions.
-- **7-Day Forecast:** View weather predictions for the next seven days.
-- **Hourly Forecast:** Follow weather changes throughout the day.
+### 🌡️ Weather & Forecasts
 
-### 🌍 Cities
-- **City Search:** Search for cities and explore their weather information.
-- **City Weather Details:** View weather information for individual cities.
-- **Favorite Cities:** Keep track of selected cities.
+- Current weather conditions and temperature.
+- Feels-like temperature, humidity, and wind information.
+- Hourly weather forecasts.
+- 7-day weather forecasts.
+- Sunrise and sunset information.
 
-### 🌫️ Air Quality
-- Explore air quality information.
-- View air quality indicators and related data.
+### 🌍 City Explorer
 
-### 🗺️ Weather Maps
-- Explore weather information through interactive maps.
+- Search for cities around the world.
+- Explore detailed weather information for individual cities.
+- Save and manage favorite cities.
+- Keep track of recently viewed cities.
+- Synchronize the active city across relevant sections.
+
+### 🌫️ Air Quality & UV Index
+
+- European Air Quality Index (European AQI).
+- Current UV index information.
+- Hourly air quality information.
+- Environmental condition indicators.
+
+### 🗺️ Interactive Weather Maps
+
+- Explore locations through interactive maps.
+- Search for cities directly from the map.
 - View location-based weather information.
+- Navigate geographical locations.
 
 ### 📊 Reports & Insights
-- Explore weather insights and reports.
-- Visualize weather data through charts and graphs.
 
-### 🎨 User Experience
-- Modern and clean interface.
-- Dark and light themes.
+- Interactive weather charts.
+- Daily temperature variations.
+- Warmest and coldest days.
+- Precipitation summaries.
+- Peak UV index information.
+- Daily weather breakdowns.
+
+### ⚙️ Personalization & Accounts
+
 - English and Persian language support.
-- Browser-local preferences for guests and account-scoped preferences for signed-in users.
-- Optional email/password accounts with profile and security settings.
-- Responsive layouts for different screen sizes.
+- Dark and light themes.
+- Responsive layouts for desktop, tablet, and mobile.
+- Browser-based preferences for guest users.
+- Account-scoped preferences for authenticated users.
+- Email and password authentication.
+- Profile and security settings.
+- Two-factor authentication support.
+- Session management.
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Next.js 16 | React framework and application routing |
-| React 19 | Component-based UI development |
-| TypeScript | Static typing and maintainable code |
-| Tailwind CSS 4 | Utility-first styling |
-| Lucide React | Interface icons |
-| Recharts | Charts and data visualization |
-| Leaflet | Interactive maps |
-| React Leaflet | React integration for Leaflet |
-| Open-Meteo API | Weather and forecast data |
+| Technology      | Purpose                                  |
+| --------------- | ---------------------------------------- |
+| Next.js 16      | React framework and application routing  |
+| React 19        | UI development                           |
+| TypeScript      | Static typing                            |
+| Tailwind CSS 4  | Styling and responsive layouts           |
+| Lucide React    | Interface icons                          |
+| Recharts        | Data visualization                       |
+| Leaflet         | Interactive maps                         |
+| React Leaflet   | Map integration with React               |
+| Open-Meteo API  | Weather, air quality, and geocoding data |
+| Better Auth     | Authentication                           |
+| Neon PostgreSQL | Database                                 |
 
 ---
 
-## 🏗️ Project Architecture
-
-SkyCast follows a component-based architecture with a separation of responsibilities between application pages, reusable UI components, custom hooks, services, and TypeScript types.
+## 🏗️ Project Structure
 
 ```text
 src/
-├── app/
-│   ├── (application routes and pages)
-│   └── ...
-├── components/
-│   └── (reusable UI components)
-├── hooks/
-│   └── (custom React hooks)
-├── services/
-│   └── (API and application services)
-└── types/
-    └── (TypeScript definitions)
+├── app/          # Application routes and pages
+├── components/   # Reusable UI components
+├── hooks/        # Custom React hooks
+├── i18n/         # Internationalization
+├── lib/          # Shared libraries and configuration
+├── services/     # API and application services
+└── types/        # TypeScript definitions
 
 public/
-├── Figma/
-└── images/
+└── images/       # Static images and assets
 ```
 
 ---
 
 ## 🚀 Getting Started
 
-Follow these steps to run SkyCast locally.
-
 ### Prerequisites
-
-Make sure you have the following installed:
 
 - Node.js 24.x
 - npm
@@ -110,7 +135,7 @@ Make sure you have the following installed:
 git clone https://github.com/nargestohidloo/SkyCast.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the project
 
 ```bash
 cd SkyCast
@@ -119,7 +144,7 @@ cd SkyCast
 ### 3. Install dependencies
 
 ```bash
-npm ci
+npm install
 ```
 
 ### 4. Start the development server
@@ -128,49 +153,70 @@ npm ci
 npm run dev
 ```
 
-### 5. Open the application
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Visit:
+**Note:** Weather features can be explored without an account. Account and authentication features require database and authentication environment variables to be configured locally.
 
-```text
-http://localhost:3000
-```
-
-Weather browsing works without an account. Account features require a PostgreSQL database and a private `BETTER_AUTH_SECRET`. For local account testing, copy `.env.example` to `.env.local`, then set both values using your own credentials. Keep `.env.local` out of Git. See [ACCOUNTS.md](./ACCOUNTS.md) for account setup and deployment requirements.
+Never commit private credentials or environment files to GitHub.
 
 ---
 
 ## 📜 Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Creates a production build |
-| `npm run start` | Starts the production server |
-| `npm run lint` | Runs ESLint |
-| `npm run typecheck` | Checks TypeScript types |
+| Command             | Description                  |
+| ------------------- | ---------------------------- |
+| `npm run dev`       | Start the development server |
+| `npm run build`     | Create a production build    |
+| `npm run start`     | Start the production server  |
+| `npm run lint`      | Run ESLint                   |
+| `npm run typecheck` | Check TypeScript types       |
 
 ---
 
-## 🌐 Live Application
+## 🧪 Testing & Continuous Integration
 
-Experience SkyCast:
+SkyCast uses **Playwright** for end-to-end testing.
 
-**[https://sky-cast-swart-rho.vercel.app/](https://sky-cast-swart-rho.vercel.app/)**
+The GitHub Actions CI workflow validates the application through:
 
----
-
-## 👩‍💻 Author
-
-**Narges Tohidloo**
-
-Frontend Developer
-
-- GitHub: [@nargestohidloo](https://github.com/nargestohidloo)
-- Repository: [nargestohidloo/SkyCast](https://github.com/nargestohidloo/SkyCast)
+- Application TypeScript checks.
+- End-to-end test TypeScript checks.
+- ESLint.
+- Production build.
+- Playwright end-to-end tests.
 
 ---
+
+## 🌐 Live Demo
+
 
 <p align="center">
-  Built with passion, curiosity, and a love for creating modern web experiences. 💙
+  <a href="https://sky-cast-swart-rho.vercel.app/">
+    <strong>Explore SkyCast →</strong>
+  </a>
+</p>
+
+---
+
+## 👩‍💻 About the Developer
+
+**Narges Tohidloo**
+Frontend Developer
+
+SkyCast is my first project built with React and Next.js.
+
+I created it to challenge myself, put my frontend development knowledge into practice, and gain hands-on experience with modern web technologies.
+
+Throughout this project, I worked with APIs, reusable components, TypeScript, responsive interfaces, authentication, and application architecture.
+
+### Connect with me
+
+- GitHub: [@nargestohidloo](https://github.com/nargestohidloo)
+- Project: [SkyCast Repository](https://github.com/nargestohidloo/SkyCast)
+
+---
+
+
+<p align="center">
+  <strong>Built with passion, curiosity, and a love for creating. 💙</strong>
 </p>
