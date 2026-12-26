@@ -39,18 +39,21 @@ export default function MapsPage() {
         // Prefer the active Home city so Maps opens at the same location.
         const syncHomeCity = () => {
             const homeCity = readCity(activeCityKey);
-            if (homeCity) setSelected(homeCity);
-        };
+            if (homeCity) {
+                setSelected(homeCity);
+                return;
+            }
 
-        syncHomeCity();
-        if (!readCity(activeCityKey)) {
             const previousMapCity = readCity("skycast-map-selected-location");
             if (previousMapCity) setSelected(previousMapCity);
-        }
+        };
 
+        // Defer the initial browser-storage sync until after the effect has run.
+        const initialSync = window.setTimeout(syncHomeCity, 0);
         window.addEventListener("skycast.activeCity.changed", syncHomeCity);
         window.addEventListener("storage", syncHomeCity);
         return () => {
+            window.clearTimeout(initialSync);
             window.removeEventListener("skycast.activeCity.changed", syncHomeCity);
             window.removeEventListener("storage", syncHomeCity);
         };
