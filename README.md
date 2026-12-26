@@ -25,14 +25,9 @@ Designed with a clean interface and a focus on user experience, SkyCast makes it
 
 ## 📸 Preview
 
+<img width="1672" height="941" alt="39da4baa-a82d-4cf9-bbfb-8e313b270642" src="https://github.com/user-attachments/assets/700c089a-dcc1-4964-a9e5-bc20864b1c80" />
+<img width="1672" height="941" alt="48e3233b-5849-4954-83dc-710905c64063" src="https://github.com/user-attachments/assets/3363166f-0d93-48e2-82f7-095d2ec3b710" />
 
-<p align="center">
-  <img
-    src="https://github.com/user-attachments/assets/d9799c89-6be5-4dc0-b4fe-049c33ef95fe"
-    alt="SkyCast Dashboard Preview"
-    width="700"
-  />
-</p>
 
 
 ---
